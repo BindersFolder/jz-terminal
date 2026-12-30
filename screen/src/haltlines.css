@@ -1,0 +1,43 @@
+/* Where a US stock is paused: the short line by a quote or a ticket's prices, and on a chart. A price is shown whole or not at all. */
+.hlines-at, .hlines-cost { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dim); font-size: calc(11px * var(--fs-k)); font-variant-numeric: tabular-nums; }
+:is(.hlines-at, .hlines-cost)[hidden] { display: none; }
+:is(.hlines-at, .hlines-cost)[data-src] { cursor: help; }
+.hlines-one { white-space: nowrap; }
+.hlines-one.is-near { color: var(--white); }
+.hlines-one.is-close { color: var(--warn); font-weight: 600; }
+/* One row: a size that does not fit goes to the next, out of sight. */
+.hlines-cost { color: var(--white); white-space: normal; max-height: 1lh; }
+.hlines-cost.is-dim { color: var(--dim); }
+.hlines { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 14px; min-width: 0; overflow: hidden; }
+/* In the room a ticket keeps for a halt, both fit: nothing under it moves. */
+.halt-line:has(.hlines-at:not([hidden])) .halt-badge:not([hidden]) { -webkit-line-clamp: 1; line-clamp: 1; }
+/* Under a tile's BUY and SELL, its height kept: two rows for the lines in a narrow tile, and one for the loss. */
+.dt-order > .hlines { height: calc(45px * var(--fs-k)); line-height: calc(15px * var(--fs-k)); margin-top: 3px; }
+.dt-order > .hlines > .hlines-at { white-space: normal; }
+@container (max-width: 419.98px) { .dt-order > .hlines > * { font-size: max(11px, 10px * var(--fs-k)); } }
+@container (min-width: 420px) { .dt-order > .hlines { height: calc(30px * var(--fs-k)); } }
+@container (min-width: 840px) { .dt-order > .hlines { height: calc(15px * var(--fs-k)); } }
+@container (min-width: 860px) { .dt-tile.dt-compact .dt-order > .hlines { height: calc(45px * var(--fs-k)); margin-left: calc(58% + 6px); } }
+/* The phone: one over the other beside the price, and where they do not fit there they wrap out of sight. */
+.hlines-at.is-pair:not([hidden]) { flex: 0 1 auto; display: flex; flex-wrap: wrap; height: 2lh; line-height: 1.25; font-size: 11px; }
+.hlines-at.is-pair::before { content: ""; width: 1px; height: 100%; }
+.hlines-both { flex: none; display: flex; flex-direction: column-reverse; margin-right: -1px; }
+/* In the order sheet: beside its symbol with a halt, and under Preview. */
+.phone-app .dt-sheet-halt .hlines-at:not([hidden]) { display: block; white-space: normal; font-size: 12px; }
+.phone-app .dt-sheet-halt:has(.hlines-at:not([hidden])) .halt-badge:not([hidden]) { -webkit-line-clamp: 1; line-clamp: 1; }
+.phone-app .dt-sheet-halt:has(.hlines-at:not([hidden])) .halt-badge.on:not([hidden]) { -webkit-line-clamp: 2; line-clamp: 2; }
+.phone-app .dt-sheet .dt-order > .hlines { order: 2; height: 18px; line-height: 18px; margin: 0; }
+.phone-app .dt-sheet .dt-order > .hlines > .hlines-cost { font-size: 13px; }
+.phone-app .dt-sheet[data-side="sell"] .dt-order > .hlines { display: none; }
+@media (orientation: landscape) and (max-height: 500px) { .ph-head .hlines-at.is-pair:not([hidden]) { display: none; } }
+:is(.sc, .scan-halt, .hod-drawer-facts) .hlines-at { white-space: normal; }
+
+/* On a chart: thin, by the price scale, under every order's own line and label, in a colour no order has. */
+.cv-mark.halt { border-color: #f58fc4; z-index: -1; }
+/* Its words hide no candle: the newest ones are here. A black edge round each letter keeps the price readable over a green or red one. */
+.cv-mark.halt .cv-mark-label { left: auto; right: 2px; background: none; color: #f58fc4; text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000, 0 0 3px #000, 0 0 3px #000, 0 0 3px #000; }
+.cv-mark.halt .cv-mark-label.on-line { background: rgba(0, 0, 0, 0.9); }
+.cv-mark.halt .cv-mark-tag { display: none; }
+.cv-mark.halt[data-tone="dim"] { opacity: 0.75; }
+.cv-edge.halt { left: auto; right: 2px; border-color: #f58fc4; border-style: dashed; background: rgba(0, 0, 0, 0.82); color: #f58fc4; font-weight: 400; }
+.cv-edge.halt.is-dim { opacity: 0.75; }

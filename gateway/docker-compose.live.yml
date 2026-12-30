@@ -1,0 +1,52 @@
+# IB Gateway for the LIVE account, beside the paper one (docker-compose.yml).
+# Started and stopped by the trading service only (crates/engine/src/
+# live_gateway.rs), in the windows a live strategy needs or for Jeszie's live
+# ticket; "release login now" on the screen stops it. Never by hand from a
+# Claude session.
+# The login is gateway/live/user.env (TWS_USERID) and gateway/live/password
+# (the password alone, read by the image as a file, never in the container's
+# environment), both written by the terminal's live setup form, owner only.
+# Do not run `docker compose config`, `docker inspect` or `exec env` on this
+# container.
+name: trading-station-gateway-live
+
+services:
+  ib-gateway-live:
+    # The same pinned image as paper (IBC 3.24.2, before the 2027-01-10 move
+    # to ibcontroller).
+    image: ghcr.io/gnzsnz/ib-gateway:10.50.1h
+    container_name: ib-gateway-live
+    # Never restart by itself: a refused or failed login stops and waits for
+    # Jeszie, never repeats.
+    restart: "no"
+    env_file:
+      - ./live/user.env
+    environment:
+      # Set here, not in a file, so nothing typed elsewhere can change it.
+      TRADING_MODE: live
+      TWS_PASSWORD_FILE: /run/secrets/live_password
+      READ_ONLY_API: "no"
+      # Never take a session over, never log in again by itself (IBC's
+      # config.ini: with "secondary" the existing session continues and the
+      # new one ends; "primary" would reconnect after the other session ends
+      # it, a login repeated by itself).
+      EXISTING_SESSION_DETECTED_ACTION: secondary
+      TWOFA_TIMEOUT_ACTION: exit
+      RELOGIN_AFTER_TWOFA_TIMEOUT: "no"
+      AUTO_LOGOFF_TIME: "11:50 PM"
+      TIME_ZONE: America/New_York
+      TZ: America/New_York
+      JAVA_HEAP_SIZE: "1024"
+      TWS_SETTINGS_PATH: /home/ibgateway/tws_settings
+    secrets:
+      - live_password
+    volumes:
+      - ./live/tws_settings:/home/ibgateway/tws_settings
+    ports:
+      # Live API only, localhost only: the image serves live on 4003 inside
+      # (socat to 4001). No paper port (4002), no VNC (5900).
+      - "127.0.0.1:4001:4003"
+
+secrets:
+  live_password:
+    file: ./live/password

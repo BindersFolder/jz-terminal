@@ -1,0 +1,13 @@
+[package]
+name = "mcp_client"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+ureq = { workspace = true }
+
+[features]
+# Tests only: a client that talks to a stand-in on another local port.
+fake = []

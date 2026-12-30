@@ -1,0 +1,17 @@
+[Unit]
+Description=Trading Station: the strategy host (bot1 and bot1_ai on paper) on the New York market calendar
+After=network-online.target
+# Give up after 5 failed starts in 10 minutes rather than loop forever.
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/jz-terminal
+Environment=STATION_ROOT=/opt/jz-terminal
+ExecStart=/opt/jz-terminal/installed/station run
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target

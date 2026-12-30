@@ -1,0 +1,10 @@
+[Unit]
+Description=Trading Station: restart the Schwab helper (it reads its token file only when it starts)
+
+[Service]
+Type=oneshot
+# With no token file (signed out) the restart stops it and its condition
+# keeps it stopped. A token file the terminal replaced is a new file: only
+# a restart mounts it.
+ExecStart=-/usr/bin/systemctl --user reset-failed trading-schwab-gate.service trading-schwab-mcp.service
+ExecStart=/usr/bin/systemctl --user restart trading-schwab-mcp.service

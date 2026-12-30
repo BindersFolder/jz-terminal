@@ -1,0 +1,39 @@
+# Research settings, copied from "My settings" in docs/bot1-prompts.md and CLAUDE.md.
+# Read by the core crate's settings loader and by tools/download_prices.py.
+
+# Research data. The end date is inclusive and fixed, so results never change.
+data:
+  file: data/prices.parquet
+  start: 2019-06-03
+  end: 2026-11-25
+
+windows:
+  training: { start: 2021-01-04, end: 2023-12-29 }
+  gate_test: { start: 2024-01-02, end: 2025-06-30 }
+  # Read only through the guard's unlock, which writes logs/access_log.jsonl.
+  locked_test: { start: 2025-07-01, end: 2026-11-25 }
+
+access_log: logs/access_log.jsonl
+
+study_tickers: [SPY, QQQ, IWM, DIA, XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB, XLC, XLRE,
+                TLT, IEF, SHY, BIL, GLD, SLV, USO, DBC, BTC-USD]
+
+# Cost on every stock or ETF buy and sell.
+costs:
+  slippage_pct: 0.03        # percent of traded value
+  per_share: 0.005          # dollars
+  min_commission: 1.00      # dollars per order
+  max_commission_pct: 1.0   # percent of traded value
+
+# bot1 slot as a share of its money.
+slot_fraction: 0.20
+
+# Bot 1's ticker roles, from "My settings" in docs/bot1-prompts.md.
+bot1:
+  market: SPY                 # its uptrend and downtrend days stand for the whole market
+  cash: BIL                   # idle money sits here; every safe candidate has to beat it
+  engine_candidates: [SPY, QQQ, IWM, DIA]
+  safe_candidates: [BIL, SHY, IEF, TLT, GLD]
+  never_traded: [BTC-USD]     # studied but never traded
+  # Signals and rule tests use the first ticker; the account backtest and the bot hold the second.
+  trade_as: { QQQ: QQQM, GLD: GLDM }

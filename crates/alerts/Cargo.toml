@@ -1,0 +1,11 @@
+[package]
+name = "alerts"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+station-core = { workspace = true }
+store = { workspace = true }
+ureq = { workspace = true }

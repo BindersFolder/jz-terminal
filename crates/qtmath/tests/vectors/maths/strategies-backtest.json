@@ -1,0 +1,2824 @@
+[
+ {
+  "name": "long only, price crosses",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d",
+   "walk-1500",
+   "stocks-800",
+   "short-30",
+   "flat-200",
+   "empty",
+   "one-bar",
+   "short-5",
+   "null-prices-200",
+   "plateaus-400",
+   "gaps-400",
+   "tiny-prices-300",
+   "huge-prices-300",
+   "zero-volume-300",
+   "weekly-300"
+  ]
+ },
+ {
+  "name": "short only, price crosses",
+  "strategy": {
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "exitShort": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hl2"
+    }
+   ]
+  }
+ },
+ {
+  "name": "long and short, reversals",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d",
+   "walk-1500",
+   "stocks-800",
+   "short-30",
+   "flat-200",
+   "empty",
+   "one-bar",
+   "short-5",
+   "null-prices-200",
+   "plateaus-400",
+   "gaps-400",
+   "tiny-prices-300",
+   "huge-prices-300",
+   "zero-volume-300",
+   "weekly-300"
+  ]
+ },
+ {
+  "name": "long and short with exits",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "<",
+     "right": "open"
+    }
+   ],
+   "exitShort": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": "open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "op >",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": "open"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "<",
+     "right": "open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "op <",
+  "strategy": {
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "<",
+     "right": "open"
+    }
+   ],
+   "exitShort": [
+    {
+     "left": "open",
+     "op": "<",
+     "right": "close"
+    }
+   ]
+  }
+ },
+ {
+  "name": "op >=",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": ">=",
+     "right": "high"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": ">=",
+     "right": "open"
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d",
+   "walk-1500",
+   "plateaus-400",
+   "flat-200"
+  ]
+ },
+ {
+  "name": "op <=",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "low",
+     "op": "<=",
+     "right": "low"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "<=",
+     "right": "low"
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d",
+   "walk-1500",
+   "plateaus-400",
+   "flat-200"
+  ]
+ },
+ {
+  "name": "op crosses",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crosses",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crosses",
+     "right": "hl2"
+    }
+   ]
+  }
+ },
+ {
+  "name": "crosses a number",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": 110
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": 105
+    }
+   ]
+  },
+  "bars": [
+   "walk-1500",
+   "stocks-800",
+   "gaps-400",
+   "plateaus-400"
+  ]
+ },
+ {
+  "name": "numeric strings",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": " 110 "
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "1.05e2",
+     "op": "crossesAbove",
+     "right": "close"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": "Infinity"
+    }
+   ]
+  },
+  "bars": [
+   "walk-1500",
+   "stocks-800"
+  ]
+ },
+ {
+  "name": "number on the left, hex string",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": 100,
+     "op": ">",
+     "right": "close"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "0x6e",
+     "op": "<",
+     "right": "close"
+    }
+   ]
+  },
+  "bars": [
+   "walk-1500",
+   "stocks-800",
+   "short-30"
+  ]
+ },
+ {
+  "name": "all of two entries",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    },
+    {
+     "left": "close",
+     "op": ">",
+     "right": "open"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ]
+  }
+ },
+ {
+  "name": "exit all of two",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    },
+    {
+     "left": "close",
+     "op": "<",
+     "right": "open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "exitMatch any",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "ohlc4"
+    },
+    {
+     "left": "high",
+     "op": ">",
+     "right": "hlcc4"
+    }
+   ],
+   "exitMatch": "any"
+  }
+ },
+ {
+  "name": "exitMatch any, shorts",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "exitShort": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": "open"
+    },
+    {
+     "left": "low",
+     "op": "<",
+     "right": "hl2"
+    }
+   ],
+   "exitMatch": "any"
+  }
+ },
+ {
+  "name": "exitMatch other value",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    },
+    {
+     "left": "close",
+     "op": "<",
+     "right": "open"
+    }
+   ],
+   "exitMatch": "ANY"
+  }
+ },
+ {
+  "name": "stop loss 2%",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "stopLossPct": 2
+  }
+ },
+ {
+  "name": "take profit 3%",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "takeProfitPct": 3
+  }
+ },
+ {
+  "name": "trailing stop 5%",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "trailingStopPct": 5
+  }
+ },
+ {
+  "name": "stop, target and trail",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "stopLossPct": 2,
+   "takeProfitPct": 4,
+   "trailingStopPct": 3
+  },
+  "bars": [
+   "btc-1d",
+   "walk-1500",
+   "stocks-800",
+   "short-30",
+   "gaps-400",
+   "huge-prices-300",
+   "tiny-prices-300"
+  ]
+ },
+ {
+  "name": "stops only, no exits",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "stopLossPct": 1.5,
+   "takeProfitPct": 2.5
+  }
+ },
+ {
+  "name": "negative stop and target",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "stopLossPct": -1,
+   "takeProfitPct": -2
+  }
+ },
+ {
+  "name": "maxBarsInTrade 5",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "maxBarsInTrade": 5
+  }
+ },
+ {
+  "name": "maxBarsInTrade 1 with shorts",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "maxBarsInTrade": 1
+  }
+ },
+ {
+  "name": "maxBarsInTrade fractional",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "maxBarsInTrade": 2.5
+  }
+ },
+ {
+  "name": "spread 0.2",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "spreadPct": 0.2,
+   "stopLossPct": 3
+  }
+ },
+ {
+  "name": "zero fees",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "feePct": 0,
+   "slippagePct": 0
+  }
+ },
+ {
+  "name": "big fees",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "feePct": 5,
+   "slippagePct": 2
+  }
+ },
+ {
+  "name": "positionPct 10",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "positionPct": 10
+  }
+ },
+ {
+  "name": "positionPct 150",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "positionPct": 150
+  }
+ },
+ {
+  "name": "positionPct 0",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "positionPct": 0
+  }
+ },
+ {
+  "name": "initialCapital small",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "initialCapital": 1
+  }
+ },
+ {
+  "name": "initialCapital 0",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "initialCapital": 0
+  }
+ },
+ {
+  "name": "initialCapital negative",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "initialCapital": -500
+  }
+ },
+ {
+  "name": "huge numbers",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "initialCapital": 1e+300,
+   "feePct": 1e-9,
+   "spreadPct": 1e-7,
+   "trailingStopPct": 0.001
+  }
+ },
+ {
+  "name": "never trades",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": 1000000000000000
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ]
+  }
+ },
+ {
+  "name": "no rules at all",
+  "strategy": {}
+ },
+ {
+  "name": "intrabar worst on hourly",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "stopLossPct": 0.5,
+   "takeProfitPct": 0.8
+  },
+  "bars": [
+   "hourly-4h-500",
+   "hourly-1d",
+   "hourly-2000",
+   "intraday-5m-1200"
+  ]
+ },
+ {
+  "name": "intrabar ohlc",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "stopLossPct": 1,
+   "takeProfitPct": 2,
+   "intrabar": "ohlc"
+  },
+  "bars": [
+   "btc-1d",
+   "walk-1500",
+   "stocks-800",
+   "short-30",
+   "hourly-4h-500",
+   "hourly-1d",
+   "hourly-2000",
+   "intraday-5m-1200"
+  ]
+ },
+ {
+  "name": "intrabar ohlc, trailing",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "trailingStopPct": 2,
+   "intrabar": "ohlc",
+   "spreadPct": 0.1
+  }
+ },
+ {
+  "name": "intrabar ohlc, shorts, trailing and target",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "trailingStopPct": 1.5,
+   "takeProfitPct": 3,
+   "intrabar": "ohlc"
+  },
+  "bars": [
+   "btc-1d",
+   "walk-1500",
+   "gaps-400",
+   "hourly-2000"
+  ]
+ },
+ {
+  "name": "magnifier 4h over 1h",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "stopLossPct": 1,
+   "takeProfitPct": 1.5,
+   "intrabar": "magnifier"
+  },
+  "bars": [
+   "hourly-4h-500"
+  ],
+  "sub": "hourly-2000"
+ },
+ {
+  "name": "magnifier 4h over 1h, trailing",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "trailingStopPct": 1,
+   "intrabar": "magnifier",
+   "spreadPct": 0.05
+  },
+  "bars": [
+   "hourly-4h-500"
+  ],
+  "sub": "hourly-2000"
+ },
+ {
+  "name": "magnifier 1d over 1h",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "stopLossPct": 2,
+   "takeProfitPct": 3,
+   "trailingStopPct": 2.5,
+   "intrabar": "magnifier"
+  },
+  "bars": [
+   "hourly-1d"
+  ],
+  "sub": "hourly-2000"
+ },
+ {
+  "name": "magnifier 1d over 1h, long only",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "stopLossPct": 1,
+   "intrabar": "magnifier"
+  },
+  "bars": [
+   "hourly-1d"
+  ],
+  "sub": "hourly-2000"
+ },
+ {
+  "name": "magnifier, sub-bars outside the bars",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "stopLossPct": 1,
+   "intrabar": "magnifier"
+  },
+  "bars": [
+   "btc-1d",
+   "walk-1500",
+   "short-5",
+   "one-bar",
+   "empty"
+  ],
+  "sub": "hourly-2000"
+ },
+ {
+  "name": "magnifier, sub-bars with a missing price",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "stopLossPct": 1,
+   "intrabar": "magnifier"
+  },
+  "bars": [
+   "short-30"
+  ],
+  "sub": "null-prices-200"
+ },
+ {
+  "name": "magnifier without sub-bars",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "stopLossPct": 1,
+   "takeProfitPct": 2,
+   "intrabar": "magnifier"
+  }
+ },
+ {
+  "name": "intrabar other value",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "stopLossPct": 1,
+   "intrabar": 7
+  }
+ },
+ {
+  "name": "flat bars",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "stopLossPct": 1,
+   "trailingStopPct": 1,
+   "maxBarsInTrade": 3
+  },
+  "bars": [
+   "flat-200",
+   "empty",
+   "one-bar",
+   "short-5"
+  ]
+ },
+ {
+  "name": "null volume, volume operand",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "volume",
+     "op": ">",
+     "right": 0
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "volume",
+     "op": "<=",
+     "right": 0
+    }
+   ]
+  },
+  "bars": [
+   "null-volume-300",
+   "zero-volume-300",
+   "btc-1d",
+   "null-prices-200"
+  ]
+ },
+ {
+  "name": "line, extend absent",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": {
+      "line": {
+       "t1": 1710000000,
+       "p1": 50000,
+       "t2": 1750000000,
+       "p2": 90000
+      }
+     }
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": {
+      "line": {
+       "t1": 1710000000,
+       "p1": 50000,
+       "t2": 1750000000,
+       "p2": 90000
+      }
+     }
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d",
+   "short-30"
+  ]
+ },
+ {
+  "name": "line, extend none",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": {
+      "line": {
+       "t1": 1710000000,
+       "p1": 50000,
+       "t2": 1750000000,
+       "p2": 90000,
+       "extend": "none"
+      }
+     }
+    }
+   ],
+   "exitLong": [
+    {
+     "left": {
+      "line": {
+       "t1": 1710000000,
+       "p1": 50000,
+       "t2": 1750000000,
+       "p2": 90000,
+       "extend": "none"
+      }
+     },
+     "op": "crossesAbove",
+     "right": "close"
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ]
+ },
+ {
+  "name": "line, extend right",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": {
+      "line": {
+       "t1": 1710000000,
+       "p1": 50000,
+       "t2": 1750000000,
+       "p2": 90000,
+       "extend": "right"
+      }
+     }
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": {
+      "line": {
+       "t1": 1710000000,
+       "p1": 50000,
+       "t2": 1750000000,
+       "p2": 90000,
+       "extend": "right"
+      }
+     }
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ]
+ },
+ {
+  "name": "line, extend right backwards",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": {
+      "line": {
+       "t1": 1750000000,
+       "p1": 90000,
+       "t2": 1710000000,
+       "p2": 50000,
+       "extend": "right"
+      }
+     }
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "<",
+     "right": {
+      "line": {
+       "t1": 1750000000,
+       "p1": 90000,
+       "t2": 1710000000,
+       "p2": 50000,
+       "extend": "right"
+      }
+     }
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ]
+ },
+ {
+  "name": "line, extend both",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": {
+      "line": {
+       "t1": 1710000000,
+       "p1": 50000,
+       "t2": 1750000000,
+       "p2": 90000,
+       "extend": "both"
+      }
+     }
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": {
+      "line": {
+       "t1": 1710000000,
+       "p1": 50000,
+       "t2": 1750000000,
+       "p2": 90000,
+       "extend": "both"
+      }
+     }
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d",
+   "walk-1500"
+  ]
+ },
+ {
+  "name": "line, flat (t1 = t2), extend right and null",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": {
+      "line": {
+       "t1": 1750000000,
+       "p1": 60000,
+       "t2": 1750000000,
+       "p2": 70000,
+       "extend": "right"
+      }
+     }
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "<",
+     "right": {
+      "line": {
+       "t1": 1750000000,
+       "p1": 60000,
+       "t2": 1750000000,
+       "p2": 70000,
+       "extend": null
+      }
+     }
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ]
+ },
+ {
+  "name": "custom ema-ribbon-squeeze cross",
+  "strategy": {
+   "indicators": {
+    "ers": {
+     "id": "custom:ema-ribbon-squeeze",
+     "params": {
+      "fast": 5,
+      "slow": 13
+     }
+    }
+   },
+   "entryLong": [
+    {
+     "left": "ers.fast",
+     "op": "crossesAbove",
+     "right": "ers.slow"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "ers",
+     "op": "crossesBelow",
+     "right": "ers.slow"
+    }
+   ]
+  }
+ },
+ {
+  "name": "custom trend-signals, both sides",
+  "strategy": {
+   "indicators": {
+    "ts": {
+     "id": "custom:trend-signals"
+    }
+   },
+   "entryLong": [
+    {
+     "left": "ts.fast",
+     "op": "crossesAbove",
+     "right": "ts.ema50"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "ts.fast",
+     "op": "crossesBelow",
+     "right": "ts.ema50"
+    }
+   ],
+   "stopLossPct": 3
+  },
+  "bars": [
+   "btc-1d",
+   "walk-1500",
+   "stocks-800",
+   "short-30",
+   "short-5",
+   "empty",
+   "one-bar",
+   "flat-200",
+   "null-volume-300"
+  ]
+ },
+ {
+  "name": "custom with output in spec",
+  "strategy": {
+   "indicators": {
+    "t2": {
+     "id": "custom:trend-signals",
+     "output": "ema200"
+    },
+    "ts": {
+     "id": "custom:trend-signals"
+    }
+   },
+   "entryLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": "t2"
+    },
+    {
+     "left": "ts.ema50",
+     "op": ">",
+     "right": "ts.ema100"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "<",
+     "right": "t2"
+    }
+   ]
+  }
+ },
+ {
+  "name": "custom, operand with a trailing dot and extra parts",
+  "strategy": {
+   "indicators": {
+    "ts": {
+     "id": "custom:trend-signals"
+    }
+   },
+   "entryLong": [
+    {
+     "left": "ts.",
+     "op": "crossesAbove",
+     "right": "ts.slow.x"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "ts.fast",
+     "op": "<",
+     "right": "ts.slow"
+    }
+   ]
+  }
+ },
+ {
+  "name": "custom, id as an array, params falsy",
+  "strategy": {
+   "indicators": {
+    "k": {
+     "id": [
+      "custom:ema-ribbon-squeeze"
+     ],
+     "params": 0
+    }
+   },
+   "entryLong": [
+    {
+     "left": "k.fast",
+     "op": ">",
+     "right": "k.slow"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "k.fast",
+     "op": "<",
+     "right": "k.slow"
+    }
+   ]
+  }
+ },
+ {
+  "name": "custom, params a string",
+  "strategy": {
+   "indicators": {
+    "k": {
+     "id": "custom:ema-ribbon-squeeze",
+     "params": "abc"
+    }
+   },
+   "entryLong": [
+    {
+     "left": "k.fast",
+     "op": "crossesAbove",
+     "right": "k.slow"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "k.fast",
+     "op": "crossesBelow",
+     "right": "k.slow"
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d",
+   "walk-1500"
+  ]
+ },
+ {
+  "name": "custom markers (non-number output) against a number",
+  "strategy": {
+   "indicators": {
+    "ts": {
+     "id": "custom:trend-signals"
+    }
+   },
+   "entryLong": [
+    {
+     "left": "ts.markers",
+     "op": ">",
+     "right": 0
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "ts.markers",
+     "op": "<=",
+     "right": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "custom markers against markers (string compare)",
+  "strategy": {
+   "indicators": {
+    "ts": {
+     "id": "custom:trend-signals"
+    },
+    "ers": {
+     "id": "custom:ema-ribbon-squeeze",
+     "params": {
+      "fast": 5,
+      "slow": 13
+     }
+    }
+   },
+   "entryLong": [
+    {
+     "left": "ers.markers",
+     "op": ">=",
+     "right": "ts.markers"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "ts.markers",
+     "op": "crosses",
+     "right": "ers.markers"
+    }
+   ],
+   "maxBarsInTrade": 3
+  }
+ },
+ {
+  "name": "key named undefined, left absent",
+  "strategy": {
+   "indicators": {
+    "undefined": {
+     "id": "custom:ema-ribbon-squeeze"
+    }
+   },
+   "entryLong": [
+    {
+     "op": ">",
+     "right": 0
+    }
+   ],
+   "exitLong": [
+    {
+     "op": "<",
+     "right": "close"
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d",
+   "short-30"
+  ]
+ },
+ {
+  "name": "custom, missing output",
+  "strategy": {
+   "indicators": {
+    "ts": {
+     "id": "custom:trend-signals"
+    }
+   },
+   "entryLong": [
+    {
+     "left": "ts.nope",
+     "op": ">",
+     "right": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "custom, missing output via spec",
+  "strategy": {
+   "indicators": {
+    "t": {
+     "id": "custom:trend-signals",
+     "output": "value2"
+    }
+   },
+   "entryLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": "t"
+    }
+   ]
+  }
+ },
+ {
+  "name": "throws: unknown operand",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "foo",
+     "op": ">",
+     "right": 1
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d",
+   "empty"
+  ]
+ },
+ {
+  "name": "throws: unknown operand on the right after a good left",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": "bar.baz"
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ]
+ },
+ {
+  "name": "throws: operand null",
+  "strategy": {
+   "exitShort": [
+    {
+     "left": null,
+     "op": ">",
+     "right": 1
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ]
+ },
+ {
+  "name": "throws: operand true",
+  "strategy": {
+   "exitShort": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": true
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ]
+ },
+ {
+  "name": "throws: operand object",
+  "strategy": {
+   "entryShort": [
+    {
+     "left": {
+      "a": 1
+     },
+     "op": ">",
+     "right": 1
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ]
+ },
+ {
+  "name": "throws: operand array",
+  "strategy": {
+   "entryShort": [
+    {
+     "left": [
+      "a",
+      "b"
+     ],
+     "op": ">",
+     "right": 1
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ]
+ },
+ {
+  "name": "throws: falsy spec",
+  "strategy": {
+   "indicators": {
+    "x": 0,
+    "y": ""
+   },
+   "entryLong": [
+    {
+     "left": "x",
+     "op": ">",
+     "right": 1
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ]
+ },
+ {
+  "name": "throws: spec a number",
+  "strategy": {
+   "indicators": {
+    "x": 5
+   },
+   "entryLong": [
+    {
+     "left": "x",
+     "op": ">",
+     "right": 1
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ]
+ },
+ {
+  "name": "throws: unknown indicator",
+  "strategy": {
+   "indicators": {
+    "x": {
+     "id": "nope"
+    }
+   },
+   "entryLong": [
+    {
+     "left": "x",
+     "op": ">",
+     "right": 1
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d",
+   "empty"
+  ]
+ },
+ {
+  "name": "throws: indicator without id",
+  "strategy": {
+   "indicators": {
+    "x": {
+     "params": {
+      "length": 3
+     }
+    }
+   },
+   "entryLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": "x"
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ]
+ },
+ {
+  "name": "throws: unknown operator reached",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "=>",
+     "right": "open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "throws: operator null reached",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": null,
+     "right": "open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "throws: operator absent reached on shorts",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "exitShort": [
+    {
+     "left": "close",
+     "right": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "unknown operator not reached (never entered)",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": 1000000000000000
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "=>",
+     "right": "open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "unknown operator not reached (every stops early)",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": 1000000000000000
+    },
+    {
+     "left": "close",
+     "op": "??",
+     "right": "open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "unknown operator not reached (NaN operand)",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "??",
+     "right": {
+      "line": {
+       "t1": 1,
+       "p1": 1,
+       "t2": 2,
+       "p2": 2,
+       "extend": "none"
+      }
+     }
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d",
+   "walk-1500"
+  ]
+ },
+ {
+  "name": "unknown operator not reached (some stops early)",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": 0
+    },
+    {
+     "left": "close",
+     "op": "??",
+     "right": 1
+    }
+   ],
+   "exitMatch": "any"
+  }
+ },
+ {
+  "name": "unknown operator reached in the side of a reversal",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": 0
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "??",
+     "right": 1
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d",
+   "short-30"
+  ]
+ },
+ {
+  "name": "example: EMA cross (9/21)",
+  "strategy": {
+   "indicators": {
+    "fast": {
+     "id": "ema",
+     "params": {
+      "length": 9
+     }
+    },
+    "slow": {
+     "id": "ema",
+     "params": {
+      "length": 21
+     }
+    }
+   },
+   "entryLong": [
+    {
+     "left": "fast",
+     "op": "crossesAbove",
+     "right": "slow"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "fast",
+     "op": "crossesBelow",
+     "right": "slow"
+    }
+   ]
+  }
+ },
+ {
+  "name": "example: RSI mean reversion (30/55)",
+  "strategy": {
+   "indicators": {
+    "rsi": {
+     "id": "rsi",
+     "params": {
+      "length": 14
+     }
+    }
+   },
+   "entryLong": [
+    {
+     "left": "rsi",
+     "op": "crossesAbove",
+     "right": 30
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "rsi",
+     "op": "crossesAbove",
+     "right": 55
+    }
+   ],
+   "stopLossPct": 8
+  }
+ },
+ {
+  "name": "example: Supertrend follow",
+  "strategy": {
+   "indicators": {
+    "st": {
+     "id": "supertrend",
+     "params": {
+      "atrLength": 10,
+      "factor": 3
+     },
+     "output": "direction"
+    }
+   },
+   "entryLong": [
+    {
+     "left": "st",
+     "op": "<",
+     "right": 0
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "st",
+     "op": ">",
+     "right": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "example: MACD + 200 EMA trend filter",
+  "strategy": {
+   "indicators": {
+    "macd": {
+     "id": "macd",
+     "params": {}
+    },
+    "trend": {
+     "id": "ema",
+     "params": {
+      "length": 200
+     }
+    }
+   },
+   "entryLong": [
+    {
+     "left": "macd.macd",
+     "op": "crossesAbove",
+     "right": "macd.signal"
+    },
+    {
+     "left": "close",
+     "op": ">",
+     "right": "trend"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "macd.macd",
+     "op": "crossesBelow",
+     "right": "macd.signal"
+    }
+   ]
+  }
+ },
+ {
+  "name": "example: Bollinger breakout",
+  "strategy": {
+   "indicators": {
+    "bb": {
+     "id": "bb",
+     "params": {
+      "length": 20,
+      "mult": 2
+     }
+    }
+   },
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "bb.upper"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "bb.basis"
+    }
+   ],
+   "trailingStopPct": 10
+  }
+ },
+ {
+  "name": "builtin: macd.signal cross, short side, ohlc",
+  "strategy": {
+   "indicators": {
+    "macd": {
+     "id": "macd"
+    }
+   },
+   "entryShort": [
+    {
+     "left": "macd",
+     "op": "crossesBelow",
+     "right": "macd.signal"
+    }
+   ],
+   "exitShort": [
+    {
+     "left": "macd",
+     "op": "crossesAbove",
+     "right": "macd.signal"
+    }
+   ],
+   "intrabar": "ohlc",
+   "stopLossPct": 4
+  }
+ },
+ {
+  "name": "builtin: bb.upper and bb.lower",
+  "strategy": {
+   "indicators": {
+    "bb": {
+     "id": "bb"
+    }
+   },
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "<",
+     "right": "bb.lower"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": "bb.upper"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": "bb.upper"
+    }
+   ],
+   "exitShort": [
+    {
+     "left": "close",
+     "op": "<",
+     "right": "bb.lower"
+    }
+   ]
+  }
+ },
+ {
+  "name": "builtin: params null, output in spec",
+  "strategy": {
+   "indicators": {
+    "e": {
+     "id": "sma",
+     "params": null,
+     "output": "value"
+    }
+   },
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "e"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "e"
+    }
+   ]
+  }
+ },
+ {
+  "name": "builtin: missing output",
+  "strategy": {
+   "indicators": {
+    "e": {
+     "id": "ema"
+    }
+   },
+   "entryLong": [
+    {
+     "left": "e.nope",
+     "op": ">",
+     "right": 0
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ]
+ },
+ {
+  "name": "builtin: non-number output (vwap breaks)",
+  "strategy": {
+   "indicators": {
+    "v": {
+     "id": "vwap"
+    }
+   },
+   "entryLong": [
+    {
+     "left": "v.breaks",
+     "op": "<",
+     "right": 1
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "v.breaks",
+     "op": ">",
+     "right": 0
+    }
+   ]
+  },
+  "bars": [
+   "intraday-5m-1200",
+   "btc-1d"
+  ]
+ },
+ {
+  "name": "builtin with custom mixed",
+  "strategy": {
+   "indicators": {
+    "ers": {
+     "id": "custom:ema-ribbon-squeeze",
+     "params": {
+      "fast": 5,
+      "slow": 13
+     }
+    },
+    "e": {
+     "id": "ema",
+     "params": {
+      "length": 50
+     }
+    }
+   },
+   "entryLong": [
+    {
+     "left": "ers.fast",
+     "op": ">",
+     "right": "e"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "ers.fast",
+     "op": "<",
+     "right": "e"
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d",
+   "walk-1500"
+  ]
+ },
+ {
+  "name": "fallback: feePct a string",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "feePct": "0.1"
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: stopLossPct null",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "stopLossPct": null
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: maxBarsInTrade true",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "maxBarsInTrade": true
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: initialCapital an object",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "initialCapital": {
+    "v": 1
+   }
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: entryLong an object",
+  "strategy": {
+   "entryLong": {
+    "left": "close",
+    "op": "crossesAbove",
+    "right": "ohlc4"
+   }
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: exitShort a string",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "exitShort": "x"
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: entryLong null",
+  "strategy": {
+   "entryLong": null
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: a null rule",
+  "strategy": {
+   "entryLong": [
+    null
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: a string rule",
+  "strategy": {
+   "entryLong": [
+    "close > open"
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: an array rule",
+  "strategy": {
+   "entryLong": [
+    [
+     {
+      "left": "close",
+      "op": "crossesAbove",
+      "right": "ohlc4"
+     }
+    ]
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: indicators an array",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "indicators": []
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: indicators a string",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "indicators": "ema"
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: indicators true",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "ohlc4"
+    }
+   ],
+   "exitLong": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hl2"
+    }
+   ],
+   "indicators": true
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: line with a string t1",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": {
+      "line": {
+       "t1": "1",
+       "p1": 1,
+       "t2": 2,
+       "p2": 2
+      }
+     }
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: line a number",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": {
+      "line": 5
+     }
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: line missing p2",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": {
+      "line": {
+       "t1": 1,
+       "p1": 1,
+       "t2": 2
+      }
+     }
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: operand an Object.prototype name",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "constructor",
+     "op": ">",
+     "right": 1
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: operand toString.x",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": ">",
+     "right": "toString.x"
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: indicator id an Object.prototype name",
+  "strategy": {
+   "indicators": {
+    "x": {
+     "id": "valueOf"
+    }
+   },
+   "entryLong": [
+    {
+     "left": "x",
+     "op": ">",
+     "right": 1
+    }
+   ]
+  },
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: strategy null",
+  "strategy": null,
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "fallback: strategy an array",
+  "strategy": [
+   1,
+   2
+  ],
+  "bars": [
+   "btc-1d"
+  ],
+  "fallback": true
+ },
+ {
+  "name": "null prices (falls back by design)",
+  "strategy": {
+   "entryLong": [
+    {
+     "left": "close",
+     "op": "crossesAbove",
+     "right": "hlc3"
+    }
+   ],
+   "entryShort": [
+    {
+     "left": "close",
+     "op": "crossesBelow",
+     "right": "hlc3"
+    }
+   ],
+   "stopLossPct": 1
+  },
+  "bars": [
+   "null-prices-200"
+  ]
+ }
+]

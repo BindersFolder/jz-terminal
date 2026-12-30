@@ -1,0 +1,7 @@
+[
+  { "side": "yes", "count": 10, "limit_cents": 22, "cost_cents": 220, "most_cents": 220, "pays_cents": 1000 },
+  { "side": "no", "count": 4, "limit_cents": 59, "slippage_cents": 3, "cost_cents": 248, "most_cents": 248, "pays_cents": 400 },
+  { "side": "yes", "count": 3, "limit_cents": 97, "slippage_cents": 5, "cost_cents": 297, "most_cents": 297, "pays_cents": 300 },
+  { "side": "no", "count": 1, "limit_cents": 1, "cost_cents": 1, "most_cents": 1, "pays_cents": 100 },
+  { "action": "sell", "side": "yes", "count": 4, "limit_cents": 50, "slippage_cents": 2, "sells_cents": 192 }
+]

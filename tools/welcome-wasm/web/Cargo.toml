@@ -1,0 +1,12 @@
+[package]
+name = "jz-welcome-web"
+version = "0.1.0"
+edition = "2024"
+description = "The JZ Terminal welcome slide for a web page"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jz-welcome-slide = { path = "../slide" }

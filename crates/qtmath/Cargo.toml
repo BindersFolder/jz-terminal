@@ -1,0 +1,15 @@
+[package]
+name = "qtmath"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "The maths of JZ Charts: 89 indicators, the backtester and the quant checks, bit for bit with the original Node server. Pure computation."
+
+[dependencies]
+indexmap = "2"
+libm = "0.2"
+regex = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+sha2 = { workspace = true }

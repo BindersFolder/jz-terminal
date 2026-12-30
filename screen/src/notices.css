@@ -1,0 +1,86 @@
+/* A remark shown once, and the log it goes to. Both lie over the page: nothing moves for them. */
+.notice-spot { position: relative; flex: 1 1 0; min-width: 0; align-self: stretch; }
+.news-ticker:not([hidden]) ~ .notice-spot { display: none; }
+.clock > .notice-spot { display: none; }
+.nt-viewport { position: relative; }
+.notice-now:not(.ph-bar) { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; gap: 4px; min-width: 0; background: var(--panel); color: var(--white); font-size: calc(12px * var(--fs-k)); }
+.notice-now:not(.ph-bar) button { min-height: 0; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit; }
+/* As many whole lines as the bar has room for. */
+.notice-now .notice-words { flex: 0 1 auto; min-width: 0; max-height: max(1lh, round(down, 100%, 1lh)); overflow: hidden; line-height: 1.25; white-space: normal; text-align: left; }
+.notice-words > span { display: block; }
+.notice-now .notice-shut { flex: none; color: var(--dim); }
+
+.notices-menu > .notices-btn { padding: 0 8px; min-height: 0; border: 0; background: none; color: var(--dim); font: inherit; }
+.notices-menu > .notices-btn:is(:hover, [aria-expanded="true"]) { color: var(--white); }
+/* Room for two figures, always the same. */
+.notice-n { display: inline-block; width: 2ch; margin-left: 4px; color: var(--white); text-align: left; }
+/* Below the bar: the breaking line beside the button stays whole. */
+.notices-list { z-index: 45; margin-top: 14px; width: min(560px, 100vw - 16px); max-height: min(420px, 100vh - 90px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 8px; white-space: normal; outline: 0; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5); }
+.notices-head { display: none; }
+.notice-line { display: grid; grid-template-columns: 9.5ch minmax(0, 1fr) auto; gap: 2px 8px; align-items: start; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: calc(12px * var(--fs-k)); }
+.notice-line:last-child { border-bottom: 0; }
+.notice-at { color: var(--dim); }
+.notice-said { color: var(--dim); overflow-wrap: anywhere; }
+.notice-line.is-new .notice-said { color: var(--white); }
+.notice-said small { display: block; color: var(--dim); font-size: calc(11px * var(--fs-k)); }
+.notices-part { display: block; padding: 10px 0 2px; }
+.notice-line .mini { color: var(--dim); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .top-mid > .notice-spot { display: none; }
+  .clock { position: relative; }
+  .clock > .notice-spot { display: block; position: absolute; inset: 0; }
+}
+
+/* On the phone it stands where the phone's own line stands, and waits while that one speaks. On the Trade tab the chart's figures are there:
+   it stands at the chart's foot, over the volume and beside the price scale. */
+.phone-app .notice-now.ph-bar { border-color: var(--line); }
+.phone-app .ph-bar:not([hidden]) ~ .notice-now { visibility: hidden; }
+.phone-app .notice-now.ph-bar { height: auto; min-height: 48px; padding-block: 6px; }
+/* The totals stand at the head of Accounts, and the lists' names at Scan's: there it stands at the foot, over the tabs' upper edge. */
+.phone-app :is(.ph-accounts, .ph-scan) ~ .notice-now.ph-bar { top: auto; bottom: calc(65px + env(safe-area-inset-bottom)); }
+@supports (anchor-name: --a) {
+  html.phone .ph-trade ~ .notice-now.ph-bar { top: auto; right: calc(66px + env(safe-area-inset-right)); bottom: calc(32px + anchor(--ph-chart bottom, 128px)); }
+}
+.phone-app .ph-bar .notice-words { flex: 1 1 0; max-height: none; padding: 0; white-space: normal; border: 0; background: none; }
+/* Whole lines only; what is over is in the log, a press away. */
+.phone-app .ph-bar .notice-words > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
+.phone-app .ph-bar .notice-shut { min-width: 40px; border: 0; background: none; }
+.phone-app .notices-list { position: fixed; z-index: 8; top: calc(8px + env(safe-area-inset-top)); left: 8px; right: 8px; margin: 0; width: auto; max-height: 70dvh; border-radius: 10px; padding: 6px 12px; }
+.phone-app .notices-head { display: flex; align-items: center; justify-content: space-between; position: sticky; top: -6px; background: var(--panel); }
+.phone-app .notices-head button { min-width: 44px; min-height: 44px; text-align: center; }
+.phone-app .notice-line .mini { min-height: 44px; }
+.ph-nav button { position: relative; }
+.ph-nav .notice-n { position: absolute; top: 4px; left: calc(50% + 14px); margin: 0; font-size: 11px; }
+
+/* A chart's source: its name, one or two words while something is wrong, and the whole of it on a press. */
+.cv-src { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
+button.cv-src-name { flex: 0 1 auto; min-width: 0; min-height: 0; padding: 2px 0; border: 0; background: none; color: var(--dim); overflow: hidden; text-overflow: ellipsis; }
+button.cv-src-name:hover { color: var(--white); }
+button.cv-src-mark { flex: none; min-height: 0; padding: 0 4px; border: 0; background: none; color: var(--warn); font-size: inherit; white-space: nowrap; }
+button.cv-src-mark::before { content: "● "; }
+.cv-src-says { max-width: min(420px, 100vw - 16px); padding: 8px 6px; color: var(--white); font-size: calc(12px * var(--fs-k)); white-space: normal; }
+.cv-src-says > :not(.cv-menu-items) { margin: 0 0 6px; padding: 0 8px; }
+.cv-src-says .cv-settings-note { margin: 4px 0 0; padding: 0; border: 0; background: none; color: inherit; }
+/* A price that is old never looks fresh. */
+.price-old :is(.qh-last, .qh-last .num, .qh-main .qh-chg, .qh-session, .qh-session .num) { color: var(--dim); }
+.qh-old { margin: 0 6px 0 4px; color: var(--warn); font-size: calc(11px * var(--fs-k)); white-space: nowrap; }
+.qh-old:empty { display: none; }
+/* The same mark on any other price: dimmer, with a small amber dot. */
+.is-old, button.num.sourced.is-old { color: var(--dim); }
+.is-old::before { content: "●"; margin-right: 6px; vertical-align: 0.25em; font-size: 0.5em; color: var(--warn); }
+.is-odd::before { content: "● "; font-size: 0.8em; }
+.wl-src:empty { display: none; }
+.l2-book.is-lost .l2-depth { filter: grayscale(1) opacity(0.85); }
+/* A small tile beside a big one has no foot: the mark alone stands beside the source's box, over the chart, as in a tile of the middle size. */
+.dt-tile.dt-small .cv { position: relative; }
+.dt-tile.dt-small .cv-foot:has(.cv-src-mark:not([hidden])) { display: block; position: absolute; z-index: 3; top: -23px; left: 162px; margin: 0; padding: 0; }
+.dt-tile.dt-small .cv-foot > :not(.cv-src), .dt-tile.dt-small .cv-src-name { display: none; }
+.dt-tile.dt-small .cv-foot > .cv-src { position: static; margin: 0; }
+/* Over the candles it has a ground of its own. */
+.phone-app .cv-over > button.cv-src-mark, .dt-tile.dt-small .cv-foot button.cv-src-mark { background: var(--panel); }
+.phone-app .cv-over > button.cv-src-mark { position: absolute; z-index: 1; top: 1px; right: 4px; min-height: 22px; padding: 0 8px; border-radius: 6px; color: var(--warn); font-size: 12px; }
+.phone-app .cv-over > .cv-src-mark::after { content: ""; position: absolute; inset: -4px -4px -14px; }
+/* The first line of figures ends before the mark. */
+.phone-app .cv-over:has(> .cv-src-mark:not([hidden])) .cv-read { margin-right: 104px; }
+.phone-app .ph-tile .cv-over { position: relative; }

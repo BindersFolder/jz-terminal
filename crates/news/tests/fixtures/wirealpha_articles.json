@@ -1,0 +1,87 @@
+{
+  "data": [
+    {
+      "id": "0b6f6d0e-6c39-4a41-9d64-6f1c2b9e0a11",
+      "title": "Acme Corp. Announces Third Quarter Results",
+      "body": "Acme Corp. today announced results for the third quarter ended September 30, 2026, with revenue up 12% from a year earlier and a raised outlook for the full year.",
+      "body_html": "<p onclick=\"x()\">Acme Corp. today announced</p>",
+      "author": "Acme Corp.",
+      "source": "prnewswire",
+      "category": null,
+      "tickers": [{"exchange": "NYSE", "ticker": "ACME"}],
+      "url": "https://www.prnewswire.com/news-releases/acme-301.html",
+      "published_at": "2026-12-02T21:05:00Z",
+      "ingested_at": "2026-12-02T21:07:31.123456Z",
+      "latency_ms": 151123,
+      "original_language": "en",
+      "translated_title": null,
+      "translated_body": null,
+      "article_metadata": {"insight": "made up"},
+      "sectors": null
+    },
+    {
+      "id": "1c7e7e1f-7d40-4b52-8e75-7f2d3c0f1b22",
+      "title": "Gold Trust Reports Holdings",
+      "body": "Results &amp; outlook for <b>GLDM</b> holders.",
+      "body_html": "<img src=x onerror=alert(1)>",
+      "author": "",
+      "source": "globenewswire",
+      "category": null,
+      "tickers": [{"exchange": "TSX", "ticker": "GLDM"}, {"exchange": "TSX", "ticker": "ZZZ"}],
+      "url": "javascript:alert(1)",
+      "published_at": "2026-12-02T21:00:00Z",
+      "ingested_at": "not a time",
+      "latency_ms": 5,
+      "sectors": null
+    },
+    {
+      "id": "2d8f8f20-8e51-4c63-9f86-803e4d102c33",
+      "title": "Widget Inc. Names a New Chief Financial Officer",
+      "body": "",
+      "source": "businesswire",
+      "tickers": [],
+      "url": "https://www.businesswire.com/news/home/2026/widget",
+      "published_at": "2026-12-02T20:00:00Z",
+      "latency_ms": 9
+    },
+    {
+      "id": "3e9090f1-9f62-4d74-a097-914f5e213d44",
+      "title": "",
+      "body": "No title.",
+      "source": "accesswire",
+      "tickers": [],
+      "url": "https://www.accesswire.com/1",
+      "published_at": "2026-12-02T20:30:00Z"
+    },
+    {
+      "id": "4fa1a102-a073-4e85-b1a8-a25060324e55",
+      "title": "Searches for gold rise",
+      "body": "A trend.",
+      "source": "google_trends",
+      "tickers": [],
+      "url": "https://trends.example.com/1",
+      "published_at": "2026-12-02T20:40:00Z"
+    },
+    {
+      "id": "50b2b213-b184-4f96-c2b9-b36171435f66",
+      "title": "To the moon",
+      "body": "A post.",
+      "source": "reddit",
+      "tickers": [{"exchange": "NYSE", "ticker": "ACME"}],
+      "url": "https://www.reddit.com/r/x/1",
+      "published_at": "2026-12-02T20:50:00Z"
+    },
+    {
+      "id": "61c3c324-c295-40a7-d3ca-c47282546077",
+      "title": "Something",
+      "body": "Unknown.",
+      "source": "Some Thing!",
+      "tickers": [],
+      "url": "https://example.com/1",
+      "published_at": "2026-12-02T21:10:00Z"
+    }
+  ],
+  "count": 7,
+  "limit": 50,
+  "offset": 0
+}

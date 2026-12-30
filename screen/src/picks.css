@@ -1,0 +1,32 @@
+/* The button "Add", which says Day or Keep once the stock is on one. As wide in all three. */
+html .pick-tap { min-width: calc(5ch + 12px); text-align: center; }
+html .pick-tap.pick-row { min-width: calc(4ch + 6px); margin: -2px 0 -2px 6px; padding: 0 2px; vertical-align: baseline; }
+td > :is(.sym, .hod-sym):has(+ .pick-row) { display: inline-block; min-width: 4ch; }
+@media (max-width: 1400px) { html .hod-row .pick-tap.pick-row { margin-left: 3px; } }
+html .askj-tap.pick-tap[aria-pressed="true"] { border-color: transparent; background: color-mix(in srgb, var(--cyan) 20%, var(--panel)); color: var(--cyan); }
+html .chart-menus > .pick-line, html .cv-foot > .pick-line { min-height: 22px; padding: 0 6px; font-size: calc(12px * var(--fs-k)); }
+html.phone .pick-big { min-height: 44px; padding: 0; border-color: var(--edge); border-radius: 10px; background: var(--key); color: var(--white); font: inherit; }
+html.phone .askj-tap.pick-big[aria-pressed="true"] { border-color: transparent; background: color-mix(in srgb, var(--cyan) 20%, var(--panel)); color: var(--cyan); }
+
+.scan-acts:has(> .pick-big) { grid-template-columns: repeat(4, 1fr); }
+
+/* The stock's menu: one word on a line. */
+.askj-pop.stock-menu { display: grid; gap: 1px; min-width: 136px; padding: 4px; border-color: var(--line); background: var(--panel); font-size: calc(13px * var(--fs-k)); }
+.sm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 4px 4px 10px; color: var(--dim); }
+.sm-head > b { font-weight: 600; }
+html .askj-pop.stock-menu .sm-item, html .askj-pop.stock-menu .askj-menu { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; width: 100%; min-height: 28px; padding: 4px 10px; border: 0; border-radius: 4px; background: none; color: var(--white); font: inherit; line-height: 20px; text-align: left; }
+html .askj-pop.stock-menu :is(.sm-item, .askj-menu):is(:hover, :focus-visible):not(:disabled) { background: var(--soft); }
+html .askj-pop.stock-menu .sm-item:disabled { color: var(--dim); opacity: 0.5; }
+html .askj-pop.stock-menu .sm-item[aria-pressed="true"] { color: var(--cyan); }
+html .askj-pop.stock-menu .askj-menu[aria-pressed="true"] { color: var(--violet); }
+.stock-menu small { color: var(--dim); font-size: calc(11.5px * var(--fs-k)); }
+html .askj-pop.stock-menu .sm-help { min-width: 22px; min-height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--dim); font: inherit; font-size: calc(11.5px * var(--fs-k)); line-height: 1; }
+html .askj-pop.stock-menu .sm-help:is(:hover, [aria-pressed="true"]) { border-color: var(--dim); color: var(--white); }
+.sm-form { display: flex; gap: 6px; padding: 4px; }
+.sm-form input { flex: 1 1 0; width: 14ch; min-width: 0; min-height: 28px; }
+.sm-form button { min-height: 28px; }
+.sm-why { padding: 6px 10px; }
+html.phone .askj-pop.stock-menu { min-width: 200px; font-size: 16px; }
+html.phone .askj-pop.stock-menu :is(.sm-item, .askj-menu) { min-height: 44px; align-items: center; }
+html.phone .askj-pop.stock-menu .sm-help { min-width: 36px; min-height: 36px; padding: 0; border-radius: 50%; }
+html.phone .sm-form :is(input, button) { min-height: 44px; font-size: 16px; }

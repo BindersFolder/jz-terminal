@@ -1,0 +1,8 @@
+[package]
+name = "jzhistory"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Recorded futures bars for replay: one small pack file per market, read by JZ Charts and JZ Terminal. Standard library only."
+
+[dependencies]

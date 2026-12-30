@@ -1,0 +1,46 @@
+[Unit]
+Description=Trading Station: the Schwab helper's gate (in: 127.0.0.1:8781 with the terminal's key; out: api.schwabapi.com:443 only)
+After=network-online.target
+# The terminal makes the key at the first save or sign-in; the guide writes
+# images.env (tools/schwab-mcp-install-check.sh build).
+ConditionPathExists=/opt/jz-terminal/schwab/gate/key
+ConditionPathExists=%h/.config/trading-schwab-mcp/images.env
+StartLimitIntervalSec=900
+StartLimitBurst=4
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/trading-schwab-mcp/images.env
+# Not before the lock was proven on this machine with a stand-in (the stamp).
+ExecStartPre=/opt/jz-terminal/tools/schwab-mcp-lock-check.sh --stamp
+ExecStartPre=-/usr/bin/docker rm -f trading-schwab-gate
+# On two networks of its own: schwab-mcp-out (published 127.0.0.1:8781 only,
+# and its way to Schwab) and schwab-mcp-in (internal: the helper's only
+# neighbour). Its code is gate.py from this folder, read only, run by the
+# same python image the helper is built on, named by digest.
+ExecStart=/usr/bin/docker run --rm --name trading-schwab-gate \
+  --network name=schwab-mcp-out,ip=172.31.182.2 \
+  --network name=schwab-mcp-in,ip=172.31.181.2 \
+  --publish 127.0.0.1:8781:8781 \
+  --user %U:%G \
+  --read-only \
+  --cap-drop ALL \
+  --security-opt no-new-privileges \
+  --memory 64m --memory-swap 64m --pids-limit 64 --cpus 0.5 \
+  --log-opt max-size=1m --log-opt max-file=1 \
+  --mount type=bind,source=/opt/jz-terminal/sidecar/schwab-mcp/gate.py,target=/gate/gate.py,readonly \
+  --mount type=bind,source=/opt/jz-terminal/schwab/gate,target=/gate/key,readonly \
+  --entrypoint /usr/local/bin/python3 \
+  ${PYTHON_IMAGE} \
+  -I -S /gate/gate.py --in 172.31.182.2:8781 --out 172.31.181.2:3128 \
+  --helper 172.31.181.3:8000 --key /gate/key/key
+ExecStop=/usr/bin/docker stop --time 5 trading-schwab-gate
+TimeoutStartSec=60
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=15
+RestartSteps=5
+RestartMaxDelaySec=300
+
+[Install]
+WantedBy=default.target

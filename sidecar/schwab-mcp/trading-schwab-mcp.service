@@ -1,0 +1,54 @@
+[Unit]
+Description=Trading Station: the Schwab helper for ASKJ (schwab-mcp 95ab0d4, read only, behind its gate)
+After=network-online.target trading-schwab-gate.service
+Requires=trading-schwab-gate.service
+# Not started at all while no sign-in exists: the terminal writes the files
+# when the Client ID and Secret are saved and Jeszie signs in on Setup.
+ConditionPathExists=/opt/jz-terminal/schwab/mcp/credentials.yaml
+ConditionPathExists=/opt/jz-terminal/schwab/mcp/token.json
+ConditionPathExists=/opt/jz-terminal/schwab/gate/key
+ConditionPathExists=%h/.config/trading-schwab-mcp/images.env
+# Give up after 4 failed starts in 15 minutes; a sign-in on Setup starts it again.
+StartLimitIntervalSec=900
+StartLimitBurst=4
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/trading-schwab-mcp/images.env
+# Not before the lock was proven on this machine with a stand-in, for this
+# docker, these images, this gate and these units (the stamp).
+ExecStartPre=/opt/jz-terminal/tools/schwab-mcp-lock-check.sh --stamp
+ExecStartPre=-/usr/bin/docker rm -f trading-schwab-mcp
+# No approval backend, no danger flag: the helper registers no tool that
+# places, replaces or cancels. Only on schwab-mcp-in (internal: no route
+# out, no published port): it reaches Schwab only through the gate's
+# tunnel, and only the gate reaches it. Its folder is read only but for
+# token.json, each file at most 1 MB. The Client ID, Secret and token
+# reach it only through those files; never an --env.
+ExecStart=/usr/bin/docker run --rm --name trading-schwab-mcp \
+  --network name=schwab-mcp-in,ip=172.31.181.3 \
+  --user %U:%G \
+  --read-only \
+  --tmpfs /tmp:rw,noexec,nosuid,size=16m \
+  --cap-drop ALL \
+  --security-opt no-new-privileges \
+  --memory 384m --memory-swap 384m --pids-limit 128 --cpus 1 \
+  --ulimit fsize=1048576:1048576 \
+  --log-opt max-size=5m --log-opt max-file=1 \
+  --env XDG_DATA_HOME=/data --env HOME=/tmp \
+  --env HTTPS_PROXY=http://172.31.181.2:3128 \
+  --mount type=bind,source=/opt/jz-terminal/schwab/mcp,target=/data/schwab-mcp,readonly \
+  --mount type=bind,source=/opt/jz-terminal/schwab/mcp/token.json,target=/data/schwab-mcp/token.json \
+  ${HELPER_IMAGE} \
+  server --http --host 172.31.181.3 --port 8000 --json --no-technical-tools \
+  --token-path /data/schwab-mcp/token.json
+ExecStop=/usr/bin/docker stop --time 10 trading-schwab-mcp
+TimeoutStartSec=60
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=15
+RestartSteps=5
+RestartMaxDelaySec=300
+
+[Install]
+WantedBy=default.target

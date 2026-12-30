@@ -1,0 +1,48 @@
+<!-- A stand-in, not a real page: an 8-K's -index-headers page, its document blocks shaped as the one shown in ~/ts-notes/sec-edgar-2026-12-02.md, section 5; whether the real page is raw or HTML-escaped could not be confirmed, so both are read; the research names "raw item codes" without their shape, so the <ITEMS> lines are a guess (the ITEM INFORMATION lines stand when they are not there). -->
+<SEC-HEADER>0000320193-26-000130.hdr.sgml : 20261202
+ACCESSION NUMBER:		0000320193-26-000130
+CONFORMED SUBMISSION TYPE:	8-K
+PUBLIC DOCUMENT COUNT:		6
+CONFORMED PERIOD OF REPORT:	20261202
+ITEM INFORMATION:		Results of Operations and Financial Condition
+ITEM INFORMATION:		Financial Statements and Exhibits
+<ITEMS>2.02
+<ITEMS>9.01
+FILED AS OF DATE:		20261202
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>8-K
+<SEQUENCE>1
+<FILENAME>aapl-20261202.htm
+<DESCRIPTION>8-K
+</DOCUMENT>
+<DOCUMENT>
+<TYPE>EX-99.1
+<SEQUENCE>2
+<FILENAME>a8-kex991q4202609262026.htm
+<DESCRIPTION>EX-99.1
+</DOCUMENT>
+<DOCUMENT>
+<TYPE>EX-99.2
+<SEQUENCE>3
+<FILENAME>a8-kex992slides.pdf
+<DESCRIPTION>EX-99.2 slides
+</DOCUMENT>
+<DOCUMENT>
+<TYPE>GRAPHIC
+<SEQUENCE>4
+<FILENAME>logo.jpg
+<DESCRIPTION>GRAPHIC
+</DOCUMENT>
+<DOCUMENT>
+<TYPE>EX-99.3
+<SEQUENCE>5
+<FILENAME>../../etc/passwd
+<DESCRIPTION>A name this program does not ask for
+</DOCUMENT>
+<DOCUMENT>
+<TYPE>EX-101.SCH
+<SEQUENCE>6
+<FILENAME>aapl-20261202.xsd
+<DESCRIPTION>XBRL TAXONOMY EXTENSION SCHEMA
+</DOCUMENT>

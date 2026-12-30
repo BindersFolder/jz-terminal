@@ -1,0 +1,50 @@
+/* The Scan tab. The rows' place is kept in scan.ts: a browser that also keeps it would move them twice. */
+.phone-app .ph-scan { overflow-anchor: none; padding-top: 0; }
+/* Stays in sight, so an old or failed read shows to a reader far down the list. */
+.phone-app .scan-head { position: sticky; top: 0; z-index: 2; margin: 0 -14px; padding: 6px 14px 10px; background: var(--bg); }
+.phone-app .scan-at { white-space: nowrap; }
+/* As easy to hit as any button here, without making the line taller. */
+.phone-app .scan-head .scan-light .hint-btn { height: 44px; margin: -10px 0; border: 0; background: none; font-size: 13px; }
+/* An old read's age needs the room, so only the dot stays by it. With the market closed a read is always old: there the word stays instead, unless the read failed. */
+.phone-app .scan-head:has(.scan-at.is-late) .scan-light:not([data-tone="off"]) .scan-dot + span { display: none; }
+.phone-app .scan-head:has(.scan-light[data-tone="off"]) .scan-at.is-late:not(.is-failed) { display: none; }
+.phone-app .scan-at.is-late { color: var(--warn); }
+.phone-app .scan-pick { width: 100%; }
+.phone-app .scan-says { display: grid; gap: 8px; }
+.phone-app .scan-says .note { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.phone-app .scan-off { color: var(--warn); min-width: 0; }
+.phone-app .scan-foot { display: grid; gap: 6px; }
+.phone-app .scan-foot p { margin: 0; overflow-wrap: anywhere; }
+
+.phone-app .scan-item + .scan-item { border-top: 1px solid var(--line); }
+.phone-app .scan-item .ph-li { grid-template-columns: minmax(0, 1fr) auto auto; }
+.phone-app .scan-top { flex-wrap: wrap; gap: 4px 8px; }
+.phone-app .scan-top .ph-sym { overflow-wrap: anywhere; }
+.phone-app .scan-px, .phone-app .scan-pct { text-align: right; white-space: nowrap; }
+.phone-app .scan-pct { min-width: 70px; }
+.phone-app .scan-line, .phone-app .scan-warns { grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; }
+.phone-app .scan-warns { display: flex; flex-wrap: wrap; gap: 5px 6px; margin-top: 2px; }
+.phone-app .scan-item .ph-tag { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+.phone-app .scan-item .ph-tag.is-count { border: 0; padding: 0; color: var(--dim); font-weight: 400; }
+.phone-app .scan-item .ph-tag.is-warn { color: var(--warn); }
+.phone-app .scan-item .ph-tag.is-dim { color: var(--dim); }
+.phone-app .scan-item.is-old .scan-px, .phone-app .scan-item.is-old .scan-pct { color: var(--dim); }
+
+.phone-app .scan-more { padding: 2px 14px 13px; background: var(--bg); }
+.phone-app .scan-body { display: grid; gap: 7px; padding: 6px 0 11px; }
+.phone-app .scan-body p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.phone-app .scan-why b { color: var(--white); }
+.phone-app .scan-ev { display: grid; grid-template-columns: minmax(72px, auto) minmax(0, 1fr) auto; gap: 8px; font-size: 14px; }
+.phone-app .scan-ev span { overflow-wrap: anywhere; }
+.phone-app .scan-news { font-size: 14px; }
+.phone-app .scan-news span { display: block; }
+
+/* Takes no room, so the rows do not move when it comes. */
+.phone-app .scan-new { position: sticky; bottom: 8px; height: 0; z-index: 2; }
+.phone-app .scan-new button { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; background: var(--raise); border-color: var(--line); border-radius: 22px; box-shadow: 0 4px 16px rgba(0, 0, 0, .6); }
+.scan-top .halt-chip { margin-left: 0; padding: 1px 6px; border-radius: 5px; font-size: 12px; }
+.phone-app .scan-halt p { margin: 9px 0 0; }
+.scan-more .halt-row[hidden] { display: none; }
+.scan-more .halt-row { padding-top: 6px; color: var(--red); font-size: 13px; }
+.scan-more .halt-row .t { margin-right: 6px; font-weight: 700; }
+.scan-more .halt-row .num { text-align: left; white-space: normal; }

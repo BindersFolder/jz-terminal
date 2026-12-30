@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A stand-in, not a real filing: a Schedule 13D/A with the element names in ~/ts-notes/sec-edgar-2026-12-02.md, section 6 (issuerCIK, reportingPersonInfo, aggregateAmountOwned, percentOfClass); the root and the nesting are a guess. -->
+<edgarSubmission xmlns="http://www.sec.gov/edgar/schedule13D">
+ <headerData><submissionType>SCHEDULE 13D/A</submissionType><previousAccessionNumber>0000905148-26-004000</previousAccessionNumber></headerData>
+ <formData>
+  <coverPageHeader>
+   <amendmentNo>3</amendmentNo>
+   <issuerInfo><issuerCIK>0001425287</issuerCIK><issuerName>Workhorse Group Inc.</issuerName></issuerInfo>
+   <dateOfEvent>11/30/2026</dateOfEvent>
+  </coverPageHeader>
+  <reportingPersons>
+   <reportingPersonInfo>
+    <reportingPersonCIK>0002097390</reportingPersonCIK>
+    <reportingPersonName>Motive GM Holdings II LLC</reportingPersonName>
+    <soleVotingPower>0</soleVotingPower>
+    <aggregateAmountOwned>2,500,000.00</aggregateAmountOwned>
+    <percentOfClass>4.7</percentOfClass>
+   </reportingPersonInfo>
+   <reportingPersonInfo>
+    <reportingPersonName>Motive Partners GP LLC</reportingPersonName>
+    <aggregateAmountOwned>2500000</aggregateAmountOwned>
+   </reportingPersonInfo>
+  </reportingPersons>
+ </formData>
+</edgarSubmission>

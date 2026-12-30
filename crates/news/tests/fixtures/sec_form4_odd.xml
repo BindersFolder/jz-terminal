@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<!-- A stand-in, not a real filing: a 4/A built from the odd shapes in ~/ts-notes/sec-edgar-2026-12-02.md, section 4 (booleans as 0/1, joint filers, a size in dollars, a price given only as a footnote, a value held after, an unknown code, a derivative line). -->
+<ownershipDocument>
+ <schemaVersion>X0609</schemaVersion><documentType>4/A</documentType><periodOfReport>2026-11-20</periodOfReport>
+ <dateOfOriginalSubmission>2026-11-24</dateOfOriginalSubmission>
+ <issuer><issuerCik>0001552033</issuerCik><issuerName>TransUnion</issuerName><issuerTradingSymbol>TRU</issuerTradingSymbol></issuer>
+ <reportingOwner>
+  <reportingOwnerId><rptOwnerCik>0000000101</rptOwnerCik><rptOwnerName>Big Holder LP</rptOwnerName></reportingOwnerId>
+  <reportingOwnerRelationship><isDirector>1</isDirector><isOfficer>0</isOfficer><isTenPercentOwner>1</isTenPercentOwner><isOther>0</isOther></reportingOwnerRelationship>
+ </reportingOwner>
+ <reportingOwner>
+  <reportingOwnerId><rptOwnerCik>0000000102</rptOwnerCik><rptOwnerName>Big Holder GP LLC</rptOwnerName></reportingOwnerId>
+  <reportingOwnerRelationship><isDirector>0</isDirector><isOfficer>0</isOfficer><isTenPercentOwner>1</isTenPercentOwner><isOther>0</isOther></reportingOwnerRelationship>
+ </reportingOwner>
+ <reportingOwner>
+  <reportingOwnerId><rptOwnerCik>0000000103</rptOwnerCik></reportingOwnerId>
+  <reportingOwnerRelationship><isOther>1</isOther><otherText>Member of a 13(d) group</otherText></reportingOwnerRelationship>
+ </reportingOwner>
+ <aff10b5One>1</aff10b5One>
+ <nonDerivativeTable>
+  <nonDerivativeTransaction>
+   <securityTitle><value>Common Stock</value></securityTitle>
+   <transactionDate><value>2026-11-20</value></transactionDate>
+   <transactionCoding><transactionFormType>4</transactionFormType><transactionCode>S</transactionCode><equitySwapInvolved>0</equitySwapInvolved></transactionCoding>
+   <transactionAmounts><transactionTotalValue><value>50,000.00</value></transactionTotalValue>
+    <transactionAcquiredDisposedCode><value>D</value></transactionAcquiredDisposedCode></transactionAmounts>
+   <postTransactionAmounts><valueOwnedFollowingTransaction><value>2500000</value></valueOwnedFollowingTransaction></postTransactionAmounts>
+   <ownershipNature><directOrIndirectOwnership><value>D</value></directOrIndirectOwnership></ownershipNature>
+  </nonDerivativeTransaction>
+  <nonDerivativeTransaction>
+   <securityTitle><value>Common Stock</value></securityTitle>
+   <transactionDate><value>2026-11-20</value></transactionDate>
+   <transactionCoding><transactionFormType>4</transactionFormType><transactionCode>S</transactionCode><equitySwapInvolved>1</equitySwapInvolved></transactionCoding>
+   <transactionAmounts><transactionShares><value>42.9157</value></transactionShares>
+    <transactionPricePerShare><footnoteId id="F2"/></transactionPricePerShare>
+    <transactionAcquiredDisposedCode><value>D</value></transactionAcquiredDisposedCode></transactionAmounts>
+   <postTransactionAmounts><sharesOwnedFollowingTransaction><footnoteId id="F3"/></sharesOwnedFollowingTransaction></postTransactionAmounts>
+   <ownershipNature><directOrIndirectOwnership><footnoteId id="F3"/></directOrIndirectOwnership></ownershipNature>
+  </nonDerivativeTransaction>
+  <nonDerivativeTransaction>
+   <securityTitle><value>Common Stock</value></securityTitle>
+   <transactionDate><value>2026-11-21</value></transactionDate>
+   <transactionCoding><transactionFormType>4</transactionFormType><transactionCode>P</transactionCode></transactionCoding>
+   <transactionAmounts><transactionShares><value>1000</value></transactionShares>
+    <transactionPricePerShare><value>0</value></transactionPricePerShare>
+    <transactionAcquiredDisposedCode><value>A</value></transactionAcquiredDisposedCode></transactionAmounts>
+   <postTransactionAmounts><sharesOwnedFollowingTransaction><value>1,000</value></sharesOwnedFollowingTransaction></postTransactionAmounts>
+   <ownershipNature><directOrIndirectOwnership><value>I</value></directOrIndirectOwnership></ownershipNature>
+  </nonDerivativeTransaction>
+  <nonDerivativeTransaction>
+   <securityTitle><value>Common Stock</value></securityTitle>
+   <transactionDate><value>2026-11-21</value></transactionDate>
+   <transactionCoding><transactionFormType>4</transactionFormType><transactionCode>Q</transactionCode></transactionCoding>
+   <transactionAmounts><transactionShares><value>5</value></transactionShares>
+    <transactionAcquiredDisposedCode><value>A</value></transactionAcquiredDisposedCode></transactionAmounts>
+   <postTransactionAmounts><sharesOwnedFollowingTransaction><value>1005</value></sharesOwnedFollowingTransaction></postTransactionAmounts>
+  </nonDerivativeTransaction>
+ </nonDerivativeTable>
+ <derivativeTable>
+  <derivativeTransaction>
+   <securityTitle><value>Stock Option (right to buy)</value></securityTitle>
+   <conversionOrExercisePrice><value>20.00</value></conversionOrExercisePrice>
+   <transactionDate><value>2026-11-20</value></transactionDate>
+   <transactionCoding><transactionFormType>4</transactionFormType><transactionCode>M</transactionCode></transactionCoding>
+   <transactionAmounts><transactionShares><value>2000</value></transactionShares>
+    <transactionPricePerShare><value>0</value></transactionPricePerShare>
+    <transactionAcquiredDisposedCode><value>D</value></transactionAcquiredDisposedCode></transactionAmounts>
+   <underlyingSecurity><underlyingSecurityTitle><value>Common Stock</value></underlyingSecurityTitle><underlyingSecurityShares><value>2000</value></underlyingSecurityShares></underlyingSecurity>
+   <postTransactionAmounts><sharesOwnedFollowingTransaction><value>0</value></sharesOwnedFollowingTransaction></postTransactionAmounts>
+   <ownershipNature><directOrIndirectOwnership><value>D</value></directOrIndirectOwnership></ownershipNature>
+  </derivativeTransaction>
+ </derivativeTable>
+ <footnotes>
+  <footnote id="F2">Price not reported; see the original filing.</footnote>
+  <footnote id="F3">Held through several funds.</footnote>
+ </footnotes>
+</ownershipDocument>

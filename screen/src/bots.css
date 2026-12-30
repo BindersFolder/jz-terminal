@@ -1,0 +1,191 @@
+/* A bot's card, in AskJ's chat and on the Bots page, and the page itself. */
+.bot-card { container-type: inline-size; max-width: 780px; margin-top: 8px; padding: 12px 14px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--fig); font-size: calc(13px * var(--fs-k)); }
+.bot-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding-bottom: 8px; }
+.bot-head h3 { min-width: 0; margin: 0; color: var(--white); font-size: calc(16px * var(--fs-k)); font-weight: 600; text-transform: none; overflow-wrap: anywhere; }
+.bot-head h3 a { color: inherit; text-decoration: none; }
+.bot-head h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bot-runs { color: var(--dim); }
+/* A line of its own, so longer words move nothing. */
+.bot-now { flex-basis: 100%; color: var(--white); }
+.bot-now:empty { display: none; }
+.bot-result:empty { display: none; }
+.bot-result { font-weight: 600; white-space: nowrap; }
+
+.bot-ln { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); }
+.bot-k { color: var(--dim); }
+.bot-v { min-width: 0; color: var(--white); overflow-wrap: anywhere; }
+html button.bot-v { display: block; width: 100%; min-height: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--white); text-align: left; white-space: normal; cursor: pointer; }
+html button.bot-v:hover { text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 3px; }
+.bot-side { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 10px; color: var(--dim); text-align: right; }
+.bot-side > :is(:empty, [hidden]) { display: none; }
+.bot-side button.link { color: var(--link); }
+.bot-side button.link.warn { color: var(--warn); }
+/* Narrow, in the pop-out chat and on the phone: what sets it goes under it. */
+@container (max-width: 560px) {
+  .bot-ln { grid-template-columns: 84px minmax(0, 1fr); }
+  .bot-side { grid-column: 2; justify-content: flex-start; text-align: left; }
+}
+
+.bot-ln.open > :is(.bot-v, .bot-side) { display: none; }
+.bot-edit { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: end; gap: 6px 8px; }
+.bot-edit :is(input, select, button) { min-height: 30px; }
+.bot-edit input { width: 92px; }
+.bot-edit input[type="time"] { width: 116px; }
+.bot-edit:has([name="money"]) { column-gap: 20px; }
+.bot-box { display: grid; gap: 2px; color: var(--dim); }
+.bot-pair { display: flex; align-items: center; gap: 6px; }
+.bot-ends { display: grid; gap: 6px; }
+.bot-edit input.need { border-color: var(--warn); }
+.bot-edit .bot-say { flex-basis: 100%; max-width: none; margin: 0; }
+
+.bot-more { padding: 6px 0; border-top: 1px solid var(--line); color: var(--dim); }
+.bot-more:empty { display: none; }
+.bot-q > p { color: var(--white); }
+.bot-choices { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 6px; }
+.bot-choices button { white-space: normal; text-align: left; }
+
+.bot-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 9px; border-top: 1px solid var(--line); }
+html button.bot-go { min-width: 132px; min-height: 34px; background: var(--fig); color: #000; font-weight: 600; }
+html button.bot-go:hover { background: var(--white); }
+.bot-filled { color: var(--violet); }
+.bot-filled::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: var(--violet); }
+.bot-nothing { margin-left: auto; color: var(--dim); }
+.bot-ask { color: var(--white); }
+.bot-say { margin: 6px 0 0; color: var(--dim); }
+.bot-say:empty { display: none; }
+.bot-say.warn { color: var(--warn); }
+.bot-card[aria-busy] .bot-acts { opacity: 0.6; }
+
+.bot-new { display: flex; gap: 8px; }
+.bot-new input { flex: 1 1 0; min-width: 0; }
+
+/* On the phone */
+.phone-app .bot-card { padding: 10px 14px; border-radius: 14px; font-size: 15px; }
+/* In the chat the answer's own frame is the card's. */
+.phone-app .cmsg > .bot-card { margin: 10px -14px -10px; border-width: 1px 0 0; border-radius: 0 0 14px 14px; }
+.phone-app .bot-head h3 { font-size: 17px; }
+.phone-app .bot-ln { grid-template-columns: 74px minmax(0, 1fr); gap: 0 10px; padding: 9px 0; }
+.phone-app :is(.bot-side, .bots-new) button.link { padding: 0; background: none; }
+.phone-app button.bot-v, .phone-app .bot-side button.link { min-height: 32px; border-radius: 0; }
+.phone-app .bot-edit { grid-column: 1 / -1; padding-top: 6px; }
+.phone-app .bot-pair { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; }
+/* As wide as its words, its edges and its arrow: where that leaves no room for the value, the value goes under it. */
+.phone-app .bot-pair select { flex: 1 1 calc(var(--chars) * 1ch + 46px); min-width: 0; }
+.phone-app .bot-pair input { flex: none; width: 84px; }
+.phone-app .bot-pair input[type="time"] { width: 138px; padding-inline: 8px; }
+.phone-app .bot-box { flex: 1 1 40%; min-width: 0; font-size: 13px; }
+.phone-app .bot-box input { width: 100%; }
+.phone-app .bot-ends { flex: 1 1 100%; min-width: 0; }
+.phone-app button.bot-go { flex: 1 1 auto; min-height: 54px; font-size: 17px; }
+.phone-app .bot-nothing { flex-basis: 100%; margin: 0; }
+/* Safari tells a tap only of what can be pressed: with this, one beside an open line puts it back too. */
+.phone-app :is(.ph-askj, .ph-page):has(.bot-edit) { cursor: pointer; }
+
+/* The Bots page. Not a grid: what stays in view would stay in its own cell. */
+.bots-page { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 1480px; min-width: 0; font-size: calc(13px * var(--fs-k)); }
+.bots-page [hidden] { display: none; }
+.bots-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 36px; }
+.bots-head h1 { margin: 0; min-width: 0; flex: 0 1 auto; color: var(--white); font: 600 calc(18px * var(--fs-k))/1.3 var(--mono); overflow-wrap: anywhere; }
+/* A long name gives way to the buttons beside it. */
+.bots-back + h1 { flex: 1 1 0; min-width: 160px; }
+.bots-back { color: var(--dim); text-decoration: none; white-space: nowrap; }
+.bots-says { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.bots-says:empty { display: none; }
+/* What it does now has a line of its own under its name. */
+.bots-now { order: 1; flex: 1 1 100%; color: var(--fig); }
+.bots-now:empty { display: none; }
+.bots-tools { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.bots-tools .bot-result { font-size: calc(18px * var(--fs-k)); }
+.bots-head .fold-pop a { display: block; padding: 5px 4px; }
+.bot-chip { padding: 1px 8px; border: 1px solid var(--line); border-radius: 10px; color: var(--dim); font-size: calc(11px * var(--fs-k)); white-space: nowrap; }
+.bots-trouble:empty { display: none; }
+
+.bots-new { display: grid; gap: 4px; max-width: 900px; }
+.bots-new input { min-height: 32px; }
+.bots-new .bot-say button.link { color: var(--link); white-space: normal; }
+.bots-empty { padding: 24px 16px; border-radius: 8px; background: var(--panel); }
+.bots-empty > p:first-child { margin: 0 0 10px; color: var(--white); }
+.bots-empty > p:last-child { margin: 10px 0 0; }
+
+.bots-totals { display: flex; flex-wrap: wrap; gap: 4px 34px; padding: 11px 14px; border-radius: 8px; background: var(--panel); color: var(--dim); }
+.bots-totals b { color: var(--white); font-weight: 600; }
+.bots-totals .bot-result.up { color: var(--green); }
+.bots-totals .bot-result.down { color: var(--red); }
+/* Stays in view over a long list, over the buttons of its rows too. */
+.bots-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: 34px; padding: 11px 14px; border-radius: 8px; background: var(--panel); color: var(--dim); }
+.bots-top > .bots-totals { flex: 1 1 0; padding: 0; }
+
+.bots-list { padding: 0 14px; border-radius: 8px; background: var(--panel); }
+:is(.bots-list, .bots-totals):empty { display: none; }
+.bots-cols, .bot-row { display: grid; grid-template-columns: minmax(220px, 3fr) minmax(0, 5fr) 110px 84px 34px; gap: 0 14px; align-items: center; }
+.bots-cols { padding: 8px 0 6px; color: var(--dim); font-size: calc(11px * var(--fs-k)); }
+.bots-cols > :nth-child(3), .bot-row-today { text-align: right; }
+.bot-row { position: relative; min-height: 46px; padding: 8px 0; border-top: 1px solid var(--line); }
+.bot-row:hover .bot-name { text-decoration: underline; text-underline-offset: 3px; }
+.bot-row-name { display: grid; gap: 1px; min-width: 0; }
+.bot-row-name small { color: var(--dim); font-size: calc(11px * var(--fs-k)); }
+.bot-row-name small:empty { display: none; }
+.bot-name { color: var(--white); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+/* The whole row opens the bot; its buttons lie over that. */
+.bot-name::after { content: ""; position: absolute; inset: 0; }
+.bot-row :is(.bot-main, .fold, .bot-under) { position: relative; z-index: 1; }
+.bot-row-now { min-width: 0; color: var(--fig); overflow-wrap: anywhere; }
+.bot-row:is([data-state="over"], [data-state="paused"]) :is(.bot-name, .bot-row-now) { color: var(--dim); }
+.bot-row[data-state="over"] :is(.bot-name, .bot-result) { font-weight: 400; }
+html button.bots-over { display: block; width: 100%; min-height: 46px; padding: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; color: var(--dim); text-align: left; }
+html button.bots-over:hover { color: var(--white); }
+.bots-over::after { content: " \25B8"; }
+.bots-over[aria-expanded="true"]::after { content: " \25BE"; }
+.bot-main { display: flex; gap: 10px; }
+.bot-main button { min-width: 84px; }
+.bot-row > :has(> .fold) { justify-self: end; }
+.bot-under { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.bot-under:empty { display: none; }
+.bot-row > .bot-under { padding-top: 8px; }
+.bot-under > .bot-edit { flex: 1 1 100%; min-width: 0; padding-bottom: 8px; }
+.bot-card > .bot-under { padding: 8px 0; border-top: 1px solid var(--line); }
+
+/* One bot */
+.bot-one { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: 8px; align-items: start; }
+.bot-one h2 { margin-bottom: 6px; color: var(--dim); font-weight: 400; }
+.bot-rule, .bot-sigs { padding: 12px 14px; border-radius: 8px; background: var(--panel); }
+.bot-rule .bot-ln { grid-template-columns: minmax(0, 1fr); }
+.bot-rule .bot-side { justify-content: flex-start; text-align: left; }
+.bot-typed { color: var(--dim); overflow-wrap: anywhere; }
+.bot-typed span { color: var(--fig); }
+.bot-right { display: grid; gap: 8px; }
+.bot-out { padding: 12px 14px; border-radius: 8px; background: var(--panel); }
+.bot-out .bots-totals { padding: 0; }
+.bot-sig { display: grid; grid-template-columns: 78px 70px minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); color: var(--fig); }
+.bot-sig b { color: var(--white); }
+.bot-sig .bot-result.up { color: var(--green); }
+.bot-sig .bot-result.down { color: var(--red); }
+.bot-sig small { display: block; color: var(--dim); font-size: calc(12px * var(--fs-k)); }
+
+/* How many signals are new, on the AskJ icon: it lies over it and moves nothing. */
+.rail-a, .ph-nav button { position: relative; }
+.bot-n { position: absolute; top: 3px; right: 7px; min-width: 15px; padding: 0 3px; border-radius: 8px; background: var(--mark); color: #000; font: 700 calc(10px * var(--fs-k))/15px var(--mono); text-align: center; }
+.bot-n:empty { display: none; }
+.ph-nav .bot-n { top: 2px; right: auto; left: calc(50% + 8px); font-size: 11px; line-height: 17px; min-width: 17px; }
+
+@media (max-width: 760px) {
+  .bots-cols { display: none; }
+  .bots-cols + .bot-row { border-top: 0; }
+  .bots-says { order: 1; flex-basis: 100%; }
+  .bot-row { grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 2px 10px; }
+  .bot-row-now { grid-area: 2 / 1 / 3 / -1; }
+  .bot-one { grid-template-columns: minmax(0, 1fr); }
+  .bot-sig { grid-template-columns: 62px 48px minmax(0, 1fr) auto; gap: 0 8px; }
+  .bots-totals { gap: 4px 18px; }
+  /* Only what bots do not do stays in view: the figures would take three lines. */
+  .bots-top { display: contents; }
+  .bots-top > .bots-totals { padding: 11px 14px; }
+  .bots-nothing { position: sticky; top: 0; z-index: 2; padding: 5px 14px; background: var(--bg); }
+}
+/* Up to the edge of the phone's page, over its margin. */
+.phone-app :is(.bots-top, .bots-nothing) { top: -6px; }
+.phone-app .bots-page { font-size: 15px; }
+.phone-app .bots-head h1 { font-size: 20px; }
+.phone-app .bot-rule .bot-ln { grid-template-columns: minmax(0, 1fr); }
+.phone-app .bot-sig { grid-template-columns: 76px 50px minmax(0, 1fr) auto; }
+.phone-app .askj-tabs a.askj-tab { display: inline-flex; align-items: center; background: var(--key); color: var(--white); text-decoration: none; }

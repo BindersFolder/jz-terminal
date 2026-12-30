@@ -1,0 +1,9 @@
+[package]
+name = "jz-welcome-slide"
+version = "0.1.0"
+edition = "2024"
+description = "The JZ Terminal welcome slide, drawn pixel by pixel in Rust"
+publish = false
+
+# Nothing here on purpose: the whole picture is made by this crate's own code.
+[dependencies]

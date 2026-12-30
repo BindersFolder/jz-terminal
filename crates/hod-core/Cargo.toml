@@ -1,0 +1,9 @@
+[package]
+name = "hod-core"
+version = "0.1.0"
+edition = "2024"
+description = "Zero-unsafe Rust engine for Small Cap High-of-Day Momentum stock scanning"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }

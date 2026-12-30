@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A stand-in, not a real filing: a Schedule 13G with the element names in ~/ts-notes/sec-edgar-2026-12-02.md, section 6; the root and the nesting are not given there and are a guess. -->
+<edgarSubmission xmlns="http://www.sec.gov/edgar/schedule13g">
+ <headerData><submissionType>SCHEDULE 13G</submissionType></headerData>
+ <formData>
+  <coverPageHeader>
+   <issuerInfo><issuerCik>0001425287</issuerCik><issuerName>Workhorse Group Inc.</issuerName>
+    <issuerCusips><issuerCusipNumber>98138J206</issuerCusipNumber></issuerCusips></issuerInfo>
+   <eventDateRequiresFilingThisStatement>11/28/2026</eventDateRequiresFilingThisStatement>
+  </coverPageHeader>
+  <coverPageHeaderReportingPersonDetails>
+   <reportingPersonName>Example Index Advisers LP</reportingPersonName>
+   <reportingPersonBeneficiallyOwnedNumberOfShares><soleVotingPower>0.00</soleVotingPower><sharedVotingPower>1000.00</sharedVotingPower></reportingPersonBeneficiallyOwnedNumberOfShares>
+   <reportingPersonBeneficiallyOwnedAggregateNumberOfShares>1234567.00</reportingPersonBeneficiallyOwnedAggregateNumberOfShares>
+   <classPercent>7.48</classPercent>
+   <typeOfReportingPerson>IA</typeOfReportingPerson>
+  </coverPageHeaderReportingPersonDetails>
+ </formData>
+</edgarSubmission>

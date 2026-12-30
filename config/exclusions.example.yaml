@@ -1,0 +1,10 @@
+# Format for config/exclusions.yaml. Each item has a name, the tickers it
+# covers, and "on": true or false. "on" is quoted because some YAML readers
+# take a bare on as the value true.
+items:
+  - name: "Example item one"
+    tickers: ["XMPA", "XMPB"]
+    "on": true
+  - name: "Example item two"
+    tickers: ["XMPC"]
+    "on": false

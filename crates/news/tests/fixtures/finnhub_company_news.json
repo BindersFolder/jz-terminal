@@ -1,0 +1,35 @@
+[
+  {
+    "category": "company",
+    "datetime": 1588289207,
+    "headline": "Apple's results beat estimates as services grow",
+    "id": 25286,
+    "image": "https://finnhub.io/api/logo?symbol=AAPL",
+    "related": "AAPL",
+    "source": "Yahoo",
+    "summary": "Apple's quarterly revenue rose, led by services and wearables, while iPhone sales slipped.",
+    "url": "https://finnhub.io/api/news?id=25286"
+  },
+  {
+    "category": "company",
+    "datetime": 1588285607,
+    "headline": "Microsoft‮ and Apple rise",
+    "id": 25287,
+    "image": "",
+    "related": "AAPL",
+    "source": "MarketWatch",
+    "summary": "<p>MSFT &amp; AAPL &lt;b&gt;gain&lt;/b&gt;.</p>",
+    "url": "javascript:alert(1)"
+  },
+  {
+    "category": "company",
+    "datetime": 1588282007,
+    "headline": "",
+    "id": 25288,
+    "image": "",
+    "related": "AAPL",
+    "source": "Yahoo",
+    "summary": "",
+    "url": "https://finnhub.io/api/news?id=25288"
+  }
+]

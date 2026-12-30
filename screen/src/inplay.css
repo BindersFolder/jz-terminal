@@ -1,0 +1,187 @@
+/* The button "AskJ", as wide lit as unlit. */
+html .askj-tap { box-sizing: border-box; min-height: 0; padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--dim); font-size: calc(10.5px * var(--fs-k)); font-weight: 400; line-height: 1.35; letter-spacing: 0; white-space: nowrap; }
+html .askj-tap:hover { color: var(--white); border-color: var(--dim); }
+html .askj-tap[aria-busy] { opacity: 0.6; }
+/* In a table's row: it adds no height, and stands at one place under symbols of up to five letters. */
+.askj-row { margin: -2px 6px; vertical-align: baseline; }
+td > :is(.sym, .hod-sym):has(+ .askj-row) { display: inline-block; min-width: 5ch; }
+@media (max-width: 1400px) { td > .hod-sym:has(+ .askj-row) { min-width: 0; } .hod-row .askj-row { margin-inline: 2px 0; padding: 0 1px; } .hod-row .askj-row + .halt-chip { margin-left: 3px; } }
+/* the five-pillars list: a place of its own at the end of the symbol's column, so its badges and a halt keep theirs */
+.sc-list td:has(> .askj-row) { position: relative; box-sizing: border-box; min-width: calc(81px * var(--fs-k)); padding-right: calc(28px * var(--fs-k)); }
+.sc-list .askj-row { position: absolute; right: 1px; margin: 0; padding: 0; font-size: calc(10px * var(--fs-k)); }
+.sc-list .sym:has(+ .askj-row) { min-width: 0; }
+/* its alerts: under the symbol where the table is tight */
+.sc table.al td.sym { white-space: normal; }
+.sc table.al .askj-row { margin: 0; }
+/* Beside the name on the Trade page: on the line under the symbol, after the "⋯" where that stands there. */
+.qt-tags { position: absolute; left: 0; top: calc(28px * var(--fs-k)); display: flex; gap: 4px; height: calc(18px * var(--fs-k)); }
+.area-trade:has(> .wp-bare) .qt-tags { left: calc(20px * var(--fs-k)); }
+.qt-compact.is-typing .qt-tags { visibility: hidden; }
+/* A narrow column has no room for it beside the words of an old price. */
+@container (max-width: 250px) { .qt-head:has(.qt-old:not(:empty, [hidden])) > .qt-tags { display: none; } }
+/* On the phone it is a button like those beside it. */
+html.phone .askj-big { min-height: 44px; padding: 0; border-color: var(--edge); border-radius: 10px; background: var(--key); color: var(--white); font: inherit; }
+/* Lit it is violet everywhere: after the phone's own colours. */
+html .askj-tap[aria-pressed="true"] { border-color: transparent; background: color-mix(in srgb, var(--violet) 24%, var(--panel)); color: var(--violet); }
+
+/* A row's "⋯": seen when the row is pointed at, and always where nothing can point. Its reach is larger than its dots. */
+html button.askj-more { position: relative; min-height: 0; margin: 0 2px; padding: 0 4px; border: 0; background: none; color: var(--dim); font: inherit; line-height: 1; opacity: 0; }
+html button.askj-more::after { content: ""; position: absolute; inset: -8px -4px; }
+html button.askj-more:hover { color: var(--white); }
+:is(tr, li, .wl-row, .wl-with-more):is(:hover, :focus-within) .askj-more, .askj-more:focus-visible { opacity: 1; }
+@media (hover: none) { html button.askj-more { opacity: 1; } html button.askj-more::after { inset: -15px -20px -15px -4px; } }
+.wl-with-more { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+
+.askj-pop {
+  position: fixed; inset: auto; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; box-sizing: border-box; margin: 0; width: max-content; max-width: min(440px, 100vw - 8px); padding: 6px 8px 6px 12px; overflow: auto;
+  border: 1px solid color-mix(in srgb, var(--violet) 40%, var(--panel)); border-radius: 6px; background: color-mix(in srgb, var(--violet) 9%, var(--panel)); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7); color: var(--fig); font-size: calc(12px * var(--fs-k));
+}
+.askj-pop:not(.stock-menu) button { background: var(--soft); }
+html.phone .askj-pop { font-size: 15px; }
+html.phone .askj-pop button { min-height: 44px; padding: 0 12px; border-radius: 8px; font-size: 15px; }
+html.phone .askj-pop:not(.stock-menu) > :is(span, small, p) { flex: 1 1 100%; }
+html.phone .askj-pop:not(.stock-menu) button { flex: 1 1 0; background: var(--key); }
+
+/* The page In play: the list, the stock, and what is held of it with its news. It ends where the window does. */
+.ip-page { display: grid; gap: 8px; min-width: 0; font-size: calc(13px * var(--fs-k)); }
+.ip-page [hidden] { display: none; }
+.ip-page h2 { margin: 0; color: var(--white); font: inherit; font-weight: 600; text-transform: none; }
+.ip-page p { margin: 0; }
+.ip-head { display: flex; align-items: center; gap: 14px; min-height: 36px; }
+.ip-head h1 { margin: 0; color: var(--white); font: 600 calc(18px * var(--fs-k))/1.3 var(--mono); }
+.ip-head form { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ip-look { width: 24ch; min-width: 0; min-height: 32px; }
+.ip-look.need { border-color: var(--warn); }
+.ip-head > .fold { margin-left: auto; }
+.ip-head .fold-pop { max-width: min(330px, 100vw - 8px); }
+.ip-quick { display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 100%; }
+.ip-coach { display: inline-flex; align-items: center; gap: 6px; color: var(--white); }
+
+.ip-grid { display: grid; grid-template-columns: clamp(180px, 16vw, 270px) minmax(0, 1fr) clamp(270px, 25vw, 420px); gap: 10px; height: max(520px, calc(100vh - var(--ip-top, 100px) - 14px)); min-width: 0; }
+.ip-grid > * { min-width: 0; min-height: 0; }
+.ip-card { min-width: 0; min-height: 0; padding: 12px 14px; border-radius: 6px; background: var(--panel); }
+.ip-card-head { display: flex; align-items: center; gap: 8px; min-height: calc(20px * var(--fs-k)); margin-bottom: 6px; }
+.ip-card-head > :last-child:not(:first-child) { margin-left: auto; }
+
+.ip-left { display: flex; flex-direction: column; gap: 8px; }
+.ip-cards { display: grid; gap: 8px; align-content: start; }
+.ip-item { position: relative; border-radius: 6px; background: var(--panel); }
+.ip-item.on { background: var(--raise); box-shadow: inset 2px 0 0 var(--mark); }
+html .ip-page button.ip-pick { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px 8px; width: 100%; padding: 10px 14px; border: 0; background: none; box-shadow: none; color: var(--fig); font: inherit; text-align: left; white-space: normal; }
+/* always three lines: a card never grows with its words */
+.ip-pick > b { color: var(--white); font-size: calc(14px * var(--fs-k)); font-weight: 600; }
+.ip-pick > :is(b:first-child, .ip-state) { grid-column: 1 / -1; }
+.ip-pick > .ip-state { overflow: hidden; font-size: calc(12px * var(--fs-k)); text-overflow: ellipsis; white-space: nowrap; }
+html .ip-page button.ip-off { position: absolute; top: 6px; right: 4px; min-height: 0; padding: 4px 8px; border: 0; background: none; color: var(--dim); font: inherit; line-height: 1.2; }
+html .ip-page button.ip-off:hover { color: var(--white); }
+.ip-pick > :is(.ip-pct, .ip-when) { justify-self: end; font-size: calc(12px * var(--fs-k)); white-space: nowrap; }
+.ip-pick > .ip-when:empty, .ip-past .ip-pick > .ip-pct { display: none; }
+.ip-page .ip-past :is(b, .ip-pct, .ip-when) { color: var(--dim); }
+.ip-page .ip-past .ip-pick > b:first-child { color: var(--white); }
+.ip-pct.up { color: var(--green); }
+.ip-pct.down { color: var(--red); }
+.ip-cost { margin-top: auto; padding: 0 2px 2px; color: var(--dim); font-size: calc(11px * var(--fs-k)); line-height: 1.5; }
+
+.ip-middle { display: grid; grid-template-rows: minmax(180px, 1fr) minmax(0, calc(338px * var(--fs-k))); gap: 10px; }
+.ip-main { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 6px 14px; }
+.ip-title { display: flex; align-items: center; gap: 10px; min-width: 0; white-space: nowrap; }
+.ip-sym { color: var(--white); font-size: calc(18px * var(--fs-k)); font-weight: 600; }
+.ip-about { display: flex; flex: 1 1 0; gap: 10px; min-width: 0; }
+.ip-about > :empty { display: none; }
+.ip-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--dim); }
+.ip-name.warn { color: var(--warn); }
+.ip-about > .ip-when { margin-left: auto; }
+.ip-last > b { color: var(--white); font-size: calc(18px * var(--fs-k)); font-weight: 600; margin-right: 6px; }
+.ip-chart { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; }
+main.pg .ip-chart .cv-body { min-height: 0; }
+
+.ip-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 10px; min-height: 0; }
+.ip-half { display: flex; flex-direction: column; }
+.ip-age { color: var(--warn); font-size: calc(11.5px * var(--fs-k)); }
+.ip-half .ip-table { flex: 1 1 0; min-height: 0; overflow: auto; scrollbar-width: none; }
+.ip-old > .ip-table { opacity: 0.6; }
+.ip-table table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.ip-table :is(th, td) { height: calc(23px * var(--fs-k)); padding: 0 6px; border: 0; font-size: calc(12.5px * var(--fs-k)); }
+.ip-table tr > :first-child:not(.mm-bid) { padding-left: 0; text-align: left; }
+.ip-table tr > :last-child { padding-right: 0; }
+.ip-table thead th { position: sticky; top: 0; z-index: 1; background: var(--panel); color: var(--dim); font-weight: 400; }
+.ip-table .l2-depth .mm-bid.up, .ip-table .l2-depth .mm-ask.down { color: var(--white); }
+.ip-line { min-height: calc(20px * var(--fs-k)); padding-top: 6px; color: var(--fig); font-size: calc(11.5px * var(--fs-k)); text-wrap: balance; }
+.ip-figures { display: grid; gap: 2px; width: min(340px, 100vw - 40px); }
+.ip-figures .askj-obi-row { grid-template-columns: 8ch 1fr 6ch; padding: 4px 0; }
+
+.ip-right { display: flex; flex-direction: column; gap: 10px; }
+/* long news never presses what is held together */
+.ip-yours { flex: none; max-height: 60%; overflow: auto; }
+.ip-news { display: flex; flex-direction: column; flex: 0 1 auto; }
+.ip-news-list { min-height: 0; overflow: auto; }
+.ip-news-list > * { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.ip-news-list > :first-child { padding-top: 0; border-top: 0; }
+.ip-news-list small { color: var(--dim); font-size: calc(11.5px * var(--fs-k)); }
+.ip-headline > p { color: var(--white); }
+.ip-word { color: var(--violet); }
+.ip-news-list a { color: inherit; text-decoration: none; }
+.ip-news-list a:hover { text-decoration: underline; }
+.ip-news-list > .ip-all { display: block; padding-bottom: 0; color: var(--dim); }
+/* a kept place of two lines beside the button: nothing under it moves */
+.ip-says { flex: 1 1 0; min-width: 0; max-height: 2.6em; overflow: hidden; color: var(--dim); font-size: calc(11px * var(--fs-k)); line-height: 1.3; }
+.ip-says.warn { color: var(--warn); }
+.ip-yours .fold > .more-btn { min-height: 0; padding: 0; border: 0; background: none; color: var(--dim); font: inherit; font-size: calc(11.5px * var(--fs-k)); }
+.ip-yours .ip-wrong > .more-btn { color: var(--warn); }
+.ip-accounts { display: grid; gap: 4px; }
+html .ip-page button.ip-whose { min-height: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+.ip-pos .ip-card-head { flex-wrap: wrap; white-space: nowrap; }
+.ip-pos + .ip-pos { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ip-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 4px 0; }
+.ip-row > b { color: var(--white); font-weight: 600; white-space: nowrap; }
+.ip-held { font-size: calc(17px * var(--fs-k)); }
+.ip-held .num { font-size: inherit; font-weight: 600; }
+.ip-page .ip-held .num.dim { color: var(--dim); }
+.ip-order { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--white); }
+.ip-order + .ip-order { margin-top: 0; padding-top: 4px; border-top: 0; }
+.ip-grid.is-none { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; }
+.ip-none { padding: 22px 18px; color: var(--white); grid-row: 1; }
+/* Too narrow for three columns: one under the other, and the page scrolls. */
+@media (max-width: 1000px) {
+  .ip-grid { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .ip-middle { grid-template-rows: 380px auto; }
+  /* the ten best prices and their head */
+  .ip-half .ip-table { flex: none; height: calc(253px * var(--fs-k)); }
+}
+
+/* On the phone: the list, the stock, what is held, the news, the cost. */
+.phone-app .ip-page { font-size: 15px; gap: 10px; }
+.phone-app .ip-head { gap: 8px; }
+.phone-app .ip-head h1 { display: none; }
+.phone-app .ip-head form { flex: 1 1 0; }
+.phone-app .ip-look { width: 100%; }
+.phone-app .ip-grid { display: flex; flex-direction: column; height: auto; }
+.phone-app .ip-left { display: contents; }
+.phone-app .ip-card, .phone-app .ip-cards { border-radius: 14px; }
+.phone-app .ip-cards { gap: 0; background: var(--panel); overflow: hidden; }
+.phone-app .ip-cards:empty { display: none; }
+.phone-app .ip-item { border-radius: 0; background: none; }
+.phone-app .ip-item + .ip-item { border-top: 1px solid var(--line); }
+.phone-app .ip-item.on { background: var(--soft); }
+html.phone .ip-page button.ip-pick { display: flex; align-items: baseline; gap: 8px; min-height: 48px; padding: 12px 48px 12px 14px; border-radius: 0; }
+.phone-app .ip-pick > b { font-size: 16px; }
+.phone-app .ip-pick > .ip-px { order: 1; }
+.phone-app .ip-pick > .ip-state { flex: 1 1 0; font-size: 14px; }
+.phone-app .ip-pick > :is(.ip-pct, .ip-when) { order: 2; min-width: 5ch; font-size: 14px; text-align: right; }
+html.phone .ip-page button.ip-off { top: 0; right: 0; min-width: 44px; min-height: 48px; font-size: 18px; }
+.phone-app .ip-middle { display: flex; flex-direction: column; gap: 10px; }
+.phone-app .ip-main { padding: 12px 14px; }
+.phone-app .ip-title { flex-wrap: wrap; gap: 6px 10px; }
+.phone-app :is(.ip-sym, .ip-last > b) { font-size: 20px; }
+.phone-app .ip-title .askj-line { order: 3; min-height: 44px; padding: 0 14px; border-radius: 10px; font-size: 15px; }
+.phone-app .ip-title .button { display: inline-flex; align-items: center; order: 4; margin-left: auto; border-radius: 10px; }
+.phone-app .ip-title .ip-about { flex: 1 1 100%; order: 5; min-height: 1.5em; }
+.phone-app .ip-two { grid-template-columns: minmax(0, 1fr); }
+.phone-app .ip-half .ip-table { flex: none; height: auto; overflow: visible; }
+.phone-app .ip-two.is-short { gap: 0; border-radius: 14px; background: var(--panel); overflow: hidden; }
+.phone-app .is-short > .ip-half { padding-block: 10px; border-radius: 0; }
+.phone-app .is-short > .ip-half + .ip-half { border-top: 1px solid var(--line); }
+.phone-app .is-short .ip-table:has(table) { display: none; }
+.phone-app .ip-line { font-size: 15px; min-height: 0; padding-top: 2px; }
+.phone-app :is(.ip-yours, .ip-news-list) { max-height: none; overflow: visible; }
+.phone-app .ip-cost { order: 9; margin: 0; font-size: 13px; }

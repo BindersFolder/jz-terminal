@@ -1,0 +1,41 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "tests/library_test"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+hod-core = { path = "crates/hod-core" }
+ibapi = "=5.8.0"
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+sha2 = "0.10"
+parquet = { version = "60", default-features = false, features = ["snap"] }
+tempfile = "3"
+regex = "1"
+ureq = { version = "2", features = ["json"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "sync"] }
+station-core = { path = "crates/core" }
+store = { path = "crates/store" }
+alpaca = { path = "crates/alpaca" }
+kalshi = { path = "crates/kalshi" }
+moomoo = { path = "crates/moomoo" }
+moomoo_trade = { path = "crates/moomoo_trade" }
+schwab = { path = "crates/schwab" }
+webull = { path = "crates/webull" }
+ninjatrader = { path = "crates/ninjatrader" }
+broker = { path = "crates/broker" }
+alerts = { path = "crates/alerts" }
+strategies = { path = "crates/strategies" }
+claude = { path = "crates/claude" }
+
+# Tests need no debugger: errors still name file and line, and builds are smaller.
+[profile.dev]
+debug = "line-tables-only"

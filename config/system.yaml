@@ -1,0 +1,73 @@
+# paper or live. Changed by hand only; Claude never changes it.
+mode: paper
+
+# own_book or shared_pool.
+claude_money: own_book
+
+# Per strategy and per mode: auto, alerts or approve.
+autonomy:
+  bot1:
+    paper: auto
+    live: alerts
+  bot1_ai:
+    paper: auto
+    live: alerts
+  claude:
+    paper: auto
+    live: alerts
+  me:                 # Jeszie's own trades from the order ticket
+    paper: auto
+    live: alerts
+
+# Starting money in each strategy's paper book, in dollars.
+paper_money:
+  bot1: 5000
+  bot1_ai: 5000
+  claude: 5000
+  me: 5000            # Jeszie's own book; the Limits page can change it
+
+# bot1_ai: bot1's rules plus the AI layer, in its own book, to compare with bot1 on paper.
+bot1_ai:
+  rules: bot1         # the bot1 section below, read as is
+  ai_layer: true      # follows saved Fed calls for the core; bot1 itself keeps ai_layer: false
+
+# Order limits per strategy, in dollars of order value (shares x price).
+# These lines seed a strategy's first row in the store (table limit_settings);
+# after that the terminal's Limits page is the one place they change, and a
+# hand edit here is reported, not taken (Fix 6). Paper autonomy likewise.
+# Set by Jeszie 2026-11-27. A limit never refuses an order that only reduces
+# or closes a position. A strategy with no line here cannot send orders.
+# Kept above Bot 1's rules: research programs rewrite from that line down.
+limits:
+  bot1: {per_order: 7500, per_day: 20000}
+  bot1_ai: {per_order: 7500, per_day: 20000}
+  claude: {per_order: 7500, per_day: 20000}
+  me: {per_order: 7500, per_day: 20000}
+
+# Who may borrow (Jeszie, 2026-11-27, Fix 5: "40%" meant exactly what the
+# backtest assumed). sleeve_slots: each of the strategy's tested sleeves may
+# borrow its slot, 20% of the book's equity at its signal close (the slot in
+# Bot 1's rules below), both at once, whatever the book's value has done
+# since and whether or not the core is overdrawn. Nothing else may borrow.
+# A strategy not listed is cash only.
+borrow:
+  bot1: sleeve_slots
+  bot1_ai: sleeve_slots
+
+# Bot 1's rules, written by its research prompts. Sources under results/bot1/.
+# mode and autonomy for bot1 are the top-level lines above; only Jeszie changes them.
+bot1:
+  core: {engine: QQQ, safe: GLD, line_days: 200}
+  funding: on_top
+  slot: 0.20
+  margin_rate: 0.055  # a year, on borrowed money
+  size_rule: false    # true = a sleeve trade that starts on a wild day uses half its slot
+  ai_layer: false     # true = the bot follows saved Fed calls for the core
+  cash: BIL
+  trade_as: {GLD: GLDM, QQQ: QQQM}
+  starting_money: 5000   # bot equity starts here on paper (paper_money.bot1)
+  live_money: 0       # bot equity starts here on live. Set in Prompt 14.
+  cost: {slippage: 0.0003, per_share: 0.005, min_per_order: 1.00, max_share_of_trade: 0.01}
+  sleeves:            # one line per picked sleeve
+    - {name: XLC dip-buy, ticker: XLC, family: DIP-BUY, enabled: true, exit_above_avg_days: 5, line_days: 200, max_days: 10, rsi_below: 10, stop: 0.08}
+    - {name: XLY dip-buy, ticker: XLY, family: DIP-BUY, enabled: true, exit_above_avg_days: 5, line_days: 200, max_days: 10, rsi_below: 10, stop: 0.08}

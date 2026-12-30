@@ -1,0 +1,8 @@
+{
+  "_note": "Shaped like Alpaca's Most active stocks answer (docs page: Most active stocks); volumes made up.",
+  "most_actives": [
+    {"symbol": "EVRL", "volume": 212000000, "trade_count": 410000},
+    {"symbol": "SPY", "volume": 60000000, "trade_count": 500000}
+  ],
+  "last_updated": "2026-12-05T01:00:00Z"
+}

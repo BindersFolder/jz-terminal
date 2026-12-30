@@ -1,0 +1,25 @@
+[package]
+name = "moomoo"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64 = "0.22"
+chrono = { workspace = true }
+ed25519-dalek = { version = "2", features = ["pkcs8", "pem"] }
+getrandom = "0.2"
+serde_json = { workspace = true }
+sha1 = "0.10"
+sha2 = { workspace = true }
+tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+ureq = { workspace = true }
+zeroize = "1"
+
+[features]
+# Tests only: Moomoo's own addresses are not in the build; a client reaches
+# a closed local port or the stand-in it was given.
+fake = []
+
+[dev-dependencies]
+tempfile = { workspace = true }

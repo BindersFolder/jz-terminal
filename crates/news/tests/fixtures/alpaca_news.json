@@ -1,0 +1,52 @@
+{
+  "news": [
+    {
+      "id": 36113773,
+      "headline": "Apple And Microsoft Shares Rise On Upgrade Reports",
+      "author": "A Writer",
+      "created_at": "2026-12-02T20:58:10Z",
+      "updated_at": "2026-12-02T20:59:00Z",
+      "summary": "Both shares rose after the reports.",
+      "content": "<p>Apple Inc. &amp; Microsoft Corp. shares rose on Tuesday after two analysts raised their targets.</p><script>alert(1)</script><p>The notes cited services growth and cloud demand.</p>",
+      "images": [{"size": "thumb", "url": "https://cdn.example.com/x.jpg"}],
+      "symbols": ["AAPL", "MSFT", "not a ticker"],
+      "source": "benzinga",
+      "url": "https://www.benzinga.com/news/26/12/36113773/apple-and-microsoft"
+    },
+    {
+      "id": 36113000,
+      "headline": "Gold Extends Gains",
+      "author": "",
+      "created_at": "2026-12-02T19:30:00Z",
+      "updated_at": "2026-12-02T19:30:00Z",
+      "summary": "",
+      "content": "Gold rose for a third day as the dollar eased.",
+      "images": [],
+      "symbols": ["GLD"],
+      "source": "benzinga",
+      "url": "javascript:alert(1)"
+    },
+    {
+      "id": 36112000,
+      "headline": "Markets Wrap",
+      "author": "",
+      "created_at": "2026-12-02T18:00:00Z",
+      "updated_at": "2026-12-02T18:00:00Z",
+      "summary": "",
+      "content": "",
+      "images": [],
+      "symbols": [],
+      "source": "",
+      "url": null
+    },
+    {
+      "id": 36111000,
+      "headline": "",
+      "created_at": "2026-12-02T18:30:00Z",
+      "symbols": ["X"],
+      "source": "benzinga",
+      "url": "https://www.benzinga.com/x"
+    }
+  ],
+  "next_page_token": "MTcwMTQ2NDQwMDAwMDAwMDAwMHwzNjExMzc3Mw=="
+}

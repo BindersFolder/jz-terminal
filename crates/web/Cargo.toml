@@ -1,0 +1,58 @@
+[package]
+name = "web"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+alerts = { workspace = true }
+alpaca = { workspace = true }
+anyhow = { workspace = true }
+argon2 = "0.5"
+axum = "0.8"
+backtest = { path = "../backtest" }
+base64 = "0.22"
+broker = { workspace = true }
+chrono = { workspace = true }
+claude = { workspace = true }
+daytrade = { path = "../daytrade" }
+engine = { path = "../engine" }
+futures-core = "0.3"
+getrandom = "0.2"
+host = { path = "../host" }
+jzhistory = { path = "../jzhistory" }
+kalshi = { workspace = true }
+mcp_client = { path = "../mcp_client" }
+moomoo = { workspace = true }
+moomoo_trade = { workspace = true }
+news = { path = "../news" }
+# Sign-in keys: ES256 (ECDSA on P-256) signature checks, pure Rust.
+p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
+qtmath = { path = "../qtmath" }
+regex = { workspace = true }
+schwab = { workspace = true }
+hod-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+sha2 = { workspace = true }
+station-core = { workspace = true }
+store = { workspace = true }
+strategies = { workspace = true }
+tokio = { workspace = true, features = ["net"] }
+ureq = { workspace = true }
+# Browserbase: the browse tool drives a remote browser over its CDP websocket.
+tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+webull = { workspace = true }
+
+[dev-dependencies]
+alpaca = { workspace = true, features = ["fake"] }
+kalshi = { workspace = true, features = ["fake"] }
+mcp_client = { path = "../mcp_client", features = ["fake"] }
+moomoo = { workspace = true, features = ["fake"] }
+moomoo_trade = { workspace = true, features = ["fake"] }
+schwab = { workspace = true, features = ["fake"] }
+tempfile = { workspace = true }
+tower = { version = "0.5", features = ["util"] }
+webull = { workspace = true, features = ["fake"] }
+ed25519-dalek = { version = "2", features = ["pkcs8", "pem"] }

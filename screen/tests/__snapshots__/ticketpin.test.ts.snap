@@ -1,0 +1,124 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the regular ticket's requests and words, pinned > Claude's draft: filled in, then used up once sent > filled from the draft 1`] = `
+{
+  "out": "Filled in from Claude's ticket: SELL 3 GLDM limit $72.50. Check it, then Preview; nothing is sent until you tap Send.",
+  "send": "Send (paper) [off]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > Claude's draft: filled in, then used up once sent > the drafts 1`] = `"Prepared by Claude (not sent)SELL 3 GLDM limit $72.50a noteFill ticketDismiss"`;
+
+exports[`the regular ticket's requests and words, pinned > a change after the Preview takes Send away; a double click sends once > sent, answer unknown 1`] = `
+{
+  "out": "Sent; IBKR's answer did not come, so it is saved as unknown and will not be resent: me-20261202-GLDM-BUY.",
+  "send": "Send (paper) [off]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > a limit sale: its price in the body; a sale that closes or reduces is said > closes 1`] = `
+{
+  "out": "Preview: every check passedOrderSELL 3.0000 SPYValue$215.40At$71.80Engine's cost$1.06IBKR commission$1.00Margin change$0.00me cash$10.00me SPY3.0000This sale closes the position: nothing stops it.",
+  "send": "Send (paper) [on]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > a limit sale: its price in the body; a sale that closes or reduces is said > reduces, a notice, IBKR's warning 1`] = `
+{
+  "out": "Preview: every check passedOrderSELL 3.0000 SPYValue$215.40At$71.80Engine's cost$1.06IBKR commission$1.00Margin change$0.00me cash$10.00me SPY5.0000This sale only reduces a position: nothing stops it.SPY is on your exclusion list "x".IBKR: Order price is far from the last",
+  "send": "Send (paper) [on]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > a refusal, a server error, a check on the page: each said, nothing sent > no limit price 1`] = `
+{
+  "out": "A limit order needs a limit price.",
+  "send": "Send (paper) [off]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > a refusal, a server error, a check on the page: each said, nothing sent > no symbol 1`] = `
+{
+  "out": "Type a symbol.",
+  "send": "Send (paper) [off]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > a refusal, a server error, a check on the page: each said, nothing sent > refused 1`] = `
+{
+  "out": "Preview: refusedOrderBUY 100.0000 GLDMValue$9,000.00At$90.00me cash$5,000.00me GLDM0.0000over_order_limit: $9,000.00 is over the $7,500.00 per order",
+  "send": "Send (paper) [off]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > a refusal, a server error, a check on the page: each said, nothing sent > server error 1`] = `
+{
+  "out": "no price for ZZZ to run the checks on (no quote); use a limit order",
+  "send": "Send (paper) [off]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > a refusal, a server error, a check on the page: each said, nothing sent > whole shares 1`] = `
+{
+  "out": "Shares: a whole number, 1 or more (IBKR takes whole shares only).",
+  "send": "Send (paper) [off]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > a send the server refuses before the engine (no fresh preview) is said above > server wants a preview 1`] = `
+{
+  "out": "preview this ticket first (Preview runs every check and IBKR's what-if); then sendPreview: every check passedOrderBUY 3.0000 GLDMValue$215.40At$71.80Engine's cost$1.06IBKR commission$1.00Margin change$0.00me cash$5,000.00me GLDM0.0000",
+  "send": "Send (paper) [off]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > an excluded ticker: Go ahead sends once more with go_ahead; two quick taps of Go ahead send once and say it once > need go ahead 1`] = `
+{
+  "out": "GLDM is on your exclusion list "Gold". Press Go ahead to trade it once. Go aheadPreview: every check passedOrderBUY 3.0000 GLDMValue$215.40At$71.80Engine's cost$1.06IBKR commission$1.00Margin change$0.00me cash$5,000.00me GLDM0.0000",
+  "send": "Send (paper) [off]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > an excluded ticker: Go ahead sends once more with go_ahead; two quick taps of Go ahead send once and say it once > sent once 1`] = `
+{
+  "out": "Sent: me-20261202-GLDM-BUY (PreSubmitted).",
+  "send": "Send (paper) [off]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > live: Send (LIVE) in its colour; the live Gateway starting is said and Send stays off > live Gateway starting 1`] = `
+{
+  "out": "Preview: refusedOrderBUY 1.0000 GLDMValue—At—me cash—me GLDM—live_gateway_starting: your book is live: the live Gateway is starting for the ticket",
+  "send": "Send (LIVE) [off]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > live: Send (LIVE) in its colour; the live Gateway starting is said and Send stays off > passed, live 1`] = `
+{
+  "out": "Preview: every check passedOrderBUY 1.0000 GLDMValue$215.40At$71.80Engine's cost$1.06IBKR commission$1.00Margin change$0.00me cash$5,000.00me GLDM0.0000",
+  "send": "Send (LIVE) [on] [live]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > market on open, paper: the preview's and the send's requests byte for byte, and every word > before a preview 1`] = `
+{
+  "out": "",
+  "send": "Send (paper) [off]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > market on open, paper: the preview's and the send's requests byte for byte, and every word > passed, paper 1`] = `
+{
+  "out": "Preview: every check passedOrderBUY 3.0000 GLDMValue$215.40At$71.80Engine's cost$1.06IBKR commission$1.00Margin change$0.00me cash$5,000.00me GLDM0.0000",
+  "send": "Send (paper) [on]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > market on open, paper: the preview's and the send's requests byte for byte, and every word > sent 1`] = `
+{
+  "out": "Sent: me-20261202-GLDM-BUY (PreSubmitted).",
+  "send": "Send (paper) [off]",
+}
+`;
+
+exports[`the regular ticket's requests and words, pinned > the page's own words: the form, its labels, its ? > the page 1`] = `"<div></div><section class="panel"><h2>Order ticket<span class="hint"><button type="button" class="hint-btn" aria-label="Explain Order ticket" aria-describedby="hint-27" aria-expanded="false">?</button><span class="hint-tip" role="tooltip" id="hint-27">Your own trades, into the book named me. Preview runs every check the order engine has and IBKR's what-if, and sends nothing; Send runs every check again and spends the Preview, so one Preview sends one order. Several orders a day in the same symbol and side are allowed in your own book, each with its own Preview and reference (the first me-day-symbol-side, then -2, -3, up to 50 a day); every check counts all of the day's orders and all working ones. When an earlier one of that symbol and side had no clear answer from IBKR, the Preview says so and Send waits for Send anyway ticked. Preview again for another order; the Books page shows it under the me book. Options and futures on the ticket: coming.</span></span></h2><form class="ticket"><label class="row">Symbol <input name="symbol" value="" autocomplete="off" autocapitalize="characters" required=""></label><div class="seg" role="radiogroup" aria-label="Side"><label><input type="radio" name="side" value="BUY" checked=""> Buy</label><label><input type="radio" name="side" value="SELL"> Sell</label></div><label class="row">Shares <input name="shares" type="number" min="1" step="1" inputmode="numeric" required=""></label><label class="row">Dollars <input name="dollars" type="text" inputmode="decimal" autocomplete="off" placeholder="or an amount"><input type="hidden" name="sized_by" value="shares"></label><p class="small ticket-sizes">Shares or dollars: the same order, fill in either. <span class="hint"><button type="button" class="hint-btn" aria-label="Explain shares or dollars" aria-describedby="hint-25" aria-expanded="false">?</button><span class="hint-tip" role="tooltip" id="hint-25">Shares or dollars: two ways to say one order; fill in either, and the one typed last is the one meant. The order is always whole shares (IBKR takes no fractions here). A buy by dollars is rounded down, so it never costs more than the amount (before commission); a sale by dollars is rounded down too and is never more than your book holds free to sell. The price used: for a limit order, the limit itself (exact); for market on open, the ask of IBKR's quote for a buy and the bid for a sale, an estimate (the fill may differ). With no usable quote (none read, between 8:20 and 9:35 am, or the side missing) a market order by dollars is not converted. Preview works the shares out again from its own quote and refuses when they differ; every limit and check runs on the shares.</span></span> <span class="ticket-typed"></span> <span class="small ticket-sizing dim" aria-live="polite"></span></p><label class="row">Order type <select name="order_type"><option value="moo">Market on open (by 9:15 am)</option><option value="limit">Limit, for the day (market hours)</option></select></label><label class="row" hidden="">Limit price <input name="limit_price" type="number" step="0.01" min="0.01" inputmode="decimal"></label><label class="row">Session <select name="session"><option value="regular">Regular</option><option value="extended">Extended (pre + after)</option></select> <span class="hint"><button type="button" class="hint-btn" aria-label="Explain session" aria-describedby="hint-26" aria-expanded="false">?</button><span class="hint-tip" role="tooltip" id="hint-26">Regular: 9:30 am to 4:00 pm. Extended: a limit for the day that may also fill in pre-market (4:00 to 9:30 am) and after hours (4:00 to 8:00 pm); sent only in those hours, at most 10% from IBKR's last trade of the last 60 seconds, and it ends unfilled at 8:00 pm. Its price is not changed in place: cancel it and enter a new one. IBKR has no overnight session here: it closed its OVERNIGHT venue on Dec 6, 2026.</span></span></label><div class="actions"><button type="submit">Preview</button><button type="button" class="primary" disabled="">Send (paper)</button></div></form></section><div></div>"`;

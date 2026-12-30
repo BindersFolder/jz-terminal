@@ -1,0 +1,52 @@
+/* The moving headlines: one rounded card a story, with its stock on a darker part. They fade at both ends. */
+.news-ticker { flex: none; min-width: 0; }
+.news-ticker[hidden] { display: none; }
+/* On Trade the strip over the chart is the one: the News drawer's rests. */
+#app:has(> .news-ticker:not([hidden])) .drawer .news-ticker { display: none; }
+#app > .news-ticker { padding-bottom: 6px; }
+.nt-bar { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.nt-viewport { flex: 1 1 200px; min-width: 0; overflow: hidden; --fade: 28px; -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+.nt-track { display: inline-flex; align-items: center; column-gap: 10px; white-space: nowrap; will-change: transform; }
+.nt-empty { padding: 0 var(--fade); line-height: 34px; }
+.nt-item { display: inline-flex; flex: none; align-items: center; gap: 10px; height: 34px; padding: 0 12px 0 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.nt-item button { min-height: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.nt-item .nt-who { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 8px 0 4px; border-radius: 7px; background: var(--soft); color: var(--fig); }
+.nt-logo { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 5px; overflow: hidden; background: var(--line); color: var(--fig); font-size: calc(11px * var(--fs-k)); font-weight: 700; }
+.nt-logo.has { background: #fff; }
+.nt-logo img { width: 100%; height: 100%; object-fit: contain; }
+.nt-sym { color: var(--white); font-weight: 700; }
+.nt-price:empty, .nt-chg:empty { display: none; }
+.nt-price, .nt-chg { font-variant-numeric: tabular-nums; }
+.nt-chg { padding: 1px 6px; border-radius: 5px; background: var(--line); }
+.nt-chg.up { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green); }
+.nt-chg.down { background: color-mix(in srgb, var(--red) 18%, transparent); color: var(--red); }
+.nt-item .nt-open { max-width: 52ch; overflow: hidden; text-overflow: ellipsis; color: var(--white); }
+.nt-item .nt-open:hover, .nt-item .nt-who:hover .nt-sym { text-decoration: underline; }
+.nt-time { padding-left: 10px; border-left: 1px solid var(--line); color: var(--dim); }
+/* A press release, here and in the lists: orange in every tone, for green is a price that rose. */
+:root { --press: #F5821F; }
+.nrel { display: inline-block; margin-right: 6px; padding: 0 5px; border-radius: 3px; background: var(--press); color: #000; font-size: calc(10px * var(--fs-k)); font-weight: 700; line-height: 1.5; letter-spacing: 0.02em; }
+.nt-item .nrel { margin-right: 0; }
+.nt-item.nt-release { border-color: color-mix(in srgb, var(--press) 60%, var(--line)); }
+li.nt-release:not(.news-fresh) { --tint: color-mix(in srgb, var(--press) 10%, transparent); border-radius: 2px; background: var(--tint); box-shadow: 4px 0 0 var(--tint), -4px 0 0 var(--tint); }
+@media (prefers-reduced-motion: reduce) { .nt-viewport { overflow-x: auto; } }
+
+.nt-item[data-rank="hot"] { border-color: var(--white); background: color-mix(in srgb, var(--white) 14%, transparent); }
+.nt-item[data-rank="hot"] .nt-sym { font-size: 1.15em; }
+.nt-item[data-rank="hot"] .nt-open { font-weight: 600; }
+.nt-item[data-rank="rest"] .nt-open { color: var(--dim); }
+.nt-own .news-ticker { padding: 12px; font-size: calc(17px * var(--fs-k)); }
+.nt-own .nt-hide { display: none; }
+.nt-own .nt-track { align-items: stretch; }
+.nt-own .nt-item { flex-wrap: wrap; align-content: center; gap: 6px 10px; box-sizing: border-box; width: 470px; height: 138px; padding: 14px 18px; border-radius: 12px; white-space: normal; }
+.nt-own .nt-item .nt-open { order: 5; flex: 0 0 100%; max-width: none; text-align: left; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.nt-own .nt-time { margin-left: auto; padding-left: 0; border-left: 0; }
+.nt-own .nt-item[data-rank="hot"] { width: 580px; }
+.nt-own .nt-item .nt-who { height: 32px; }
+.nt-own .nt-logo { width: 26px; height: 26px; }
+.nt-own .nt-item[data-rank="hot"] .nt-open { font-size: 1.12em; }
+/* A ticker window kept at its older, lower height. */
+@media (max-height: 165px) {
+  .nt-own .news-ticker { padding: 8px 12px; font-size: calc(15px * var(--fs-k)); }
+  .nt-own .nt-item { height: calc(100vh - 18px); padding: 6px 14px; gap: 2px 10px; }
+}

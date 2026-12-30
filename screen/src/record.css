@@ -1,0 +1,16 @@
+/* The record button: a soft red dot. While it records the dot breathes and the stock stands under it. */
+.rec-b { --rec: #c9696b; }
+.rec-dot { flex: none; display: block; box-sizing: border-box; width: 15px; height: 15px; margin: 4px; border-radius: 50%; background: var(--rec); box-shadow: 0 0 0 3px color-mix(in srgb, var(--rec) 22%, transparent); }
+.rec-b:hover .rec-dot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--rec) 32%, transparent); }
+html button.rail-a.rec-b:not(.hint-btn)[aria-pressed="true"] { color: var(--rec); box-shadow: none; }
+.rec-b.is-on .rec-dot { border-radius: 4px; animation: rec-breath 2.4s ease-in-out infinite; }
+html button.rec-bar { display: inline-flex; align-items: center; gap: 4px; }
+.rec-bar .rec-dot { width: 9px; height: 9px; margin: 3px; box-shadow: none; }
+.rec-bar.is-on { color: var(--rec); }
+html.phone .rec-at { display: none; }
+html button.rec-at { justify-content: center; min-width: 22px; min-height: 22px; padding: 0 3px; border-color: transparent; background: none; }
+html button.mini.rec-b.rec-at[aria-pressed="true"] { background: none; box-shadow: none; }
+@keyframes rec-breath { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .rec-b.is-on .rec-dot { animation: none; } }
+/* Its own chart: on the page, so that it reads its prices, and never seen or touched. */
+.rec-host { position: fixed; right: 0; bottom: 0; z-index: -1; width: 640px; height: 360px; overflow: hidden; opacity: 0; pointer-events: none; }

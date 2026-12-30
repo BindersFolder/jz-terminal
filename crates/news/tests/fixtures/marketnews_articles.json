@@ -1,0 +1,101 @@
+{
+  "data": [
+    {
+      "id": "art_1",
+      "title": "Palmfield Foods to Be Acquired by Oakridge Partners for $7 a Share",
+      "url": "https://www.businesswire.com/news/home/1/en/",
+      "source": { "name": "Business Wire", "domain": "businesswire.com" },
+      "publisher": "Business Wire",
+      "published_at": "2026-12-23T21:05:00Z",
+      "ingested_at": "2026-12-23T21:05:01Z",
+      "category": "stocks",
+      "type": "press_release",
+      "tickers": ["PLMF", "OAK"],
+      "listings": [
+        { "symbol": "PLMF", "exchange": "NASDAQ" },
+        { "symbol": "OAK", "exchange": "NYSE" }
+      ],
+      "snippet": "SPRINGFIELD--(BUSINESS WIRE)--Palmfield Foods, Inc. (Nasdaq: PLMF) today said",
+      "summary": "Made up.",
+      "body": "SPRINGFIELD--([BUSINESS WIRE](https://www.businesswire.com))--**Palmfield Foods, Inc.** (Nasdaq: [PLMF](#financial-modal)) today said it agreed to be bought for $7 a share."
+    },
+    {
+      "id": "art_2",
+      "title": "Smith Law Highlights Employment Services",
+      "url": "https://www.accessnewswire.com/newsroom/en/2",
+      "source": { "name": "ACCESS Newswire", "domain": "accessnewswire.com" },
+      "published_at": "2026-12-23T20:00:00Z",
+      "ingested_at": "2026-12-23T20:00:40Z",
+      "tickers": ["ACCS"],
+      "listings": [{ "symbol": "ACCS", "exchange": "AMEX" }],
+      "snippet": "Smith Law",
+      "body": "**GAFFNEY, SC / [ACCESS Newswire](https://www.accessnewswire.com/) / December 23, 2026 /** Smith Law today said it offers services."
+    },
+    {
+      "id": "art_3",
+      "title": "Better Life Pharma Announces Stock Option Grant",
+      "url": "https://www.newsfilecorp.com/release/3",
+      "source": { "name": "Newsfile Corp", "domain": "newsfilecorp.com" },
+      "published_at": "2026-12-23T19:00:00Z",
+      "ingested_at": "2026-12-23T19:01:00Z",
+      "tickers": ["BETR", "BETRF"],
+      "listings": [
+        { "symbol": "BETR", "exchange": "NASDAQ" },
+        { "symbol": "BETR", "exchange": "CSE" },
+        { "symbol": "BETRF", "exchange": "OTC" }
+      ],
+      "snippet": "Better Life Pharma",
+      "body": "Vancouver - Better Life Pharma Inc. (CSE: BETR / OTCQB: BETRF / FSE: NPAU) says its shares trade under the symbol BETR."
+    },
+    {
+      "id": "art_4",
+      "title": "LISX Technologies Receives an Exemption",
+      "url": "https://www.globenewswire.com/news-release/4",
+      "source": { "name": "GlobeNewswire", "domain": "globenewswire.com" },
+      "published_at": "2026-12-23T18:00:00Z",
+      "ingested_at": "2026-12-23T18:01:30Z",
+      "tickers": [],
+      "listings": [],
+      "snippet": "OAK RIDGE, Dec. 23, 2026 (GLOBE NEWSWIRE) -- LISX Technologies Inc. (NASDAQ: LISX)",
+      "body": null
+    },
+    {
+      "id": "art_5",
+      "title": "Zoom Bright Enters a Partnership",
+      "url": "https://www.prnewswire.com/news-releases/5.html",
+      "source": { "name": "PR Newswire", "domain": "prnewswire.com" },
+      "published_at": "2026-12-23T12:00:00Z",
+      "ingested_at": null,
+      "tickers": ["ZBRT"],
+      "listings": [{ "symbol": "ZBRT", "exchange": "NASDAQ" }],
+      "snippet": "Zoom Bright Enters a Partnership",
+      "summary": null,
+      "body": null
+    },
+    {
+      "id": "art_6",
+      "title": "3 Stocks to Watch",
+      "url": "https://example.com/6",
+      "source": { "name": "Example", "domain": "example.com" },
+      "published_at": "2026-12-23T13:00:00Z",
+      "ingested_at": "2026-12-23T13:00:00Z",
+      "tickers": ["PLMF"],
+      "listings": [{ "symbol": "PLMF", "exchange": "NASDAQ" }],
+      "snippet": "x",
+      "body": "(Nasdaq: PLMF)"
+    },
+    {
+      "id": "art_7",
+      "title": "",
+      "url": "https://www.prnewswire.com/news-releases/7.html",
+      "source": { "name": "PR Newswire", "domain": "prnewswire.com" },
+      "published_at": "2026-12-23T13:00:00Z",
+      "ingested_at": "2026-12-23T13:00:00Z",
+      "tickers": [],
+      "listings": [],
+      "snippet": "",
+      "body": "x"
+    }
+  ],
+  "meta": { "count": 7, "next_cursor": "abc", "plan": "pro", "delayed_minutes": 0 }
+}

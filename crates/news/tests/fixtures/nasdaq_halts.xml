@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:ndaq="http://www.nasdaqtrader.com/">
+  <channel>
+    <title>NASDAQTrader.com</title>
+    <link>http://www.nasdaqtrader.com</link>
+    <description>NASDAQ Trade Halts</description>
+    <copyright>Copyright 2026. All rights reserved.</copyright>
+    <pubDate>Sat, 28 Nov 2026 00:00:29 GMT</pubDate>
+    <ttl>1</ttl>
+    <ndaq:numItems>3</ndaq:numItems>
+    <item>
+      <title>CHAI</title>
+      <pubDate>Fri, 27 Nov 2026 05:00:00 GMT</pubDate>
+      <ndaq:HaltDate>11/27/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>16:50:00.000</ndaq:HaltTime>
+      <ndaq:IssueSymbol>CHAI</ndaq:IssueSymbol>
+      <ndaq:IssueName>Core AI Hldgs Cmn</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T1</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      
+    </item>
+<item>
+      <title>LAB</title>
+      <pubDate>Fri, 27 Nov 2026 05:00:00 GMT</pubDate>
+      <ndaq:HaltDate>11/27/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>16:50:00.000</ndaq:HaltTime>
+      <ndaq:IssueSymbol>LAB</ndaq:IssueSymbol>
+      <ndaq:IssueName>Standard BioTools Inc.</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T1</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      
+    </item>
+<item>
+      <title>GDHG</title>
+      <pubDate>Fri, 27 Nov 2026 05:00:00 GMT</pubDate>
+      <ndaq:HaltDate>11/27/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>16:50:00.000</ndaq:HaltTime>
+      <ndaq:IssueSymbol>GDHG</ndaq:IssueSymbol>
+      <ndaq:IssueName>Golden Heaven Grp Hld Ord A</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T1</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      
+    </item>
+  </channel>
+</rss>

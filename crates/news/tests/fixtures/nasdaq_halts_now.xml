@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:ndaq="http://www.nasdaqtrader.com/">
+  <channel>
+    <title>NASDAQTrader.com</title>
+    <link>http://www.nasdaqtrader.com</link>
+    <description>NASDAQ Trade Halts, made-up tickers</description>
+    <pubDate>Mon, 30 Nov 2026 14:34:00 GMT</pubDate>
+    <ttl>1</ttl>
+    <ndaq:numItems>8</ndaq:numItems>
+    <item>
+      <title>YZAB</title>
+      <ndaq:HaltDate>11/30/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>09:33:20.101</ndaq:HaltTime>
+      <ndaq:IssueSymbol>YZAB</ndaq:IssueSymbol>
+      <ndaq:IssueName>Twice Halted Cmn</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:ResumptionDate>11/30/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>09:33:20</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime />
+    </item>
+    <item>
+      <title>MNOP</title>
+      <ndaq:HaltDate>11/30/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>09:33:02.186</ndaq:HaltTime>
+      <ndaq:IssueSymbol>MNOP</ndaq:IssueSymbol>
+      <ndaq:IssueName>Mnop Hldgs Cmn</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>M</ndaq:ReasonCode>
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+    </item>
+    <item>
+      <title>ABCD</title>
+      <ndaq:HaltDate>11/30/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>09:32:59.550</ndaq:HaltTime>
+      <ndaq:IssueSymbol>ABCD</ndaq:IssueSymbol>
+      <ndaq:IssueName>Abcd Inc Cmn</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:ResumptionDate>11/30/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>09:32:59</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime />
+    </item>
+    <item>
+      <title>EFGH</title>
+      <ndaq:HaltDate>11/30/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>09:30:31.640</ndaq:HaltTime>
+      <ndaq:IssueSymbol>EFGH</ndaq:IssueSymbol>
+      <ndaq:IssueName>Efgh Corp Cmn</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>M</ndaq:ReasonCode>
+      <ndaq:ResumptionDate>11/30/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>09:35:31</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>09:35:31</ndaq:ResumptionTradeTime>
+    </item>
+    <item>
+      <title>YZAB</title>
+      <ndaq:HaltDate>11/30/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>08:00:00.000</ndaq:HaltTime>
+      <ndaq:IssueSymbol>YZAB</ndaq:IssueSymbol>
+      <ndaq:IssueName>Twice Halted Cmn</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T3</ndaq:ReasonCode>
+      <ndaq:ResumptionDate>11/30/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>08:25:00</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>08:30:00</ndaq:ResumptionTradeTime>
+    </item>
+    <item>
+      <title>IJKL</title>
+      <ndaq:HaltDate>11/30/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>07:55:00.000</ndaq:HaltTime>
+      <ndaq:IssueSymbol>IJKL</ndaq:IssueSymbol>
+      <ndaq:IssueName>Ijkl Ltd Ord</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T3</ndaq:ReasonCode>
+      <ndaq:ResumptionDate>11/30/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>08:25:00</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>08:30:00</ndaq:ResumptionTradeTime>
+    </item>
+    <item>
+      <title>QRST</title>
+      <ndaq:HaltDate>11/25/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>10:12:04.560</ndaq:HaltTime>
+      <ndaq:IssueSymbol>QRST</ndaq:IssueSymbol>
+      <ndaq:IssueName>Qrst Grp Cl A</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+    </item>
+    <item>
+      <title>UVWX</title>
+      <ndaq:HaltDate>02/22/2019</ndaq:HaltDate>
+      <ndaq:HaltTime>16:02:01.000</ndaq:HaltTime>
+      <ndaq:IssueSymbol>UVWX</ndaq:IssueSymbol>
+      <ndaq:IssueName>Uvwx Biotech Cmn</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+    </item>
+  </channel>
+</rss>

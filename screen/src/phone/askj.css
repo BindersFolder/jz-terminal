@@ -1,0 +1,58 @@
+/* AskJ on a phone: the notes scroll, and the question box stays above the tabs. */
+.phone-app .ph-askj { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.phone-app .ph-askj .askj-studio { flex: 1 1 0; width: 100%; min-height: 0; margin: 0; display: flex; flex-direction: column; gap: 0; }
+.phone-app .ph-askj .askj-hero { flex: none; padding: 6px 14px 4px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+/* Said again elsewhere on the page: who is connected and which models under Providers & Models, the budget under the box. */
+.phone-app .ph-askj :is(.askj-hero-emblem, .askj-hero-sub, .askj-hero-pills, .askj-hero-chips, .askj-chat-head > strong, .askj-studio-link, .strip-extra > .askj-studio-link ~ button, .cform-bar) { display: none; }
+.phone-app .ph-askj .askj-hero-title { margin: 0; color: var(--white); letter-spacing: 0; }
+
+/* Rows that slide sideways under a finger */
+.phone-app .ph-askj :is(.askj-tabs, .askj-thread-rail, .askj-prompt-strip) { flex: none; display: flex; flex-flow: row nowrap; align-items: center; gap: 6px; margin: 0; padding: 4px 14px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.phone-app .ph-askj :is(.askj-tabs, .askj-thread-rail, .askj-prompt-strip)::-webkit-scrollbar { display: none; }
+.phone-app .ph-askj :is(.askj-tabs, .askj-thread-rail, .askj-prompt-strip) > * { flex: none; }
+.phone-app .ph-askj .askj-tabs { padding-bottom: 6px; }
+.phone-app .ph-askj .askj-tab { min-height: 44px; border-radius: 22px; }
+
+.phone-app .ph-askj .askj-pane { flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden auto; padding: 8px 10px 14px; }
+.phone-app .ph-askj .askj-pane:has(> .askj-chat-panel) { display: flex; overflow: hidden; padding: 0; }
+.phone-app .ph-askj .askj-chat-panel { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; padding: 0; border: 0; background: none; }
+.phone-app .ph-askj .askj-chat-head { flex: none; flex-wrap: wrap; justify-content: flex-start; gap: 6px; margin: 0; padding: 6px 14px 2px; border: 0; }
+.phone-app .ph-askj .askj-model-sel { flex: 1 1 0; min-width: 0; }
+.phone-app .ph-askj .askj-chat-head > .small:empty { display: none; }
+.phone-app .ph-askj .askj-chat-head > .small { order: 9; flex: 1 1 100%; overflow-wrap: anywhere; }
+.phone-app .ph-askj .askj-chat-shell { flex: 1 1 0; display: flex; flex-direction: column; gap: 0; height: auto; min-height: 0; max-height: none; }
+
+.phone-app .ph-askj .askj-thread-rail { border: 0; max-height: none; }
+.phone-app .ph-askj .askj-new-thread { width: auto; }
+.phone-app .ph-askj .askj-thread-rail > .small:empty { display: none; }
+.phone-app .ph-askj .askj-thread-list { display: flex; gap: 6px; overflow: visible; }
+.phone-app .ph-askj .askj-thread-item { flex: none; max-width: 190px; border-radius: 10px; }
+.phone-app .ph-askj .askj-thread-btn { display: block; min-height: 44px; padding: 0 12px; }
+.phone-app .ph-askj .askj-thread-title { display: block; font-size: 13px; }
+/* A thread is deleted at one tap with nothing asked: too easy to hit here. */
+.phone-app .ph-askj :is(.askj-thread-meta, .askj-thread-acts) { display: none; }
+
+.phone-app .ph-askj .askj-chat-main { flex: 1 1 0; }
+/* The first questions to tap give way to the notes once there are some. */
+.phone-app .ph-askj .askj-prompt-strip:not(:has(+ .cview.empty)) { display: none; }
+.phone-app .ph-askj .askj-sym-in { width: 132px; }
+.phone-app .ph-askj .cview { flex: 1 1 0; align-items: stretch; gap: 0; min-height: 0; }
+.phone-app .ph-askj .cmsgs { display: block; flex: 1 1 0; padding: 4px 14px 8px; overscroll-behavior: contain; font-size: 15px; line-height: 1.5; }
+.phone-app .ph-askj .cmsg { margin-top: 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.phone-app .ph-askj .cmsg.you { border: 0; padding: 0 2px; background: none; }
+.phone-app .ph-askj .cmsg .ctext { color: var(--white); }
+.phone-app .ph-askj .cintro { padding-bottom: 12px; }
+.phone-app .ph-askj .cintro img { margin: 0 auto; }
+.phone-app .ph-askj .cview > div:not([class]) { flex: none; max-height: 38%; overflow-y: auto; padding: 0 14px; }
+.phone-app .ph-askj form.cform { gap: 8px; margin: 0; padding: 8px 14px 4px; border-top: 1px solid var(--line); }
+.phone-app .ph-askj form.cform textarea { height: 48px; min-height: 48px; max-height: 120px; resize: none; padding: 12px; font-size: 16px; line-height: 1.35; border-radius: 10px; }
+.phone-app .ph-askj .send { min-width: 76px; background: var(--violet); border-color: var(--violet); color: #000; font-weight: 700; }
+.phone-app .ph-askj .send:disabled { background: var(--key); border-color: var(--line); color: var(--dim); }
+.phone-app .ph-askj .cview .cfoot { flex-wrap: nowrap; gap: 6px; padding: 0 14px; }
+.phone-app .ph-askj .cfoot .cspend { flex: 0 1 auto; }
+.phone-app .ph-askj .cfoot .cspend button { min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phone-app .ph-askj .cwarm:empty { display: none; }
+
+/* Providers & Models: a long model name is cut by its box, not by the screen. */
+.phone-app .ph-askj form.ticket, .phone-app .ph-askj form.ticket > label.row { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.phone-app .ph-askj .askj-pane select { max-width: 100%; }

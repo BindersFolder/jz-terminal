@@ -1,0 +1,30 @@
+[package]
+name = "station"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+alerts = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+engine = { path = "../engine" }
+broker = { workspace = true }
+host = { path = "../host" }
+kalshi = { workspace = true }
+moomoo = { workspace = true }
+moomoo_trade = { workspace = true }
+zeroize = "1"
+serde_json = { workspace = true }
+station-core = { workspace = true }
+tokio = { workspace = true }
+web = { path = "../web" }
+schwab = { workspace = true }
+store = { workspace = true }
+
+# glibc's own settings and counts; every build already carries this crate.
+[target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = { workspace = true }

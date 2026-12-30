@@ -1,0 +1,503 @@
+.dt-page { display: flex; flex-direction: column; gap: 6px; height: 100%; }
+.dt-body { display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; }
+.dt-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dt-dock-all { font-weight: 600; padding: 2px 8px; min-height: 0; font-size: calc(11px * var(--fs-k)); }
+/* Over the page's top, so it is seen wherever the page is scrolled. */
+.dt-layout-note { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 200; pointer-events: none; padding: 6px 14px; background: var(--panel); border: 1px solid var(--warn); font-weight: 600; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6); }
+.dt-layout-note[hidden] { display: none; }
+.dt-fit-note { flex: none; color: var(--warn); font-size: calc(11px * var(--fs-k)); }
+.dt-fit-note[hidden] { display: none; }
+
+/* Every account's balance, behind "All balances" at the right end of the row of tiles. */
+.dt-balances { margin-left: auto; }
+.dt-balances > .more-btn::before { content: "All balances"; }
+.dt-balances.more > .fold-pop { max-width: min(1108px, 100vw - 8px); }
+.dt-balance-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.dt-bal-card {
+  box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; width: min(354px, 100%);
+  padding: 7px 12px; border: 1px solid transparent; border-left: 4px solid var(--cyan); border-radius: 4px;
+  background: var(--soft); font-variant-numeric: tabular-nums;
+}
+.dt-bal-card.is-live { border-color: var(--red); border-left-width: 4px; background: var(--red-bg); }
+.dt-bal-card.is-stale { border-color: var(--warn); border-left-color: var(--warn); }
+.dt-bal-top { display: flex; align-items: center; gap: 6px; font-size: calc(11px * var(--fs-k)); }
+.dt-bal-mode { display: inline-block; padding: 0 5px; border-radius: 2px; font-size: calc(10px * var(--fs-k)); font-weight: 700; letter-spacing: 0.05em; }
+.dt-bal-mode.is-live { background: var(--red-solid); color: var(--white); }
+.dt-bal-mode.is-paper { color: var(--cyan); border: 1px solid currentColor; }
+.dt-bal-name { font-weight: 600; color: var(--white); }
+.dt-bal-valrow { display: flex; align-items: baseline; gap: 8px; }
+.dt-bal-lbl { font-size: calc(10px * var(--fs-k)); font-weight: 700; letter-spacing: 0.05em; color: var(--dim); }
+.dt-bal-primary { font-size: calc(20px * var(--fs-k)); font-weight: 700; line-height: 1.15; color: var(--white); }
+.dt-bal-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: calc(11.5px * var(--fs-k)); color: var(--dim); }
+.dt-bal-meta .up { color: var(--green); font-weight: 600; }
+.dt-bal-meta .down { color: var(--red); font-weight: 600; }
+.dt-bal-stale { color: var(--warn); font-weight: 700; font-size: calc(10px * var(--fs-k)); }
+
+.dt-grid { display: grid; gap: 12px; flex: 1; min-height: 0; align-items: start; }
+.dt-grid.dt-n1 { grid-template-columns: 1fr; }
+.dt-grid.dt-n2 { grid-template-columns: var(--dt-tracks-2, repeat(2, minmax(0, 1fr))); }
+/* On a screen stood on its end two tiles go one over the other: each chart the width of the window. */
+@media (orientation: portrait) and (min-width: 1100px) { .dt-grid.dt-n2 { grid-template-columns: minmax(0, 1fr); } }
+.dt-grid.dt-n4 { grid-template-columns: var(--dt-tracks-2, repeat(2, minmax(0, 1fr))); }
+.dt-grid.dt-n6 { grid-template-columns: var(--dt-tracks-3, repeat(3, minmax(0, 1fr))); }
+.dt-grid.dt-n8 { grid-template-columns: var(--dt-tracks-4, repeat(4, minmax(0, 1fr))); }
+@media (max-width: 900px) { .dt-grid.dt-n2, .dt-grid.dt-n4, .dt-grid.dt-n6, .dt-grid.dt-n8 { grid-template-columns: minmax(0, 1fr); } }
+
+.dt-tile {
+  position: relative; padding: 6px 8px 8px; display: flex; flex-direction: column; gap: 4px;
+  min-width: 0; overflow: hidden;
+}
+.dt-tile.dt-focused { border-color: #1d7ff2; box-shadow: 0 0 0 1px rgba(29, 127, 242, 0.35); }
+.dt-tile.dt-live { border: 2px solid var(--red); }
+.dt-tile.is-resizing, .dt-dock.is-resizing, .dt-pod.is-resizing { user-select: none; }
+.dt-tile.is-dragging, .dt-dock.is-dragging, .dt-pod.is-dragging { opacity: 0.94; user-select: none; z-index: 30; }
+
+.dt-head { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; padding: 2px 4px; }
+.dt-n { color: var(--dim); font-weight: 600; }
+.dt-sym { width: 7em; text-transform: uppercase; font-weight: 600; }
+.dt-pick { max-width: 8em; }
+.dt-head, .dt-pod-head { cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.dt-head input { -webkit-user-select: text; user-select: text; }
+.dt-drag-grip { color: var(--dim); font-size: calc(16px * var(--fs-k)); line-height: 1; padding: 0 4px; }
+.dt-head:hover > .dt-drag-grip, .dt-pod-head:hover > .dt-drag-grip { color: var(--white); }
+/* Else Safari scrolls the page after the tile being dragged, without end. */
+body.dt-moving { overflow-anchor: none; }
+body.dt-moving, body.dt-moving * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
+
+.dt-tile-chrome { display: inline-flex; align-items: center; gap: 3px; }
+
+.dt-grp-wrap { position: relative; display: inline-flex; align-items: center; }
+.dt-grp-menu {
+  position: absolute; top: 100%; left: 0; z-index: 80; min-width: 140px; margin-top: 2px;
+  display: flex; flex-direction: column; padding: 3px;
+}
+.dt-grp-menu[hidden] { display: none; }
+.dt-grp-opt {
+  display: flex; align-items: center; gap: 6px; width: 100%; min-height: 0;
+  padding: 4px 8px; border: 0; background: transparent; color: var(--white);
+  font-size: calc(11px * var(--fs-k)); text-align: left; cursor: pointer;
+}
+.dt-grp-opt:hover { background: var(--raise); }
+
+.dt-quote { display: flex; gap: 0 8px; margin-left: auto; align-items: baseline; justify-content: flex-end; white-space: nowrap; }
+.dt-spr::before { content: "spr "; color: var(--dim); }
+.dt-quote.is-old .num { color: var(--dim); }
+/* As wide with its word as without. */
+.dt-quote > .qh-old { display: inline; min-width: 3ch; margin: 0; }
+/* Two or three tiles beside each other: the bid, ask and spread still stand in the head's one line, with the Record dot in it. */
+.dt-tile.dt-compact > .dt-head { container-type: inline-size; }
+@container (max-width: 620px) {
+  .dt-tile .dt-sym { width: 72px; padding-inline: 6px; }
+  .dt-tile .dt-pick { width: 62px; padding-inline: 6px 0; }
+  .dt-tile .dt-drag-grip { padding: 0 1px; }
+  .dt-quote { font-size: calc(11px * var(--fs-k)); gap: 0 12px; }
+  .dt-quote > .qh-old { margin-left: -6px; }
+}
+@container (min-width: 380px) and (max-width: 520px) { .dt-spr::before { content: none; } }
+/* On the row the chart keeps for its own prices, for a source that sends none. */
+.dt-price:empty, .dt-price:has(~ .dt-chart .cv > .qh-host:not([hidden])) { display: none; }
+@media (min-width: 761px) { .dt-price { flex: none; z-index: 3; margin-bottom: -28px; } }
+
+/* Prominent per-tile account balance hero */
+.dt-acct-hero {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 6px 9px; border: 1px solid transparent; border-left: 4px solid var(--cyan); border-radius: 4px;
+  background: var(--soft); font-variant-numeric: tabular-nums;
+}
+.dt-acct-hero.is-empty { border-left-color: var(--line); padding: 4px 8px; }
+.dt-acct-hero-empty { color: var(--dim); font-size: calc(11px * var(--fs-k)); }
+.dt-acct-hero.is-live { border-color: var(--red); border-left-width: 4px; background: var(--red-bg); }
+.dt-acct-hero.is-stale { border-color: var(--warn); border-left-color: var(--warn); }
+.dt-acct-hero-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: calc(11px * var(--fs-k)); }
+.dt-acct-hero-name { font-weight: 600; color: var(--white); }
+.dt-acct-hero-real { font-weight: 700; letter-spacing: 0.04em; color: var(--red); }
+.dt-acct-hero-state { margin-left: auto; font-size: calc(10px * var(--fs-k)); font-weight: 700; letter-spacing: 0.04em; color: var(--dim); }
+.dt-acct-hero-state.is-live { color: var(--red); }
+.dt-acct-hero-state.is-paper { color: var(--cyan); }
+.dt-acct-hero-state.is-stale { color: var(--warn); }
+.dt-acct-hero-state.is-off { color: var(--warn); }
+.dt-acct-hero-main { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.dt-acct-hero-lbl { font-size: calc(10.5px * var(--fs-k)); font-weight: 700; letter-spacing: 0.05em; color: var(--dim); }
+.dt-acct-hero-amount { font-size: calc(19px * var(--fs-k)); font-weight: 700; line-height: 1.15; color: var(--white); }
+.dt-acct-hero-sub { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; font-size: calc(12px * var(--fs-k)); }
+.dt-acct-hero-k { color: var(--dim); font-size: calc(10.5px * var(--fs-k)); }
+.dt-acct-hero-item strong { color: var(--white); font-weight: 600; }
+.dt-acct-hero-pnl.up { color: var(--green); font-weight: 600; }
+.dt-acct-hero-pnl.down { color: var(--red); font-weight: 600; }
+
+.dt-chartwrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dt-csize button { padding: 0 6px; }
+.dt-src { min-height: 0; padding: 1px 4px; font-size: calc(11px * var(--fs-k)); margin-left: 4px; }
+.dt-big-btn { min-height: 0; padding: 1px 8px; margin-left: auto; font-size: calc(11px * var(--fs-k)); font-weight: 600; }
+
+/* The bar under the chart: drag it to share the tile between the chart and the order area. */
+.dt-chart-bar { position: relative; flex: none; height: 12px; cursor: ns-resize; touch-action: none; border: 1px solid transparent; border-radius: 2px; }
+.dt-chart-bar::after { content: ""; position: absolute; left: 50%; top: 50%; width: 56px; height: 4px; transform: translate(-50%, -50%); border-top: 1px solid var(--dim); border-bottom: 1px solid var(--dim); }
+.dt-chart-bar:hover, .dt-chart-bar:hover::after, .dt-tile.is-resizing .dt-chart-bar, .dt-tile.is-resizing .dt-chart-bar::after { border-color: var(--white); }
+.dt-tile.is-floating .dt-chart-bar { display: none; }
+
+/* A tall chart: the rest of its tile takes less room. Nothing an order needs is hidden. */
+.dt-acctline { display: contents; }
+.dt-order { container-type: inline-size; }
+/* A Preview's answer and its Send come over the chart's lower part and go again: no row of the tile moves for them and none is kept. */
+.dt-answer { display: contents; }
+.dt-compact > :is(.dt-head, .dt-chartwrap) { order: -2; }
+.dt-compact > .dt-answer { order: -1; display: block; position: relative; z-index: 7; height: 0; margin-top: -4px; container-type: inline-size; }
+.dt-answer-sheet {
+  position: absolute; inset: auto 0 0; display: flex; flex-direction: column; gap: 6px; padding: 6px 8px 8px;
+  max-height: var(--dt-answer-room, 240px); overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.7);
+}
+.dt-live .dt-answer-sheet { border-color: var(--red); }
+/* Shut, it is still there to be read out. */
+.dt-answer:not(.is-open) > .dt-answer-sheet { opacity: 0; pointer-events: none; }
+.dt-answer:not(.is-open) .dt-answer-x, .dt-sendrow:has(> .dt-send:not([hidden])) + .dt-answer-x { visibility: hidden; }
+.dt-answer-x { position: absolute; top: 3px; right: 4px; min-height: 0; padding: 0 7px; line-height: 1.5; }
+.dt-compact .dt-out { min-height: 0; overflow-y: auto; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 1px 18px; padding-right: 26px; }
+.dt-compact .dt-out > * { margin: 0; }
+.dt-compact .dt-out > :first-child { flex: 1 1 100%; }
+.dt-compact .dt-out .sourced { text-align: left; }
+.dt-compact .dt-out > .note { flex: 1 1 100%; order: -1; }
+/* Over a Send two lines show at the least; what has no room then is a scroll away. */
+.dt-compact .dt-answer-sheet:has(.dt-send:not([hidden])) > .dt-out { min-height: calc(36px * var(--fs-k)); }
+.dt-compact .dt-sendrow { flex: none; }
+.dt-compact .dt-sendrow:has(> .dt-send[hidden]) { display: none; }
+@container (max-width: 480px) { .dt-compact .dt-sendrow { flex-wrap: wrap; } .dt-compact .dt-says { flex: 1 1 100%; } }
+/* The words of a line on the chart stand higher meanwhile. */
+.dt-compact:not(.dt-wide):has(> .dt-answer.is-open) .dt-line-said { inset: 26px 0 auto; }
+.dt-tile.dt-compact .dt-acct-hero { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 2px 8px; }
+.dt-tile.dt-compact .dt-acct-hero-state { margin-left: 0; }
+/* Its corner is kept: an account growing stale moves nothing. */
+.dt-tile.dt-compact .dt-acct-hero { position: relative; }
+.dt-tile.dt-compact .dt-acct-hero-sub { padding-right: 46px; }
+.dt-tile.dt-compact .dt-acct-hero-state:is(.is-stale, .is-wait) { position: absolute; right: 8px; bottom: 4px; }
+/* LIVE or PAPER is said by the badge before it. */
+.dt-tile.dt-compact .dt-acct-hero-state:is(.is-live, .is-paper) { display: none; }
+.dt-tile .dt-acctrow { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }
+.dt-tile.dt-mid .dt-acctrow { flex-direction: column; align-items: stretch; }
+.dt-tile.dt-compact .dt-acctline { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.dt-tile.dt-compact .dt-acctline > .dt-acct-hero { flex: 1 1 320px; }
+/* The stop and target, Risk $, the planned stop and its offset: on one line where there is room, else on as many whatever they say. */
+.dt-planrow { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: calc(11px * var(--fs-k)); }
+.dt-planrow > .tg-box, .dt-planrow .tg-fields { display: contents; }
+.dt-planrow > .xr-box { flex: 1 1 100%; }
+/* Nothing set, or stops switched off: only as wide as its words. */
+.dt-planrow > .xr-box:has(.xr-off, .xr-x:disabled):not(:has(.xr-one > .warn)) { container-type: normal; flex: none; }
+.dt-planrow > .xr-box:has(.xr-x:disabled):not(:has(.xr-off, .xr-one > .warn)) { width: calc(17ch + 48px); }
+.dt-planrow .xr { column-gap: 5px; font-size: inherit; }
+.dt-planrow .xr-x:disabled { display: none; }
+.dt-planrow .xr:has(> .xr-x:disabled):not(.xr-off, :has(.xr-one > .warn)) { display: flex; }
+.dt-planrow .xr:has(> .xr-x:disabled) > .xr-one { flex: 1; white-space: nowrap; }
+.dt-planrow label { display: flex; align-items: center; gap: 5px; white-space: nowrap; font-size: inherit; color: var(--dim); }
+.dt-planrow .tg-fields input { flex: none; min-width: 0; width: 3.9em; padding-inline: 5px; font-size: inherit; }
+.dt-planrow .tg-fields input[name="stop_price"] { width: 7em; }
+.dt-planrow input[name="stop_price"]:placeholder-shown { text-overflow: ellipsis; }
+.dt-planrow :is(.tg-risk-status, .tg-status) { flex: 1 1 100%; }
+.dt-planrow .tg-risk-status:empty { display: none; }
+/* Its room is kept, with words or without: Preview stays put when they come and go. */
+.dt-planrow .tg-status { height: 2.6em; line-height: 1.3; row-gap: 0; overflow-y: auto; }
+@container (min-width: 370px) { .dt-planrow .tg-away { display: none; } }
+@container (min-width: 480px) { .dt-planrow .tg-fields { display: flex; flex: 1 1 39.4em; flex-wrap: nowrap; gap: 6px; } .dt-planrow label:has(> [name="stop_price"]) { min-width: 0; } .dt-planrow .tg-fields input[name="stop_price"] { flex: 0 1 7.8em; } }
+@container (min-width: 648px) { .dt-planrow > .xr-box { flex: 1 1 330px; } .dt-planrow .tg-fields:has(> .tg-away) { flex: none; } .dt-planrow .tg-status { height: 1.5em; } }
+.dt-tile.dt-compact .cv-foot .mkt-hours { display: none; }
+.dt-tile.dt-compact .dt-acct-hero-amount { font-size: calc(14px * var(--fs-k)); }
+.dt-tile.dt-compact .dt-buy, .dt-tile.dt-compact .dt-sell { padding: 5px 0; font-size: calc(14px * var(--fs-k)); }
+/* In a narrow tile the "?" stands beside the size, and Offset beside Risk, not on lines of their own. */
+@container (max-width: 419.98px) { .dt-tile.dt-compact :is(.dt-types, .dt-track-btn, .dt-session) { order: 1; } }
+@container (max-width: 369.98px) {
+  .dt-compact .dt-sizerow { gap: 4px; }
+  .dt-tile.dt-compact .dt-session { width: 98px; padding-inline: 3px 0; }
+}
+@container (max-width: 369.98px) { .dt-planrow label:has(> [name="stop_price"]) { order: 1; } .dt-planrow :is(.tg-risk-status, .tg-status) { order: 2; } }
+.dt-tile.dt-compact .dt-acct-hero-sub { row-gap: 1px; }
+.dt-tile.dt-mid .dt-sym { width: 76px; }
+@container (min-width: 860px) {
+  .dt-tile.dt-compact .dt-order > .dt-form { float: left; width: calc(58% - 6px); }
+  .dt-tile.dt-compact .dt-order > .dt-sides { margin-left: calc(58% + 6px); }
+  .dt-tile.dt-compact .dt-order::after { content: ""; display: block; clear: both; }
+}
+/* A wide tile: the order area stands beside the chart, which has the tile's whole height. */
+.dt-tile.dt-wide { display: grid; grid-template: auto repeat(9, auto) 1fr 12px / minmax(0, 1fr) var(--dt-order-w, 372px); column-gap: 10px; }
+/* The order buttons stand under the head: it stays one line whatever the quote says. */
+.dt-wide > .dt-head { grid-column: 1 / -1; flex-wrap: nowrap; padding-right: 264px; }
+.dt-wide > .dt-head > * { flex: none; }
+.dt-wide > .dt-chartwrap { grid-area: 2 / 1 / -2 / 2; }
+.dt-wide > .dt-chart-bar { grid-area: -2 / 1 / -1 / 2; }
+.dt-wide > :not(.dt-head, .dt-chartwrap, .dt-chart-bar, .dt-tile-rh) { grid-column: 2; }
+/* The answer stands in the free room under the order rows, near the buttons; with too little of it, over the chart beside them. */
+.dt-wide > .dt-answer { grid-area: -3 / 2 / -2 / 3; display: flex; flex-direction: column-reverse; height: auto; margin: 6px 0 0; container-type: size; }
+.dt-wide .dt-answer-sheet { position: relative; inset: auto; flex: none; margin-bottom: auto; max-height: 100%; }
+@container (max-height: 239.98px) {
+  .dt-wide .dt-answer-sheet { position: absolute; inset: auto calc(100% + 10px) 0 auto; width: 540px; max-height: max(240px, calc(var(--dt-tile-chart-h, var(--dt-chart-h, 240px)) - 20px)); }
+}
+.dt-wide > .dt-chartwrap:not(.full-chart) > .dt-bar { position: absolute; bottom: calc(100% + 8px); right: calc(-10px - var(--dt-order-w, 372px)); }
+.dt-wide .dt-acct-hero, .dt-wide .dt-acctrow { flex: 1 1 100%; }
+/* In a tile of half a window the bars' source and age stand beside the buttons over the chart, not on a line of their own under it. */
+.dt-mid > .dt-chartwrap:not(.full-chart) .cv { position: relative; }
+.dt-mid > .dt-chartwrap:not(.full-chart) .cv-foot > .cv-src { position: absolute; top: -23px; left: 162px; right: 160px; margin: 0; white-space: nowrap; }
+.dt-mid > .dt-chartwrap:not(.full-chart) .cv-foot > .cv-count { position: absolute; top: -25px; right: 110px; }
+/* What the chart says of a view: in the empty strip under that row, which has no room for a sentence. */
+.dt-mid > .dt-chartwrap:not(.full-chart) .cv-said { position: absolute; top: calc(100% + 7px); right: -104px; z-index: 3; white-space: nowrap; pointer-events: none; }
+.dt-mid > .dt-chartwrap:not(.full-chart) .cv-notes { bottom: auto; top: calc(100% + 4px); }
+/* With a mouse the rows round a chart are as low as their words allow. */
+@media (pointer: fine) {
+  .dt-tile.dt-compact .dt-head { padding-block: 1px; }
+  .dt-tile.dt-compact :is(.dt-sym, .dt-pick, .dt-acct, .dt-sub) { min-height: 0; height: calc(24px * var(--fs-k)); padding-block: 0; }
+  .dt-body > .dt-bar :is(button, .button) { min-height: 0; padding-block: 1px; }
+  .dt-tile.dt-compact .dt-order :is(input, select, .seg button) { min-height: 0; height: calc(24px * var(--fs-k)); padding-block: 0; }
+  .dt-tile.dt-compact .dt-csize button { min-height: 0; height: calc(20px * var(--fs-k)); padding-block: 0; }
+}
+.dt-tile.dt-big { scroll-margin-top: 4px; }
+/* The other tiles while one chart is big: the rows around the chart fold away, but how old its bars are, a halt and everything an order needs stay. */
+.dt-tile.dt-small .cv-read, .dt-tile.dt-small .cv-ind-strip, .dt-tile.dt-small .cv-foot { display: none; }
+
+.dt-chart { height: auto; min-height: 0; position: relative; min-width: 0; overflow: visible; display: flex; flex-direction: column; }
+.dt-chart > * { height: auto; flex: 0 0 auto; min-width: 0; display: flex; flex-direction: column; }
+.dt-chart .cv { flex: 0 0 auto; min-width: 0; }
+/* Its row is kept before the first quote: the order below does not move when it comes. !important, as style.css hides every [hidden] with it. */
+@media (min-width: 761px) { .dt-tile:not(.ph-tile) .qh-host[hidden] { display: block !important; visibility: hidden; } }
+main.pg .dt-chart .cv-body, .dt-chart .cv-body {
+  flex: 0 0 auto; height: var(--dt-tile-chart-h, var(--dt-chart-h, 240px));
+  min-height: 120px; min-width: 0; overflow: hidden;
+}
+main.pg .dt-grid.dt-n1 .dt-chart .cv-body, main.pg .dt-grid.dt-n2 .dt-chart .cv-body,
+.dt-grid.dt-n1 .dt-chart .cv-body, .dt-grid.dt-n2 .dt-chart .cv-body {
+  height: var(--dt-tile-chart-h, var(--dt-chart-h, 360px));
+}
+main.pg .dt-chart .cv-body > .chart, .dt-chart .cv-body > .chart, .dt-chart .chart {
+  flex: 1 1 0; height: auto; align-self: stretch; min-height: 0; min-width: 0; contain: size; overflow: hidden;
+}
+@media (max-width: 760px) {
+  main.pg .dt-chart .cv-body, .dt-chart .cv-body { height: auto; min-height: 0; overflow: visible; }
+  main.pg .dt-chart .cv-body > .chart, .dt-chart .cv-body > .chart { flex: none; width: 100%; height: var(--dt-tile-chart-h, var(--dt-chart-h, 240px)); min-height: 120px; contain: none; }
+  main.pg .dt-grid.dt-n1 .dt-chart .cv-body > .chart, main.pg .dt-grid.dt-n2 .dt-chart .cv-body > .chart,
+  .dt-grid.dt-n1 .dt-chart .cv-body > .chart, .dt-grid.dt-n2 .dt-chart .cv-body > .chart { height: var(--dt-tile-chart-h, var(--dt-chart-h, 360px)); }
+}
+@media (min-width: 761px) {
+  #app .dt-chartwrap.full-chart :is(.dt-chart > *, .cv, .cv-body) { flex: 1 1 0; height: auto; min-height: 0; }
+}
+.dt-grid.dt-cols-1 { grid-template-columns: minmax(0, 1fr); }
+.dt-grid.dt-cols-2 { grid-template-columns: var(--dt-tracks-2, repeat(2, minmax(0, 1fr))); }
+.dt-grid.dt-cols-3 { grid-template-columns: var(--dt-tracks-3, repeat(3, minmax(0, 1fr))); }
+.dt-grid.dt-cols-4 { grid-template-columns: var(--dt-tracks-4, repeat(4, minmax(0, 1fr))); }
+.dt-tile.dt-focused > .dt-head { box-shadow: 0 1px 0 var(--mark); }
+.dt-tile-badge { min-height: 0; padding: 0 5px; border-radius: 2px; font-size: calc(10px * var(--fs-k)); font-weight: 600; border: 1px solid var(--line); color: var(--white); background: transparent; cursor: pointer; }
+.dt-tile-badge.c-blue { border-color: #4aa3ff; color: #7cc0ff; }
+.dt-tile-badge.c-amber { border-color: var(--amber); color: var(--amber); }
+.dt-tile-badge.c-green { border-color: var(--green); color: var(--green); }
+.dt-tile-badge.c-violet { border-color: var(--violet); color: var(--violet); }
+.dt-tile-badge[hidden], .dt-tile-grp-add[hidden] { display: none; }
+
+.dt-page.dt-hide-draw .dt-chart .draw-tools { display: none; }
+.dt-page.dt-hide-ranges .dt-chart .cv-ranges, .dt-page.dt-hide-ranges .dt-chart .cv-jz-ranges { display: none; }
+.dt-page.dt-hide-inds .dt-chart .cv-ind-strip { display: none; }
+.dt-page.dt-hide-news .dt-chart .cv-news-group { display: none; }
+.dt-page.dt-hide-order .dt-order,
+.dt-page.dt-hide-order .dt-sendrow,
+.dt-page.dt-hide-order .dt-pos,
+.dt-page.dt-hide-order .dt-orders { display: none; }
+
+.dt-custom-bar { display: flex; flex-direction: column; gap: 5px; padding: 6px 8px; border: 1px solid var(--line); background: var(--soft); }
+.dt-custom-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.dt-custom-row button { min-height: 0; padding: 2px 7px; font-size: calc(11px * var(--fs-k)); }
+
+/* Pods (grouped tiles + Level 2 dock) */
+.dt-pods { display: flex; flex-direction: column; gap: 10px; }
+.dt-pod {
+  position: relative; display: flex; flex-direction: column; gap: 4px;
+  border: 1px solid var(--line); padding: 4px; background: rgba(255, 255, 255, 0.015);
+}
+.dt-pod-head {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  padding: 2px 4px 4px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.02);
+}
+.dt-pod-head .spacer, .dt-dock-head .spacer { flex: 1 1 auto; min-width: 6px; }
+.dt-pod-head button { min-height: 0; padding: 1px 6px; font-size: calc(10.5px * var(--fs-k)); }
+.dt-side-grp { display: inline-flex; gap: 1px; }
+
+.dt-pod-body {
+  /* Never narrower than its tiles need for an answer and its Send: a floating group then scrolls sideways. */
+  display: grid; grid-template-columns: minmax(min-content, 1fr) 8px minmax(200px, var(--dt-dock-w, 320px));
+  gap: 0; align-items: stretch; min-width: 0;
+}
+.dt-pod-body > .dt-pod-grid { grid-column: 1; grid-row: 1; }
+.dt-pod-body > .dt-pod-splitter { grid-column: 2; grid-row: 1; cursor: col-resize; }
+.dt-pod-body > .dt-dock { grid-column: 3; grid-row: 1; }
+
+.dt-pod[data-dock-side="left"] .dt-pod-body {
+  grid-template-columns: minmax(200px, var(--dt-dock-w, 320px)) 8px minmax(min-content, 1fr);
+}
+.dt-pod[data-dock-side="left"] .dt-pod-body > .dt-dock { grid-column: 1; grid-row: 1; }
+.dt-pod[data-dock-side="left"] .dt-pod-body > .dt-pod-splitter { grid-column: 2; grid-row: 1; cursor: col-resize; }
+.dt-pod[data-dock-side="left"] .dt-pod-body > .dt-pod-grid { grid-column: 3; grid-row: 1; }
+
+.dt-pod[data-dock-side="bottom"] .dt-pod-body {
+  grid-template-columns: minmax(min-content, 1fr); grid-template-rows: auto 8px auto;
+}
+.dt-pod[data-dock-side="bottom"] .dt-pod-body > .dt-pod-grid { grid-column: 1; grid-row: 1; }
+.dt-pod[data-dock-side="bottom"] .dt-pod-body > .dt-pod-splitter { grid-column: 1; grid-row: 2; cursor: row-resize; }
+.dt-pod[data-dock-side="bottom"] .dt-pod-body > .dt-dock { grid-column: 1; grid-row: 3; }
+
+.dt-pod.collapsed .dt-pod-body { grid-template-columns: minmax(min-content, 1fr) auto; grid-template-rows: auto; }
+.dt-pod.collapsed .dt-pod-body > .dt-pod-splitter,
+.dt-pod.collapsed .dt-dock-rh-s { display: none; }
+.dt-pod.collapsed .dt-pod-body > .dt-dock { grid-column: 2; grid-row: 1; }
+
+.dt-pod.dock-floating .dt-pod-body { grid-template-columns: minmax(min-content, 1fr); grid-template-rows: auto; }
+.dt-pod.dock-floating .dt-pod-body > .dt-pod-splitter { display: none; }
+
+@media (max-width: 1120px) {
+  .dt-pod:not(.is-floating) .dt-pod-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; }
+  .dt-pod:not(.is-floating) .dt-pod-body > .dt-pod-grid { grid-column: 1; grid-row: 1; }
+  .dt-pod:not(.is-floating) .dt-pod-body > .dt-dock { grid-column: 1; grid-row: 2; }
+  .dt-pod:not(.is-floating) .dt-pod-body > .dt-pod-splitter { display: none; }
+}
+
+.dt-pod-splitter {
+  position: relative; background: transparent; touch-action: none;
+}
+.dt-pod-splitter::after {
+  content: ""; position: absolute; inset: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.08);
+}
+.dt-pod-splitter:hover::after, .dt-pod.is-resizing .dt-pod-splitter::after {
+  background: var(--dim);
+}
+
+.dt-pod-grid { display: grid; grid-template-columns: repeat(2, minmax(160px, 1fr)); gap: 6px; min-width: 0; align-items: start; }
+.dt-pod-grid.dt-cols-1 { grid-template-columns: minmax(160px, 1fr); }
+.dt-pod-grid.dt-cols-2 { grid-template-columns: repeat(2, minmax(160px, 1fr)); }
+.dt-pod-grid.dt-cols-3 { grid-template-columns: repeat(3, minmax(160px, 1fr)); }
+.dt-pod-grid.dt-cols-4 { grid-template-columns: repeat(4, minmax(160px, 1fr)); }
+
+.dt-dock {
+  position: relative; border: 1px solid var(--line); background: var(--panel);
+  padding: 5px 5px 10px; display: flex; flex-direction: column; gap: 5px; min-width: 0;
+}
+.dt-dock.c-blue { border-top: 2px solid #4aa3ff; }
+.dt-dock.c-amber { border-top: 2px solid var(--amber); }
+.dt-dock.c-green { border-top: 2px solid var(--green); }
+.dt-dock.c-violet { border-top: 2px solid var(--violet); }
+.dt-dock-head { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.dt-dock-head button { min-height: 0; padding: 1px 6px; font-size: calc(11px * var(--fs-k)); }
+.dt-dock-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.dt-dock-dot.c-blue { background: #4aa3ff; }
+.dt-dock-dot.c-amber { background: var(--amber); }
+.dt-dock-dot.c-green { background: var(--green); }
+.dt-dock-dot.c-violet { background: var(--violet); }
+.dt-dock-name { font-weight: 600; color: var(--white); font-size: calc(12px * var(--fs-k)); }
+.dt-dock-tiles, .dt-dock-lock, .dt-dock-adj { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+.dt-dock-tiles button, .dt-dock-lock button, .dt-dock-adj button { min-height: 0; padding: 1px 6px; font-size: calc(10.5px * var(--fs-k)); }
+.dt-adj-chip { display: inline-flex; align-items: center; border: 1px solid var(--line); background: var(--soft); }
+.dt-adj-chip button { border: 0; background: transparent; padding: 1px 4px; }
+.dt-adj-form { display: inline-flex; gap: 3px; align-items: center; }
+.dt-adj-form input { width: 5.5em; min-height: 0; padding: 1px 4px; font-size: calc(10.5px * var(--fs-k)); text-transform: uppercase; }
+.dt-dock-l2 { min-width: 0; height: var(--dt-dock-h, 460px); min-height: 160px; overflow: auto; }
+.dt-dock-l2 .wpanel { border: 0; padding: 0; }
+
+/* Floating detached panels (never reparented out of DOM) */
+.dt-tile.is-floating, .dt-dock.is-floating, .dt-pod.is-floating {
+  position: fixed; z-index: 40; margin: 0;
+  border: 1px solid var(--dim); background: var(--panel);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65); overflow: auto;
+  display: flex; flex-direction: column;
+}
+.dt-tile.is-floating .dt-head, .dt-dock.is-floating .dt-dock-head, .dt-pod.is-floating .dt-pod-head {
+  cursor: grab; background: var(--soft);
+}
+/* Floating, the chart takes what the other rows leave and never lies over them. */
+.dt-tile.is-floating > * { flex-shrink: 0; }
+.dt-tile.is-floating > .dt-chartwrap { flex: 1 1 0; min-height: min(260px, 34%); }
+.dt-tile.is-floating .dt-chart, .dt-tile.is-floating .dt-chart > *, .dt-tile.is-floating .dt-chart .cv { flex: 1 1 0; min-height: 0; overflow: hidden; }
+main.pg .dt-tile.is-floating .dt-chart .cv-body, .dt-tile.is-floating .dt-chart .cv-body,
+main.pg .dt-grid.dt-n1 .dt-tile.is-floating .dt-chart .cv-body, main.pg .dt-grid.dt-n2 .dt-tile.is-floating .dt-chart .cv-body { flex: 1 1 0; height: auto; min-height: 100px; }
+.dt-dock.is-floating .dt-dock-l2 { flex: 1 1 0; height: auto; max-height: none; min-height: 120px; }
+.dt-pod.is-floating .dt-pod-body { flex: 1 1 0; min-height: 0; overflow: auto; }
+.dt-tile.is-floating .dt-tile-rh, .dt-dock.is-floating .dt-dock-rh-s { display: none; }
+
+/* Resize handles */
+.dt-rh { display: none; position: absolute; z-index: 5; touch-action: none; }
+.is-floating > .dt-rh { display: block; }
+.dt-rh-e { top: 8px; right: 0; bottom: 14px; width: 7px; cursor: ew-resize; }
+.dt-rh-w { top: 8px; left: 0; bottom: 14px; width: 7px; cursor: ew-resize; }
+.dt-rh-s { left: 10px; right: 14px; bottom: 0; height: 7px; cursor: ns-resize; }
+.dt-rh-se {
+  right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 48%, rgba(255, 255, 255, 0.6) 50%, transparent 56%, transparent 72%, rgba(255, 255, 255, 0.6) 74%, transparent 80%);
+}
+.dt-rh:hover { background-color: rgba(255, 255, 255, 0.2); }
+
+.dt-tile-rh { position: absolute; z-index: 4; touch-action: none; }
+.dt-tile-rh-e { top: 8px; right: 0; bottom: 14px; width: 6px; cursor: ew-resize; }
+.dt-tile-rh-s { left: 8px; right: 14px; bottom: 0; height: 6px; cursor: ns-resize; }
+.dt-tile-rh-se {
+  right: 0; bottom: 0; width: 20px; height: 20px; cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, 0.6) 52%, transparent 58%, transparent 74%, rgba(255, 255, 255, 0.6) 76%, transparent 82%);
+}
+.dt-tile.dt-big > .dt-tile-rh-e, .dt-tile.dt-small > .dt-tile-rh-s, .dt-tile.dt-small > .dt-tile-rh-se, .dt-tile.dt-small .dt-chart-bar { display: none; }
+.dt-tile.dt-big > .dt-tile-rh-se { cursor: ns-resize; }
+.dt-tile-rh:hover { background-color: rgba(255, 255, 255, 0.2); }
+.dt-tile-rh-se:hover {
+  background: linear-gradient(135deg, transparent 50%, var(--white) 52%, transparent 58%, transparent 74%, var(--white) 76%, transparent 82%);
+}
+
+.dt-dock-rh-s {
+  position: absolute; left: 8px; right: 8px; bottom: 0; height: 7px; cursor: ns-resize; z-index: 4; touch-action: none;
+  background: linear-gradient(to bottom, transparent 35%, rgba(255, 255, 255, 0.14) 50%, transparent 65%);
+}
+.dt-dock-rh-s:hover { background-color: rgba(255, 255, 255, 0.2); }
+
+.dt-resize-badge {
+  position: absolute; right: 16px; bottom: 16px; z-index: 12; pointer-events: none;
+  padding: 2px 7px; background: var(--raise); color: var(--white); border: 1px solid var(--line);
+  font-size: calc(11px * var(--fs-k)); font-weight: 700;
+}
+
+.dt-drop-target { outline: 2px dashed var(--white) !important; outline-offset: -2px; }
+.dt-drop-hint {
+  position: fixed; z-index: 200; pointer-events: none;
+  padding: 3px 8px; background: var(--raise); color: var(--white); border: 1px solid var(--line);
+  font-size: calc(11px * var(--fs-k)); font-weight: 700; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+.dt-acctrow { display: flex; gap: 6px; flex-wrap: wrap; }
+.dt-acct option.real { color: var(--red); }
+.dt-form { display: flex; flex-direction: column; gap: 4px; }
+.dt-sizerow { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.dt-size { width: 6em; }
+.dt-dollars-are { min-width: 18ch; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dt-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dt-side { display: flex; flex-direction: column; gap: 3px; }
+.dt-buy, .dt-sell { font: 700 calc(15px * var(--fs-k))/1.2 var(--mono); padding: 8px 0; border-width: 2px; white-space: nowrap; }
+.dt-buy, .dt-buy:hover { background: var(--green); border-color: var(--green); color: #000; }
+.dt-sell, .dt-sell:hover { background: var(--red-solid); border-color: var(--red-solid); color: var(--white); }
+.dt-fill-px { white-space: nowrap; }
+/* In a tile the row has room for the word alone: the prices are in its tip. */
+@container (max-width: 779.98px) { .dt-compact .dt-fill-at { display: none; } .dt-compact .dt-fill-px { padding-inline: 5px; } }
+@container (min-width: 560px) and (max-width: 639.98px) { .dt-compact .dt-sizerow { gap: 3px; } .dt-tile.dt-compact .dt-session { width: 98px; padding-inline: 3px 0; } .dt-compact .dt-size { width: 62px; } .dt-compact .dt-sizerow > .hint { margin: 0; } }
+@container (max-width: 299.98px) { .dt-compact .dt-sizerow { gap: 3px; } .dt-compact .dt-size { width: 70px; } .dt-compact .dt-sizerow > .hint { margin: 0; } }
+.dt-buy:hover, .dt-sell:hover { filter: brightness(1.15); }
+.dt-pxrow { display: flex; gap: 2px; }
+.dt-track-btn { min-height: 0; padding: 1px 6px; font-size: calc(10.5px * var(--fs-k)); }
+.dt-px { width: 100%; min-width: 0; text-align: center; }
+.dt-nudge { padding: 0 8px; }
+.dt-sendrow { display: flex; justify-content: flex-end; align-items: center; gap: 6px; }
+.dt-says { flex: 1; min-width: 0; font-weight: 600; }
+.dt-says.real { color: var(--red); }
+.dt-out .note, .dt-out .panel { margin: 2px 0; }
+.dt-pos { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.dt-pos > .note { flex: 1 1 100%; margin: 0; }
+.dt-orders p { margin: 1px 0; }
+.hd-page { display: flex; flex-direction: column; gap: 6px; }
+.hd-shows { display: flex; gap: 10px; flex-wrap: wrap; }
+.hd-shows .real, .hd-name.real { color: var(--red); }
+.hd-total { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-weight: 600; }
+.hd-acct { padding: 6px 8px; }
+.hd-acct.hd-live { border: 2px solid var(--red); }
+.hd-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.hd-name { font-weight: 600; }
+.hd-stale { color: var(--warn); font-weight: 600; }
+.hd-table { width: 100%; border-collapse: collapse; }
+.hd-table th, .hd-table td { text-align: right; padding: 1px 4px; }
+.hd-table th:first-child, .hd-table td:first-child { text-align: left; }
+.hd-table tfoot td { border-top: 1px solid var(--line); font-weight: 600; }
+.hd-sym { font-weight: 600; padding: 0 4px; }

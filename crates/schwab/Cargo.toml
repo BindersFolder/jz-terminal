@@ -1,0 +1,21 @@
+[package]
+name = "schwab"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64 = "0.22"
+chrono = { workspace = true }
+getrandom = "0.2"
+serde = { workspace = true }
+serde_json = { workspace = true }
+ureq = { workspace = true }
+zeroize = "1"
+
+[features]
+# Tests only: a client that answers from a stand-in instead of the network.
+fake = []
+
+[dev-dependencies]
+tempfile = { workspace = true }

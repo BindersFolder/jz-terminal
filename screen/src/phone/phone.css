@@ -1,0 +1,86 @@
+/* The phone layout. Everything here is under html.phone: the full layout is untouched. */
+html.phone, html.phone body { height: 100%; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+html.phone body { font-size: 15px; line-height: 1.4; color: var(--white); -webkit-tap-highlight-color: transparent; }
+html.phone { --greenfill: #0b8150; --redfill: #c81e2b; --key: var(--soft); }
+html.phone [hidden] { display: none !important; }
+#app.phone-app { display: flex; flex-direction: column; gap: 0; height: 100dvh; min-height: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+.phone-app button { min-height: 44px; border: 1px solid var(--edge); border-radius: 10px; background: var(--key); color: var(--white); padding: 0 12px; font: inherit; touch-action: manipulation; }
+.phone-app input, .phone-app select, .phone-app textarea { min-height: 44px; font: inherit; font-size: 16px; border-radius: 10px; }
+/* Safari draws a list box in its own small size unless told not to. */
+.phone-app select { appearance: none; -webkit-appearance: none; padding: 0 30px 0 12px; border: 1px solid var(--line); background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a3a3a3' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 11px center; }
+.phone-app h1 { font-size: 24px; line-height: 1.1; margin: 4px 0 0; font-weight: 600; color: var(--white); }
+.phone-app .hint-btn, .phone-app .hint > button { min-height: 0; padding: 0 6px; border-radius: 5px; }
+
+/* Pages */
+.ph-page { flex: 1 1 0; min-height: 0; min-width: 0; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 6px 14px 18px; }
+.ph-page.ph-trade { padding: 0; overflow: hidden; }
+.ph-page.ph-full { padding: 6px 8px 18px; font-size: 13px; }
+.ph-back { display: flex; align-items: center; gap: 10px; padding: 4px 10px; border-bottom: 1px solid var(--line); }
+.ph-back button { background: none; border: 0; color: var(--white); }
+
+/* Bottom tabs */
+.ph-nav { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); padding: 4px 4px calc(2px + env(safe-area-inset-bottom)); background: var(--panel); }
+.ph-nav button { display: grid; justify-items: center; gap: 2px; min-height: 50px; padding: 5px 0 3px; border: 0; background: none; color: var(--dim); font-size: 12px; }
+html.phone .ph-nav button[aria-current="page"] { background: none; border-radius: 0; color: var(--white); box-shadow: inset 0 2px 0 var(--mark); }
+.ph-nav svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* A line over the page's top, as high as a page's own header: it covers the page's name there, never Preview or Send, and moves nothing. */
+.ph-bar { position: fixed; z-index: 5; top: calc(3px + env(safe-area-inset-top)); left: calc(8px + env(safe-area-inset-left)); right: calc(8px + env(safe-area-inset-right)); height: 48px; display: flex; align-items: center; gap: 6px; padding: 0 3px 0 10px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--key); color: var(--white); font-size: 13px; line-height: 1.15; }
+.ph-back ~ .ph-bar { left: calc(96px + env(safe-area-inset-left)); font-size: 12px; }
+.ph-bar > span { flex: 1 1 0; min-width: 0; max-height: 46px; overflow: hidden; }
+.phone-app .ph-bar button { flex: none; min-height: 40px; }
+/* What the open sheet covers is not read out either, and what an order left to say lies over the line. */
+html.phone:has(.ph-desk.has-sheet) .ph-bar { visibility: hidden; }
+.phone-app > .left-order { position: relative; z-index: 6; background: var(--bg); }
+/* On the Trade tab it lies on the chart's top edge: over that are the symbols, the price, Tools, Shrink, the bar sizes and what the page has to say.
+   A browser that cannot place it by the chart goes by the height of those rows. */
+html.phone .ph-trade ~ .ph-bar { --rows: 146px; top: calc(3px + var(--rows) + var(--says, 0px) + env(safe-area-inset-top)); }
+html.phone:has(.ph-desk.is-big) .ph-bar { --rows: 92px; }
+html.phone:has(.ph-says:not([hidden])) .ph-bar { --says: 76px; }
+/* Not read yet: under its words and Try again, and clear of the tabs with the phone on its side. */
+html.phone:has(.ph-wait button) .ph-bar { --rows: min(240px, 100dvh - 108px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+@media (orientation: landscape) and (max-height: 500px) { html.phone:has(.ph-desk, .ph-desk.is-big) .ph-bar { --rows: 48px; } }
+@supports (anchor-name: --a) {
+  .phone-app .ph-tile .dt-chart { anchor-name: --ph-chart; }
+  html.phone .ph-trade ~ .ph-bar { top: calc(3px + anchor(--ph-chart top, calc(var(--rows) + var(--says, 0px) + env(safe-area-inset-top)))); }
+}
+
+/* Shared pieces */
+.ph-stack { display: grid; gap: 12px; align-content: start; }
+.ph-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ph-gap { margin-left: auto; }
+.ph-dim { color: var(--dim); }
+.ph-sm { font-size: 13px; }
+.ph-sym { font-size: 17px; font-weight: 600; color: var(--white); }
+.ph-card { background: var(--panel); border-radius: 14px; overflow: hidden; }
+.ph-card > .ph-in { padding: 12px 14px; display: grid; gap: 6px; }
+.phone-app .ph-li { display: grid; align-items: center; gap: 3px 10px; width: 100%; padding: 11px 14px; text-align: left; white-space: normal; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.phone-app .ph-li:first-child { border-top: 0; }
+.ph-tag { font-size: 12px; font-weight: 600; line-height: 1.5; border: 1px solid currentColor; border-radius: 5px; padding: 0 6px; white-space: nowrap; }
+.ph-tag.is-live { background: var(--redfill); border-color: var(--redfill); color: #fff; }
+.ph-tag.is-paper { color: var(--cyan); }
+.ph-tag.is-count { color: var(--fig); }
+.ph-seg { display: flex; gap: 4px; }
+.ph-seg button { flex: 1 1 0; padding: 0 4px; font-size: 14px; }
+.ph-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.ph-acts button { padding: 0; }
+.ph-buy, .phone-app .ph-buy { background: var(--greenfill); border-color: var(--greenfill); color: #fff; font-weight: 700; }
+.ph-sell, .phone-app .ph-sell { background: var(--redfill); border-color: var(--redfill); color: #fff; font-weight: 700; }
+
+/* Trade */
+.ph-desk { position: relative; display: flex; flex-direction: column; height: 100%; }
+.ph-chips { flex: none; display: flex; gap: 6px; padding: 5px 10px; overflow-x: auto; scrollbar-width: none; }
+.ph-chips::-webkit-scrollbar { display: none; }
+.phone-app .ph-chips button { flex: none; border-radius: 22px; }
+.phone-app .ph-add { order: -1; flex: none; width: 44px; padding: 0; border-radius: 22px; text-align: center; text-transform: uppercase; background: var(--key); border: 1px solid var(--line); color: var(--white); }
+.phone-app .ph-add:focus, .phone-app .ph-add:only-child { width: 120px; }
+.ph-head { flex: none; display: flex; align-items: center; gap: 9px; padding: 0 10px 5px 12px; }
+.ph-last { font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1; color: var(--white); }
+.ph-old { color: var(--warn); font-size: 12px; border: 1px solid var(--warn); border-radius: 5px; padding: 0 5px; }
+.phone-app .ph-ico { min-height: 40px; font-size: 14px; }
+.ph-tile { flex: 1 1 0; min-height: 0; }
+.ph-bs { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 7px 10px; }
+.phone-app .ph-bs button { min-height: 54px; font-size: 19px; }
+
+/* What an order says after its page is left: over everything, the sheet too. */
+html.phone .order-notices { top: calc(6px + env(safe-area-inset-top)); left: 8px; right: 8px; width: auto; border-radius: 10px; }

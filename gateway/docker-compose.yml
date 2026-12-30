@@ -1,0 +1,47 @@
+# IB Gateway for the PAPER account only.
+# Start:   docker compose -f gateway/docker-compose.yml up -d
+# Login details live in gateway/.env, which Jeszie fills in by hand.
+# Do not run `docker compose config`, `docker inspect` or `exec env` on this
+# container: each of them prints the password.
+name: trading-station-gateway
+
+services:
+  ib-gateway:
+    # Pinned exact version. `stable`/`latest` will move to a new controller
+    # (IBC -> ibcontroller) that breaks this env file, not before 2027-01-10.
+    image: ghcr.io/gnzsnz/ib-gateway:10.50.1h
+    container_name: ib-gateway-paper
+    # Never restart the container by itself: a refused or failed login must
+    # stop here and wait for Jeszie, not repeat (2026-11-26 it repeated 4x).
+    restart: "no"
+    env_file:
+      - .env
+    environment:
+      # Set here, not in .env, so a typo in .env cannot make this live.
+      TRADING_MODE: paper
+      READ_ONLY_API: "no"
+      # Daily log-off, not restart. IBC's ibcstart.sh relaunches the Gateway
+      # with no limit whenever an autorestart file exists, whatever the exit
+      # code, so a failed 11:55 PM token restart could loop. Log-off leaves
+      # no such file: IBC exits, the container stops, Jeszie starts it again.
+      AUTO_LOGOFF_TIME: "11:55 PM"
+      # On a 2FA timeout IBC exits instead of starting a new login.
+      TWOFA_TIMEOUT_ACTION: exit
+      RELOGIN_AFTER_TWOFA_TIMEOUT: "no"
+      EXISTING_SESSION_DETECTED_ACTION: primary
+      TIME_ZONE: America/New_York
+      TZ: America/New_York
+      JAVA_HEAP_SIZE: "1024"
+      # Keep the Gateway's own settings (Read-Only API off, and the rest) in
+      # gateway/tws_settings on the host, so a recreated container keeps them.
+      # IBC only ticks the Read-Only box; the change is saved only when IBC's
+      # OK on the configuration dialog goes through. On the very first login
+      # with empty settings (2026-11-27 05:50) a popup broke that OK, the
+      # dialog never closed, and every order got error 321. Seeded from the
+      # good session of 07:24, so IBC finds "already set to: false".
+      TWS_SETTINGS_PATH: /home/ibgateway/tws_settings
+    volumes:
+      - ./tws_settings:/home/ibgateway/tws_settings
+    ports:
+      # Paper API only, localhost only. No live port (4001), no VNC (5900).
+      - "127.0.0.1:4002:4004"

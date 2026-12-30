@@ -1,0 +1,9 @@
+[Unit]
+Description=Trading Station: restart the Schwab helper when the terminal signs in or out of Schwab or saves a new Client ID
+
+[Path]
+PathModified=/opt/jz-terminal/schwab/mcp/restart
+Unit=trading-schwab-mcp-restart.service
+
+[Install]
+WantedBy=default.target

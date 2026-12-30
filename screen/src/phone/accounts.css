@@ -1,0 +1,37 @@
+/* Accounts */
+.phone-app .ph-accounts { overflow-anchor: none; }
+.phone-app .ph-accounts p { margin: 0; overflow-wrap: anywhere; }
+.phone-app .ph-top { margin-bottom: 6px; }
+.phone-app .ph-again { flex: none; }
+.phone-app .ph-again:disabled { color: var(--dim); }
+.phone-app .ph-accounts .ph-warn { color: var(--warn); }
+.phone-app .ph-total { display: grid; gap: 2px; }
+.phone-app .ph-avail { align-items: baseline; text-align: right; }
+.phone-app .ph-paper { margin-top: 10px; gap: 6px; }
+.phone-app .ph-total > :is(.bad, .cyan) { font-size: 13px; }
+.phone-app :is(.ph-total, .ph-acct > .ph-in) { position: relative; }
+.phone-app .ph-why > summary { position: absolute; top: 0; right: 0; width: 44px; height: 44px; display: grid; place-items: center; list-style: none; color: var(--dim); font-size: 16px; }
+.phone-app .ph-why > summary::-webkit-details-marker { display: none; }
+.phone-app .ph-why[open] > summary { color: var(--white); }
+.phone-app .ph-why > p { margin-top: 6px; }
+.phone-app .ph-sum { font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.phone-app .ph-day { margin-top: 6px; font-size: 17px; }
+.phone-app .ph-span { flex-wrap: wrap; row-gap: 0; }
+.phone-app .ph-span > :not(.ph-sm) { white-space: nowrap; }
+.phone-app .ph-acct .ph-gap { text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.phone-app .ph-broker { font-size: 17px; }
+.phone-app .ph-acct > .ph-in + *, .phone-app .ph-acct > .ph-li + .ph-in { border-top: 1px solid var(--line); }
+.phone-app .ph-pos { grid-template-columns: minmax(0, 1fr) auto 10px; }
+.phone-app .ph-pos > * { grid-column: 1; }
+.phone-app .ph-held { overflow-wrap: anywhere; }
+.phone-app .ph-pos > .ph-pl { grid-column: 2; text-align: right; white-space: nowrap; }
+.phone-app .ph-li > .ph-go { grid-column: 3; grid-row: 1 / span 2; color: var(--dim); font-size: 20px; }
+/* A reading too old to act on is drawn fainter than a new one. */
+.phone-app .ph-acct.is-old .ph-row :is(.up, .down), .phone-app .ph-pos.is-old :is(.up, .down) { color: var(--dim); }
+
+/* More */
+.phone-app .ph-link { grid-template-columns: minmax(0, 1fr) 10px; }
+.phone-app .ph-link > .ph-go { grid-column: 2; }
+.phone-app .ph-link .ph-dim { grid-column: 1; }
+.phone-app .ph-out { color: var(--red); min-height: 52px; }
+.phone-app .ph-out.is-asking { background: var(--redfill); color: #fff; font-weight: 700; }

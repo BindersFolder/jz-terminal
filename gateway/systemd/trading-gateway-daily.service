@@ -1,0 +1,8 @@
+[Unit]
+Description=Trading Station: start the paper IB Gateway once on a trading morning (refuses after a failed login)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/jz-terminal
+ExecStart=/opt/jz-terminal/installed/gateway_daily
+TimeoutStartSec=420

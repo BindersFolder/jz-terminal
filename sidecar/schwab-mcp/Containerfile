@@ -1,0 +1,58 @@
+# The Schwab helper for ASKJ: jkoelker/schwab-mcp at one pinned commit,
+# without the technical-analysis extra and without the development tools,
+# in a virtual environment copied into a slim image that has no git, no uv
+# and no compiler, run as a non-root user. Build it only with the commit
+# below and the base images named by digest
+# (tools/schwab-mcp-install-check.sh build); never :latest, never a branch.
+
+ARG PYTHON_IMAGE=python:3.14-slim
+ARG UV_IMAGE=ghcr.io/astral-sh/uv:python3.12-trixie-slim
+
+FROM ${UV_IMAGE} AS uv
+
+FROM ${PYTHON_IMAGE} AS build
+ARG SCHWAB_MCP_COMMIT=95ab0d45907a12b93ba0008a2072ec282a0644c2
+ENV PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+# Not pinned: git and ca-certificates come from the base image's Debian
+# archive on the day (signed by Debian), only to fetch the pinned commit,
+# whose hash git checks; neither is in the final image. Their versions are
+# kept in /opt/venv/BUILT-WITH, printed by the build step.
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y git ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && dpkg-query -W -f '${Package}=${Version} ' git ca-certificates >/tmp/apt-used
+COPY --from=uv /usr/local/bin/uv /usr/bin/uv
+RUN git init -q /src \
+    && git -C /src remote add origin https://github.com/jkoelker/schwab-mcp.git \
+    && git -C /src fetch -q --depth 1 origin "${SCHWAB_MCP_COMMIT}" \
+    && git -C /src checkout -q --detach FETCH_HEAD \
+    && test "$(git -C /src rev-parse HEAD)" = "${SCHWAB_MCP_COMMIT}"
+WORKDIR /src
+# The lock's versions and hashes; no dev group, no ta group, no extras.
+# Not pinned: hatchling, the build backend that makes the helper's own wheel
+# (uv.lock does not hold build tools, and no version with its hash was read
+# for this build). The version used is kept in BUILT-WITH.
+RUN uv export --frozen --no-dev --no-emit-project --format requirements-txt \
+        --output-file /tmp/requirements.txt \
+    && ! grep -qiE '^(pandas|pandas-ta|mutmut|pytest)' /tmp/requirements.txt \
+    && uv build --wheel --out-dir /tmp/dist \
+    && uv venv --python /usr/local/bin/python3 /opt/venv \
+    && uv pip install --python /opt/venv/bin/python --no-cache -r /tmp/requirements.txt \
+    && uv pip install --python /opt/venv/bin/python --no-cache --no-deps /tmp/dist/*.whl
+RUN { cat /tmp/apt-used; /opt/venv/bin/python -I -c 'import importlib.metadata as m; w = m.distribution("schwab-mcp").read_text("WHEEL") or ""; print(" ".join(l.split(":", 1)[1].strip().replace(" ", "=") for l in w.splitlines() if l.startswith("Generator:")) or "hatchling=unknown")' || echo "hatchling=unknown"; } \
+        | tr -s ' \n' '  ' >/opt/venv/BUILT-WITH
+# Its own output masked before it is written (sitecustomize.py).
+COPY sitecustomize.py /tmp/sitecustomize.py
+RUN cp /tmp/sitecustomize.py "$(/opt/venv/bin/python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')/sitecustomize.py"
+
+FROM ${PYTHON_IMAGE}
+ARG SCHWAB_MCP_COMMIT=95ab0d45907a12b93ba0008a2072ec282a0644c2
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH=/opt/venv/bin:$PATH
+COPY --from=build /opt/venv /opt/venv
+LABEL org.opencontainers.image.title="schwab-mcp (Trading Station helper, read only)" \
+      org.opencontainers.image.source="https://github.com/jkoelker/schwab-mcp" \
+      org.opencontainers.image.revision="${SCHWAB_MCP_COMMIT}"
+USER 10001:10001
+WORKDIR /tmp
+ENTRYPOINT ["/opt/venv/bin/schwab-mcp"]
+CMD ["--help"]

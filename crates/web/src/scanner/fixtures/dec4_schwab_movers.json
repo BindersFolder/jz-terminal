@@ -1,0 +1,7 @@
+{
+  "_note": "Shaped like Schwab's movers answer as the scanner probe recorded its fields (screeners rows); values made up to fit the Dec 4 moves.",
+  "screeners": [
+    {"symbol": "EHGO", "description": "EHGO", "lastPrice": 2.04, "netChange": 0.84, "netPercentChange": 0.7, "volume": 51000000, "totalVolume": 51000000, "trades": 90000},
+    {"symbol": "FDVS", "description": "FDVS", "lastPrice": 4.79, "netChange": 3.01, "netPercentChange": 1.69, "volume": 88000000, "totalVolume": 88000000, "trades": 150000}
+  ]
+}

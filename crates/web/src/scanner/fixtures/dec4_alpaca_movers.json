@@ -1,0 +1,15 @@
+{
+  "_note": "Shaped like Alpaca's Top market movers answer (docs page: Top market movers). The symbols and % moves are the Dec 4 runners from Warrior Trading's list as Jeszie compared it on Sun Dec 6; the prices and changes are made up to fit those moves.",
+  "gainers": [
+    {"symbol": "FDVS", "percent_change": 169.0, "change": 3.01, "price": 4.79},
+    {"symbol": "EVRL", "percent_change": 137.0, "change": 1.37, "price": 2.37},
+    {"symbol": "EHGO", "percent_change": 70.0, "change": 0.84, "price": 2.04},
+    {"symbol": "TWG", "percent_change": 62.0, "change": 1.24, "price": 3.24},
+    {"symbol": "MOD", "percent_change": 56.0, "change": 2.8, "price": 7.8}
+  ],
+  "losers": [
+    {"symbol": "LOSR", "percent_change": -40.0, "change": -2.0, "price": 3.0}
+  ],
+  "market_type": "stocks",
+  "last_updated": "2026-12-05T01:00:00.123456789Z"
+}

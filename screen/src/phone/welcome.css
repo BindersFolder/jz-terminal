@@ -1,0 +1,3 @@
+/* Black until the first picture is on it, then the slide's own see-through. */
+html.phone .ph-welcome { position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+html.phone .ph-welcome:not([data-drawn]) { background: #000; }

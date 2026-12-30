@@ -1,0 +1,22 @@
+[package]
+name = "moomoo_trade"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono = { workspace = true }
+ed25519-dalek = { version = "2", features = ["pkcs8", "pem"] }
+getrandom = "0.2"
+moomoo = { workspace = true }
+serde_json = { workspace = true }
+ureq = { workspace = true }
+zeroize = "1"
+
+[features]
+# Tests only: Moomoo's own address is not in the build; a client reaches a closed local port or
+# the stand-in it was given, and no default key folder exists.
+fake = []
+
+[dev-dependencies]
+tempfile = { workspace = true }

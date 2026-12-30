@@ -1,0 +1,13 @@
+# The tested version id of each strategy the trading service trades (audit 2,
+# finding 4). Written by hand only, by Jeszie or a session she asks; no
+# research program writes this file. At start and before each run the service
+# refuses to trade a strategy whose rules in config/system.yaml do not hash to
+# its id here, and alerts. Making a new account final is not enough to trade
+# it: its new id must be written here too.
+#
+# bot1: the final account (results/account.json, version_id), tested on
+# training, the gate test and the locked test (2026-11-26).
+bot1: 346add8c0c87020a
+# bot1_ai: that same account with the AI layer on and cash in BIL
+# (strategies::hosted::Bot1::bot1_ai).
+bot1_ai: 751cfeea9c4d1c1d

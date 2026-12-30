@@ -1,0 +1,9 @@
+[Unit]
+Description=Trading Station: paper IB Gateway daily start, weekday mornings 8:00 New York
+
+[Timer]
+OnCalendar=Mon..Fri 08:00 America/New_York
+Persistent=false
+
+[Install]
+WantedBy=timers.target

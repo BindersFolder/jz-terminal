@@ -1,0 +1,15 @@
+[package]
+name = "ninjatrader"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono = { workspace = true }
+serde_json = { workspace = true }
+ureq = { workspace = true }
+zeroize = "1"
+
+[features]
+# Tests only: a client that answers from a stand-in instead of the network.
+fake = []

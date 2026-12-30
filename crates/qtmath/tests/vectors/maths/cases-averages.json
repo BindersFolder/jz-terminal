@@ -1,0 +1,509 @@
+{
+  "tolerant_vs_quickjs": ["alma","mcginley","hv"],
+  "cases": {
+    "sma": [
+      {},
+      {"length":1},
+      {"length":2},
+      {"length":3,"source":"hl2"},
+      {"length":7,"source":"ohlc4"},
+      {"length":10,"source":"volume"},
+      {"length":500},
+      {"length":5000},
+      {"source":"hlc3"},
+      {"source":"nosuch"}
+    ],
+    "ema": [
+      {},
+      {"length":1},
+      {"length":2},
+      {"length":3,"source":"hl2"},
+      {"length":7,"source":"ohlc4"},
+      {"length":10,"source":"volume"},
+      {"length":500},
+      {"length":5000},
+      {"source":"hlc3"},
+      {"source":"nosuch"}
+    ],
+    "wma": [
+      {},
+      {"length":1},
+      {"length":2},
+      {"length":3,"source":"hl2"},
+      {"length":7,"source":"ohlc4"},
+      {"length":10,"source":"volume"},
+      {"length":500},
+      {"length":5000},
+      {"source":"hlc3"},
+      {"source":"nosuch"}
+    ],
+    "vwma": [
+      {},
+      {"length":1},
+      {"length":2},
+      {"length":3,"source":"hl2"},
+      {"length":7,"source":"ohlc4"},
+      {"length":10,"source":"volume"},
+      {"length":500},
+      {"length":5000},
+      {"source":"hlc3"},
+      {"source":"nosuch"}
+    ],
+    "hma": [
+      {},
+      {"length":1},
+      {"length":2},
+      {"length":3,"source":"hl2"},
+      {"length":7,"source":"ohlc4"},
+      {"length":10,"source":"volume"},
+      {"length":500},
+      {"length":5000},
+      {"source":"hlc3"},
+      {"source":"nosuch"},
+      {"length":4},
+      {"length":9}
+    ],
+    "dema": [
+      {},
+      {"length":1},
+      {"length":2},
+      {"length":3,"source":"hl2"},
+      {"length":7,"source":"ohlc4"},
+      {"length":10,"source":"volume"},
+      {"length":500},
+      {"length":5000},
+      {"source":"hlc3"},
+      {"source":"nosuch"}
+    ],
+    "tema": [
+      {},
+      {"length":1},
+      {"length":2},
+      {"length":3,"source":"hl2"},
+      {"length":7,"source":"ohlc4"},
+      {"length":10,"source":"volume"},
+      {"length":500},
+      {"length":5000},
+      {"source":"hlc3"},
+      {"source":"nosuch"}
+    ],
+    "smma": [
+      {},
+      {"length":1},
+      {"length":2},
+      {"length":3,"source":"hl2"},
+      {"length":7,"source":"ohlc4"},
+      {"length":10,"source":"volume"},
+      {"length":500},
+      {"length":5000},
+      {"source":"hlc3"},
+      {"source":"nosuch"}
+    ],
+    "alma": [
+      {},
+      {"length":1},
+      {"length":2},
+      {"length":3,"source":"hl2"},
+      {"length":7,"source":"ohlc4"},
+      {"length":10,"source":"volume"},
+      {"length":500},
+      {"length":5000},
+      {"offset":0},
+      {"offset":1,"sigma":1},
+      {"offset":-0.5,"sigma":0.25},
+      {"offset":2.5,"sigma":100},
+      {"sigma":0},
+      {"sigma":-3,"length":9},
+      {"offset":1000000000}
+    ],
+    "lsma": [
+      {},
+      {"length":1},
+      {"length":2},
+      {"length":3,"source":"hl2"},
+      {"length":7,"source":"ohlc4"},
+      {"length":10,"source":"volume"},
+      {"length":500},
+      {"length":5000},
+      {"source":"hlc3"},
+      {"source":"nosuch"},
+      {"length":3}
+    ],
+    "mcginley": [
+      {},
+      {"length":1},
+      {"length":2},
+      {"length":3,"source":"hl2"},
+      {"length":7,"source":"ohlc4"},
+      {"length":10,"source":"volume"},
+      {"length":500},
+      {"length":5000},
+      {"source":"hlc3"},
+      {"source":"nosuch"}
+    ],
+    "macross": [
+      {},
+      {"type":"SMA"},
+      {"type":"EMA","fast":1,"slow":2},
+      {"type":"SMA","fast":2,"slow":1},
+      {"fast":5,"slow":5},
+      {"type":"other","source":"hl2"},
+      {"type":null},
+      {"fast":500,"slow":5000},
+      {"fast":3,"slow":10,"source":"volume"}
+    ],
+    "ribbon": [
+      {},
+      {"source":"hl2"},
+      {"source":"ohlc4"},
+      {"source":"volume"},
+      {"source":"open"}
+    ],
+    "guppy": [
+      {},
+      {"length":3},
+      {"anything":"x"}
+    ],
+    "vwap": [
+      {},
+      {"anchor":"week"},
+      {"anchor":"month"},
+      {"anchor":"year"},
+      {"anchor":"day","source":"close"},
+      {"anchor":""},
+      {"anchor":null},
+      {"anchor":0},
+      {"anchor":5},
+      {"anchor":true},
+      {"anchor":"bogus"},
+      {"source":"volume"},
+      {"source":"ohlc4","anchor":"week"}
+    ],
+    "avwap": [
+      {},
+      {"anchor":null},
+      {"anchor":false},
+      {"anchor":""},
+      {"anchor":1},
+      {"anchor":-100},
+      {"anchor":1000000000000},
+      {"anchor":1500000000},
+      {"anchor":1600000000.5},
+      {"anchor":1700000000},
+      {"band1":0},
+      {"band2":0,"band1":0.5},
+      {"band1":-1.5,"band2":1000000},
+      {"source":"close","band1":3},
+      {"source":"volume"}
+    ],
+    "twap": [
+      {},
+      {"anchor":"week"},
+      {"anchor":"month"},
+      {"anchor":"year"},
+      {"anchor":""},
+      {"anchor":null},
+      {"anchor":7},
+      {"anchor":"bogus"}
+    ],
+    "bb": [
+      {},
+      {"length":1},
+      {"length":2,"mult":0},
+      {"length":5,"mult":-1.5,"source":"hl2"},
+      {"mult":1000000000,"source":"ohlc4"},
+      {"mult":0.25,"source":"volume"},
+      {"length":500},
+      {"length":5000}
+    ],
+    "bbpb": [
+      {},
+      {"length":1},
+      {"length":2,"mult":0},
+      {"length":5,"mult":-1.5,"source":"hl2"},
+      {"mult":1000000000,"source":"ohlc4"},
+      {"mult":0.25,"source":"volume"},
+      {"length":500},
+      {"length":5000}
+    ],
+    "bbw": [
+      {},
+      {"length":1},
+      {"length":2,"mult":0},
+      {"length":5,"mult":-1.5,"source":"hl2"},
+      {"mult":1000000000,"source":"ohlc4"},
+      {"mult":0.25,"source":"volume"},
+      {"length":500},
+      {"length":5000}
+    ],
+    "bbtrend": [
+      {},
+      {"short":1,"long":2},
+      {"short":0,"long":0},
+      {"short":0,"long":20},
+      {"short":5,"long":3,"mult":0},
+      {"mult":-2.5},
+      {"mult":1000000000},
+      {"short":500,"long":5000},
+      {"short":2,"long":500}
+    ],
+    "kc": [
+      {},
+      {"length":1,"atrLength":1},
+      {"length":2,"atrLength":0},
+      {"mult":0,"source":"hl2"},
+      {"mult":-1.5,"atrLength":2,"source":"volume"},
+      {"mult":1000000000,"length":500},
+      {"length":5000,"atrLength":5000},
+      {"atrLength":500,"source":"ohlc4"}
+    ],
+    "donchian": [
+      {},
+      {"length":1},
+      {"length":2},
+      {"length":3},
+      {"length":500},
+      {"length":5000},
+      {"source":"hl2"}
+    ],
+    "envelope": [
+      {},
+      {"length":1,"percent":0},
+      {"length":2,"percent":-10},
+      {"percent":0.5,"source":"hl2"},
+      {"percent":1000000,"source":"ohlc4"},
+      {"percent":100,"source":"volume"},
+      {"length":500},
+      {"length":5000,"percent":3.3}
+    ],
+    "atr": [
+      {},
+      {"length":1},
+      {"length":2},
+      {"length":3},
+      {"length":500},
+      {"length":5000}
+    ],
+    "stdev": [
+      {},
+      {"length":1},
+      {"length":2},
+      {"length":3,"source":"hl2"},
+      {"length":7,"source":"ohlc4"},
+      {"length":10,"source":"volume"},
+      {"length":500},
+      {"length":5000},
+      {"source":"hlc3"},
+      {"source":"nosuch"}
+    ],
+    "hv": [
+      {},
+      {"length":1},
+      {"length":2,"annual":252},
+      {"annual":0},
+      {"annual":-5},
+      {"annual":1.5},
+      {"annual":1000000000},
+      {"length":500},
+      {"length":5000}
+    ],
+    "rvi": [
+      {},
+      {"length":1,"smoothing":1},
+      {"length":2,"smoothing":0},
+      {"length":3,"smoothing":2},
+      {"length":500},
+      {"smoothing":500},
+      {"length":5000,"smoothing":5000}
+    ]
+  },
+  "fallback": {
+    "sma": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5}
+    ],
+    "ema": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5}
+    ],
+    "wma": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5}
+    ],
+    "vwma": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5}
+    ],
+    "hma": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5}
+    ],
+    "dema": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5}
+    ],
+    "tema": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5}
+    ],
+    "smma": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5}
+    ],
+    "alma": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5},
+      {"offset":"0.85"},
+      {"sigma":null}
+    ],
+    "lsma": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5}
+    ],
+    "mcginley": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5}
+    ],
+    "macross": [
+      {"fast":0},
+      {"slow":2.5},
+      {"fast":"9"},
+      {"source":5}
+    ],
+    "ribbon": [
+      {"source":5},
+      {"source":null}
+    ],
+    "vwap": [
+      {"source":5},
+      {"source":null}
+    ],
+    "avwap": [
+      {"anchor":"1600000000"},
+      {"anchor":true},
+      {"anchor":[1]},
+      {"band1":"1"},
+      {"band2":null},
+      {"source":5}
+    ],
+    "bb": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5},
+      {"mult":"2"},
+      {"mult":null}
+    ],
+    "bbpb": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5},
+      {"mult":"2"},
+      {"mult":null}
+    ],
+    "bbw": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5},
+      {"mult":"2"},
+      {"mult":null}
+    ],
+    "bbtrend": [
+      {"short":-1},
+      {"long":2.5},
+      {"short":"20"},
+      {"mult":"2"},
+      {"long":null}
+    ],
+    "kc": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5},
+      {"atrLength":-1},
+      {"atrLength":1.5},
+      {"mult":"2"}
+    ],
+    "donchian": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null}
+    ],
+    "envelope": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5},
+      {"percent":"10"},
+      {"percent":null}
+    ],
+    "atr": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null}
+    ],
+    "stdev": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"length":null},
+      {"source":5}
+    ],
+    "hv": [
+      {"length":0},
+      {"length":2.5},
+      {"length":"14"},
+      {"annual":"365"},
+      {"annual":null}
+    ],
+    "rvi": [
+      {"length":0},
+      {"length":2.5},
+      {"smoothing":-1},
+      {"smoothing":"14"},
+      {"smoothing":1.5}
+    ]
+  }
+}

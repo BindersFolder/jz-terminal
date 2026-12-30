@@ -1,0 +1,183 @@
+/* Said over the chart, which gives it the room: what is under the chart stays where it is */
+.phone-app .ph-says { flex: none; margin: 0; padding: 0 12px 5px; font-size: 13px; line-height: 1.35; color: var(--warn); }
+.phone-app .ph-wait { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 12px 14px; }
+.phone-app .ph-wait .note { flex: 1 1 100%; margin: 0; }
+
+/* One day-trade tile on a phone: the chart takes what the rest leaves. */
+.phone-app .ph-tile, .phone-app .ph-tile .dt-tile { position: static; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.phone-app .ph-tile .dt-tile { flex: 1 1 0; padding: 0; gap: 0; border: 0; border-radius: 0; background: none; box-shadow: none; outline: 0; }
+.phone-app .ph-tile .dt-head, .phone-app .ph-tile .dt-big-btn { display: none; }
+.phone-app .ph-tile .dt-chartwrap { flex: 1 1 0; min-height: 0; gap: 0; }
+.phone-app .ph-tile .dt-bar { flex: none; display: flex; gap: 4px; margin: 0; padding: 0 10px 5px; }
+.phone-app .ph-tile .dt-csize { flex: 1 1 auto; display: flex; gap: 4px; }
+.phone-app .ph-tile .dt-csize button { flex: 1 1 0; min-height: 40px; padding: 0; font-size: 15px; border-radius: 8px; }
+.phone-app .ph-tile .dt-chart, .phone-app .ph-tile .dt-chart > *, .phone-app .ph-tile .dt-chart .cv { flex: 1 1 0; min-height: 0; overflow: hidden; }
+/* A layer of its own: a drawing's bar and a note's box stay in the chart, under the order sheet. */
+.phone-app .ph-tile .dt-chart { border-block: 1px solid var(--line); isolation: isolate; }
+.phone-app .ph-tile .dt-chart .cv-body { flex: 1 1 0; display: flex; flex-direction: column; height: auto; min-height: 0; overflow: hidden; }
+.phone-app .ph-tile .dt-chart .cv-body > .chart { flex: 1 1 0; width: 100%; height: auto; min-height: 0; contain: size; }
+/* One line over the bars; a bar's date and prices come with a finger on it, in the chart's own line under Tools. */
+.phone-app .ph-tile .cv-over { flex: none; order: -1; place-self: auto; z-index: auto; margin: 0; pointer-events: auto; text-shadow: none; }
+.phone-app .ph-tile .cv-read { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 3px 8px; gap: 0 10px; white-space: nowrap; font-size: 13px; }
+.phone-app .ph-tile .cv-read::-webkit-scrollbar { display: none; }
+.phone-app .ph-tile .cv-read > * { flex: none; }
+.phone-app .ph-desk:not(.has-tools) .cv-read > :nth-child(-n+6) { display: none; }
+.phone-app .ph-desk:not(.has-tools) :is(.qh-host, .draw-tools, .cv-ind-strip, .cv-foot, .dt-src) { display: none; }
+.phone-app .ph-tile :is(.draw-info, .draw-count, .cv-ind-more, .cv-legend, .cv-count, .cv-src) { display: none; }
+/* Tools: each a row that slides sideways, so the chart keeps its room. */
+.phone-app .has-tools :is(.cv-ind-strip, .cv-foot, .cv-body > .draw-tools, .cv-body .draw-bar) { flex: none; display: flex; flex-flow: row nowrap; align-items: center; gap: 4px; width: 100%; padding: 3px 8px; margin: 0; overflow-x: auto; scrollbar-width: none; }
+.phone-app .has-tools :is(.cv-ind-strip, .cv-foot, .draw-tools, .draw-bar, .cv-ranges, .cv-jz-ranges)::-webkit-scrollbar { display: none; }
+.phone-app .has-tools .cv-body .draw-bar { padding: 0; }
+.phone-app .has-tools .cv-body .draw-bar hr { display: none; }
+.phone-app .has-tools :is(.quote-header, .qh-main, .qh-stats) { display: flex; flex-flow: row nowrap; gap: 0 12px; white-space: nowrap; }
+.phone-app .has-tools :is(.qh-main, .qh-stats) { flex: none; }
+.phone-app .has-tools .quote-header { overflow-x: auto; scrollbar-width: none; padding: 2px 8px; }
+.phone-app .has-tools .quote-header::-webkit-scrollbar { display: none; }
+.phone-app .has-tools .qh-last { font-size: 1.2em; }
+.phone-app .has-tools .qh-stats > div { gap: 5px; align-items: baseline; }
+.phone-app .has-tools :is(.cv-ranges, .cv-jz-ranges) { display: flex; flex-wrap: nowrap; flex: none; }
+.phone-app .has-tools :is(.cv-ind-strip, .cv-foot, .draw-tools) > *, .phone-app .has-tools .draw-bar > * { flex: none; }
+.phone-app .has-tools :is(.cv-ind-strip, .cv-foot) button { min-height: 36px; padding: 0 9px; border-radius: 7px; }
+
+/* The position and working orders, always in view */
+.phone-app .ph-tile .dt-pos { flex: none; align-items: center; margin: 6px 10px 0; padding: 4px 10px; min-height: 46px; border: 1px solid var(--line); border-radius: 10px; background: var(--key); font-size: 14px; }
+/* With nothing held it is a line at most; the chart has the rest. */
+.phone-app .ph-tile .dt-pos:empty { display: none; }
+.phone-app .ph-tile .dt-pos:not(:has(button, .note, .num, a)) { min-height: 0; margin-top: 2px; padding-block: 0; border: 0; background: none; font-size: 13px; }
+.phone-app .ph-tile .dt-pos .note { flex: 1 1 100%; margin: 0; font-size: 12px; }
+.phone-app .ph-tile .dt-close-grp { margin-left: auto; }
+.phone-app .ph-tile .dt-pos button { min-height: 44px; }
+.phone-app .ph-tile .dt-pos .num { min-height: 0; padding: 0; border: 0; background: none; border-radius: 0; }
+.phone-app .ph-tile .dt-sell-all { display: none; }
+.phone-app .ph-tile .dt-orders { flex: none; max-height: 27%; overflow-y: auto; margin: 0 10px; font-size: 13px; }
+.phone-app .ph-tile .cx-told { flex: none; margin: 0 10px; font-size: 13px; }
+.phone-app .ph-tile .dt-exits { flex: none; max-height: 60%; overflow-y: auto; margin: 0 10px; }
+.phone-app .cv-edge { height: 34px; min-height: 34px; line-height: 31px; }
+.phone-app .xl-row { font-size: 13px; border-radius: 10px; }
+.phone-app .xl-words { flex-basis: 100%; }
+.phone-app .xl-btns { flex: 1 1 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* The order sheet */
+.phone-app .dt-sheet { position: fixed; inset: 0; z-index: 6; display: flex; flex-direction: column; gap: 7px; padding: calc(6px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); background: var(--panel); }
+.phone-app .dt-sheet-head { flex: none; display: flex; align-items: center; gap: 8px; }
+.phone-app .dt-sheet-name { font-size: 20px; color: var(--white); }
+/* Beside the name, in the head's own height: a halt moves nothing under it. */
+.phone-app .dt-sheet-halt { flex: 1 1 0; min-width: 0; max-height: 44px; overflow: hidden; line-height: 1.2; }
+.phone-app .dt-sheet-halt .halt-badge:not([hidden]) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; white-space: normal; font-size: 12px; }
+.phone-app .dt-sheet-x { margin-left: auto; width: 48px; padding: 0; font-size: 22px; }
+.phone-app .dt-side-seg { flex: none; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.phone-app .dt-side-seg button { font-weight: 600; font-size: 16px; }
+.phone-app .dt-side-seg .is-buy[aria-pressed="true"] { background: var(--greenfill); border-color: var(--greenfill); color: #fff; box-shadow: none; }
+.phone-app .dt-side-seg .is-sell[aria-pressed="true"] { background: var(--redfill); border-color: var(--redfill); color: #fff; box-shadow: none; }
+.phone-app .dt-sheet .dt-acctline { flex: none; display: grid; gap: 6px; }
+.phone-app .dt-sheet .dt-acctrow > select { flex: 1 1 0; min-width: 0; }
+.phone-app .dt-sheet .dt-acct-hero { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 0; border: 0; background: none; font-size: 13px; }
+/* Said once in the line under it: which account, and LIVE or PAPER. */
+.phone-app .dt-sheet :is(.dt-acct-hero-top:not(:has(.is-stale, .is-off)), .dt-bal-mode, .dt-acct-hero-name, .dt-acct-hero.is-empty) { display: none; }
+.phone-app .dt-sheet .dt-acct-hero-state { margin: 0; }
+.phone-app .dt-sheet .dt-acct-hero :is(.dt-acct-hero-amount, .dt-acct-hero-main, .dt-acct-hero-sub) { font-size: 13px; }
+.phone-app .dt-sheet :is(.dt-acct-hero-lbl, .dt-acct-hero-k) { font-size: 12px; font-weight: 400; letter-spacing: 0; }
+/* The size, the price and Preview come first; the risk boxes after them. */
+.phone-app .dt-sheet .dt-order { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 9px; overflow-y: auto; overscroll-behavior: contain; font-size: 14px; }
+.phone-app .dt-sheet .dt-order > * { flex: none; }
+.phone-app .dt-sheet .dt-form { display: contents; }
+/* The account and LIVE or PAPER stay in sight while the form is scrolled. */
+.phone-app .dt-sheet .tg-banner { position: sticky; top: 0; z-index: 1; margin: 0; padding: 3px 8px; border: 0; border-radius: 6px; font-size: 12px; color: var(--cyan); background: color-mix(in srgb, currentColor 11%, var(--panel)); }
+.phone-app .dt-sheet .tg-banner.tg-live { color: var(--white); background: var(--red-solid); }
+.phone-app .dt-sheet .dt-sizerow > .dt-track-btn { order: 1; }
+.phone-app .dt-sheet .dt-sizerow { order: 1; }
+.phone-app .dt-sheet .dt-sides { order: 2; }
+.phone-app .dt-sheet .xr-box { order: 3; }
+.phone-app .dt-sheet .xe-host { order: 4; }
+.phone-app .dt-sheet .tg-box { order: 5; }
+.phone-app .dt-sheet[data-side="sell"] :is(.xr-box, .xe-host) { display: none; }
+/* They are under Preview here, so what is away leaves no hole. */
+.phone-app .dt-sheet .tg-away { display: none; }
+.phone-app .xr { height: 44px; font-size: 13px; }
+.phone-app .dt-sheet .xr:not(.xr-off) { grid-template-columns: minmax(0, auto) minmax(0, auto) 1fr; }
+.phone-app .dt-sheet .xr-edit { justify-self: end; }
+.phone-app .xr button { padding: 0 11px; }
+.phone-app .xe-panel, .phone-app .xp { max-width: none; margin: 0; font-size: 14px; border-radius: 10px; }
+/* Protect takes the screen, as an order's sheet does: its words and buttons stay in sight. */
+.phone-app .ph-tile .xp { position: fixed; inset: 0; z-index: 6; margin: 0; border: 0; border-radius: 0; background: var(--panel); padding: calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); }
+.phone-app .ph-tile .xp-out { flex: 1 1 0; min-height: 0; overflow-y: auto; border-top: 1px solid var(--line); padding-top: 6px; }
+.phone-app .ph-tile .xp > .xl-acts { display: grid; grid-template-columns: 1fr 1fr auto; }
+.phone-app .ph-tile .xp > .xl-acts button { min-height: 54px; }
+.phone-app .ph-tile .xp .primary:not(:disabled) { color: #fff; background: var(--greenfill); border-color: var(--greenfill); font-weight: 700; }
+.phone-app .xe-row { grid-template-columns: 6.8em minmax(0, 1fr) minmax(0, 6em); }
+.phone-app .dt-sheet .dt-sizerow { gap: 7px; }
+.phone-app .dt-sheet .dt-units, .phone-app .dt-sheet .dt-types { display: flex; gap: 4px; }
+.phone-app .dt-sheet .dt-units button { min-width: 48px; }
+.phone-app .dt-sheet .dt-size { flex: 1 1 110px; width: 110px; font-size: 19px; font-weight: 600; text-align: center; }
+.phone-app .dt-sheet .dt-dollars-are { flex: 1 1 100%; min-height: 1.4em; font-size: 14px; }
+.phone-app .dt-sheet .dt-dollars-are[hidden] { display: block !important; visibility: hidden; }
+.phone-app .dt-sheet .dt-session { flex: 1 1 110px; }
+.phone-app .dt-sheet .tg-box { margin: 0; padding: 0; border: 0; }
+.phone-app .dt-sheet .tg-fields { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr) minmax(0, 4fr); color: var(--dim); align-items: end; gap: 6px 8px; }
+.phone-app .dt-sheet .tg-fields label { display: grid; gap: 2px; font-size: 12px; line-height: 1.25; }
+.phone-app .dt-sheet .tg-fields input { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.phone-app .dt-sheet .dt-sides { display: block; }
+.phone-app .dt-sheet .dt-side { flex-direction: column-reverse; gap: 8px; }
+.phone-app .dt-sheet[data-side="buy"] .dt-side:has(> .dt-sell), .phone-app .dt-sheet[data-side="sell"] .dt-side:has(> .dt-buy) { display: none; }
+.phone-app .dt-sheet .dt-pxrow { gap: 5px; }
+.phone-app .dt-sheet .dt-px { font-size: 19px; font-weight: 600; }
+.phone-app .dt-sheet .dt-nudge { flex: 0 0 54px; font-size: 22px; padding: 0; }
+.phone-app .dt-sheet :is(.dt-buy, .dt-sell) { min-height: 54px; font-size: 18px; font-weight: 700; border-radius: 10px; color: var(--white); background: var(--key); border-color: var(--edge); }
+/* The Preview's words and Send have this room whether or not they show: nothing moves under a finger. */
+.phone-app .dt-sheet .dt-answer { flex: none; display: flex; flex-direction: column; gap: 6px; height: clamp(176px, 28dvh, 240px); padding-top: 6px; border-top: 1px solid var(--line); font-size: 13px; }
+/* A line along the bottom while there is more to scroll to */
+.phone-app .dt-sheet .dt-out {
+  flex: 1 1 0; min-height: 0; overflow-y: auto;
+  background:
+    linear-gradient(var(--panel) 40%, transparent) top / 100% 18px no-repeat local,
+    linear-gradient(transparent, var(--panel) 60%) bottom / 100% 18px no-repeat local,
+    linear-gradient(transparent, rgba(255, 255, 255, 0.3)) bottom / 100% 6px no-repeat scroll;
+}
+.phone-app .dt-sheet .dt-out :is(p, .note) { margin: 1px 0; }
+.phone-app .dt-sheet .dt-out .note { background: none; }
+.phone-app .dt-sheet .dt-sendrow { flex: none; display: grid; grid-template: "says says" minmax(20px, auto) "clear send" 54px / 1fr 2fr; gap: 6px 8px; min-height: 54px; }
+.phone-app .dt-sheet .dt-says { grid-area: says; }
+.phone-app .dt-sheet .dt-clear { grid-area: clear; }
+.phone-app .dt-sheet .dt-send { grid-area: send; min-height: 54px; font-size: 18px; font-weight: 700; color: #fff; background: var(--greenfill); border-color: var(--greenfill); }
+.phone-app .dt-sheet[data-side="sell"] .dt-send { background: var(--redfill); border-color: var(--redfill); }
+/* Real money: the laptop's red, on either side. */
+.phone-app .dt-sheet .dt-send.real:not(:disabled) { background: var(--red-solid); border-color: var(--red); }
+.phone-app .dt-sheet .dt-send:disabled { color: var(--dim); background: var(--key); border-color: var(--line); }
+
+/* Expanded: the chart, the price and Buy and Sell */
+.phone-app .ph-name { display: none; font-size: 17px; color: var(--white); }
+.phone-app .is-big .ph-name { display: inline; }
+html.ph-big .ph-nav { display: none; }
+.phone-app .is-big :is(.ph-chips, .dt-pos, .dt-orders, .cx-told, .dt-exits) { display: none; }
+.phone-app .is-big .ph-bs { padding-bottom: calc(7px + env(safe-area-inset-bottom)); }
+/* On its side: the chart alone, its sizes beside the price */
+@media (orientation: landscape) and (max-height: 500px) {
+  .phone-app .ph-desk:not(.has-sheet) :is(.ph-chips, .ph-bs, .dt-pos, .dt-orders, .cx-told, .dt-exits) { display: none; }
+  html.phone:has(.ph-desk) .ph-nav { display: none; }
+  .phone-app .ph-name { display: inline; }
+  .phone-app .ph-head { min-height: 48px; padding-block: 3px; }
+  /* From the page's top, not the chart's. */
+  .phone-app .ph-tile .dt-chartwrap { position: static; }
+  .phone-app .ph-tile .dt-bar { position: absolute; top: 4px; left: 250px; right: 190px; padding: 0; }
+}
+@media (max-height: 700px) {
+  .phone-app .dt-sheet .dt-acct-hero:has(.dt-acct-hero-sub > *) .dt-acct-hero-main { display: none; }
+  .phone-app .dt-sheet .tg-banner { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* The room comes from the gaps, never from the buttons: Preview and Send stay where they were with 40px ones. */
+  .phone-app .dt-sheet { gap: 5px; padding-top: calc(4px + env(safe-area-inset-top)); }
+  .phone-app .dt-sheet .dt-acctline { gap: 4px; }
+  .phone-app .dt-sheet .dt-order { gap: 8px; }
+  .phone-app .dt-sheet .dt-sizerow { row-gap: 5px; }
+  .phone-app .dt-sheet .dt-side { gap: 6px; }
+}
+/* What $ comes to sits beside the session, so all of Preview is in sight. */
+@media (orientation: portrait) {
+  .phone-app .dt-sheet .dt-dollars-are { order: 2; flex: 1 1 130px; min-width: 0; min-height: 0; max-height: 44px; align-self: center; overflow: hidden; font-size: 13px; line-height: 1.25; }
+  .phone-app .dt-sheet .dt-session { flex: 0 1 140px; }
+}
+/* Safari with its bars showing. */
+@media (max-height: 700px) and (orientation: portrait) {
+  .phone-app .dt-sheet .dt-answer { height: 176px; }
+  /* The stop's row is under the fold here: a BUY says its stop where its Preview will be. */
+  .phone-app .dt-sheet[data-side="buy"] .dt-out:empty::before { content: attr(data-exit); color: var(--dim); }
+}

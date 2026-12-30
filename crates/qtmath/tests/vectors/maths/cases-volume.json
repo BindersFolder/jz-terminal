@@ -1,0 +1,38 @@
+{
+  "tolerant_vs_quickjs": [],
+  "cases": {
+    "volume": [{}, {"maLength": 0}, {"maLength": 1}, {"maLength": 2}, {"maLength": -3}, {"maLength": 500}, {"maLength": 5000}],
+    "obv": [{}, {"length": 5}, {"source": "hl2"}, {"x": null}, {"maLength": 3}],
+    "cmf": [{}, {"length": 1}, {"length": 2}, {"length": 7}, {"length": 500}, {"length": 5000}],
+    "ad": [{}, {"length": 5}, {"source": "ohlc4"}, {"x": null}, {"y": "z"}],
+    "chaikinosc": [{}, {"fast": 1, "slow": 1}, {"fast": 2, "slow": 3}, {"fast": 10, "slow": 3}, {"fast": 3, "slow": 500}, {"fast": 5000, "slow": 10}],
+    "pvt": [{}, {"length": 5}, {"source": "volume"}, {"x": null}, {"y": 1}],
+    "eom": [{}, {"length": 1}, {"length": 2}, {"length": 500}, {"length": 5000}, {"divisor": 0}, {"divisor": -10000}, {"divisor": 2.5}, {"divisor": 1e12, "length": 3}],
+    "efi": [{}, {"length": 1}, {"length": 2}, {"length": 20}, {"length": 500}, {"length": 5000}],
+    "kvo": [{}, {"fast": 1, "slow": 1, "signal": 1}, {"fast": 2, "slow": 3, "signal": 2}, {"fast": 55, "slow": 34, "signal": 5}, {"fast": 34, "slow": 500, "signal": 13}, {"signal": 5000}],
+    "volosc": [{}, {"short": 1, "long": 1}, {"short": 2, "long": 3}, {"short": 10, "long": 5}, {"short": 5, "long": 500}, {"short": 5000, "long": 10}],
+    "netvol": [{}, {"length": 5}, {"source": "hl2"}, {"x": null}, {"y": 2}],
+    "markov": [{}, {"lookback": 0}, {"lookback": 1}, {"lookback": 2, "minHistory": 5}, {"lookback": 500}, {"lookback": 5000},
+               {"threshold": 0}, {"threshold": -5}, {"threshold": 1e6}, {"threshold": 0.5, "minHistory": 0},
+               {"minHistory": 2.5, "lookback": 3}, {"minHistory": -1}, {"minHistory": 100000}, {"threshold": 2, "lookback": 5, "minHistory": 10}],
+    "vpvr": [{}, {"rows": 4, "width": 5, "valueArea": 10}, {"rows": "abc"}, {"rows": null, "width": true}, {"rows": 2.5, "valueArea": -3}, {"valueArea": 1e300, "width": 0}],
+    "svp": [{}, {"period": "Day"}, {"period": "Week", "rows": 8}, {"period": "Month", "width": 50}, {"period": "Auto", "valueArea": 90}, {"period": "xyz"}, {"period": null, "rows": "7"}, {"period": 3}],
+    "frvp": [{}, {"from": 1600000000}, {"from": 1600000000, "to": 1650000000}, {"from": null, "to": null}, {"from": "x", "rows": 6.5}, {"to": -1, "width": 100, "valueArea": 0}],
+    "patterns": [{}, {"length": 5}, {"x": null}, {"source": "hl2"}, {"y": 1}],
+    "fractals": [{}, {"periods": 0}, {"periods": 1}, {"periods": 3}, {"periods": 5}, {"periods": 500}, {"periods": 5000}]
+  },
+  "fallback": {
+    "volume": [{"maLength": 2.5}, {"maLength": "20"}, {"maLength": null}],
+    "cmf": [{"length": 0}, {"length": 2.5}, {"length": "14"}, {"length": null}],
+    "chaikinosc": [{"fast": 0}, {"slow": 2.5}, {"fast": "3"}],
+    "eom": [{"length": 0}, {"length": 2.5}, {"divisor": "10000"}, {"divisor": null}],
+    "efi": [{"length": 0}, {"length": -1}, {"length": "13"}],
+    "kvo": [{"fast": 0}, {"slow": 2.5}, {"signal": "13"}],
+    "volosc": [{"short": 0}, {"long": 1.5}, {"short": "5"}],
+    "markov": [{"lookback": -1}, {"lookback": 2.5}, {"lookback": "20"}, {"threshold": "5"}, {"threshold": null}, {"minHistory": "50"}],
+    "vpvr": [{"rows": [1, 2]}, {"width": {"a": 1}}],
+    "svp": [{"period": ["Day"]}, {"rows": {}}],
+    "frvp": [{"from": {"t": 1}}, {"to": [0]}],
+    "fractals": [{"periods": -1}, {"periods": 2.5}, {"periods": "2"}, {"periods": null}]
+  }
+}
